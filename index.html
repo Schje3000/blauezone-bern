@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blaue Zone Bern</title>
 <meta name="description" content="Interaktive Karte aller blauen Parkfelder in der Stadt Bern, mit Parkkartenzonen, Adresssuche und Parkscheiben-Rechner. Live-Daten der Stadt Bern.">
-<meta name="theme-color" content="#0b5cad">
+<meta name="theme-color" content="#0068e0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blaue Zone Bern">
 <meta property="og:description" content="Wo darf ich in Bern mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Parkscheiben-Rechner.">
@@ -30,10 +30,10 @@
    PICTURE: die Karte selbst, Felder in Signalblau auf dem Luftbild.
    COLOUR and TYPE: Signalblau, Weiss, Grau; Barlow. LAYOUT: Panel links, Karte rechts; mobil gestapelt. */
 :root{color-scheme:light dark;
-  --blue:#0b5cad;--blue-d:#084a8c;--blue-l:light-dark(#e6effa,#16273b);
+  --blue:#0a7cff;--blue-ink:#0068e0;--blue-d:#0057bd;--blue-l:light-dark(#e6effa,#16273b);
   --bg:light-dark(#ffffff,#12161c);--ink:light-dark(#17202b,#e8edf3);--mute:light-dark(#5b6878,#9aa7b6);
   --line:light-dark(#dde3ea,#2a333e);--card:light-dark(#f4f6f9,#1a2029);
-  --white:#c9d3de;--paid:#d9822b;--short:#7a5bc7;--zone:#0b5cad}
+  --white:#c9d3de;--paid:#d9822b;--short:#7a5bc7;--zone:#0a7cff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,sans-serif;display:grid;grid-template-columns:380px minmax(0,1fr);overflow:hidden}
@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
 #panel{overflow-y:auto;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.head{background:var(--blue);color:#fff;padding:20px 22px 18px;display:flex;gap:14px;align-items:center}
+.head{background:var(--blue-ink);color:#fff;padding:20px 22px 18px;display:flex;gap:14px;align-items:center}
 .sign{flex:none;width:52px;height:52px;border-radius:8px;background:#fff;display:grid;place-items:center}
 .head h1{font-size:30px}
 .head p{margin:2px 0 0;font-size:14px;opacity:.88}
@@ -62,7 +62,7 @@ button,input,select{font:inherit;color:inherit}
 <aside id="panel">
   <header class="head">
     <div class="sign" aria-hidden="true">
-      <svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="5" fill="#0b5cad"/><text x="20" y="30" text-anchor="middle" font-family="Barlow Semi Condensed,Arial" font-weight="700" font-size="28" fill="#fff">P</text></svg>
+      <svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="5" fill="#0068e0"/><text x="20" y="30" text-anchor="middle" font-family="Barlow Semi Condensed,Arial" font-weight="700" font-size="28" fill="#fff">P</text></svg>
     </div>
     <div><h1>Blaue Zone Bern</h1><p>Parkfelder, Parkkartenzonen und Parkscheibe</p></div>
   </header>
@@ -75,7 +75,7 @@ button,input,select{font:inherit;color:inherit}
 <style>
 .search{display:flex;gap:8px;position:relative}
 .search input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px}
-.btn{height:44px;border:0;border-radius:8px;padding:0 14px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn{height:44px;border:0;border-radius:8px;padding:0 14px;background:var(--blue-ink);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--blue-d)}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .sugg{position:absolute;top:48px;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.12);z-index:1000;list-style:none;margin:0;padding:4px;display:none}
@@ -83,7 +83,7 @@ button,input,select{font:inherit;color:inherit}
 .sugg li button:hover,.sugg li button:focus{background:var(--blue-l)}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .here{margin-top:12px;font-size:15px}
-.zonebadge{display:inline-block;background:var(--blue);color:#fff;font-weight:600;border-radius:5px;padding:1px 8px;margin-left:4px}
+.zonebadge{display:inline-block;background:var(--blue-ink);color:#fff;font-weight:600;border-radius:5px;padding:1px 8px;margin-left:4px}
 .near{list-style:none;margin:10px 0 0;padding:0}
 .near li button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px;cursor:pointer;text-align:left;min-height:44px}
 .near li button:hover{border-color:var(--blue)}
@@ -107,17 +107,17 @@ button,input,select{font:inherit;color:inherit}
 .inputs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .inputs label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
 .inputs input,.inputs select{height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px}
-.answer{background:var(--blue);color:#fff;border-radius:10px;padding:14px 16px}
+.answer{background:var(--blue-ink);color:#fff;border-radius:10px;padding:14px 16px}
 .answer .lbl{font-size:14px;opacity:.9}
 .answer .big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:44px;line-height:1.05}
 .answer .sub{font-size:15px;opacity:.95}
 .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:15px}
-.steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--blue-ink);font-weight:700;display:grid;place-items:center;font-size:14px}
 .steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .dial{width:64px;height:64px}
 .how{margin-top:14px;font-size:14px}
-.how summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px;display:flex;align-items:center}
+.how summary{cursor:pointer;font-weight:600;color:var(--blue-ink);min-height:32px;display:flex;align-items:center}
 .how ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 </style>
@@ -191,7 +191,8 @@ button,input,select{font:inherit;color:inherit}
     Daten: <a href="https://map.bern.ch/geoportal/#/produkt/Parkplaetze_oeffentlich">Geodaten Stadt Bern</a> (live abgefragt), Hintergrundkarte © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> oder © swisstopo, Adresssuche geo.admin.ch.
     Besucherparkkarten und aktuelle Tarife: <a href="https://www.bern.ch">bern.ch</a>, Thema Parkkarten für Besucherinnen und Besucher.
     <p><b>Privates Projekt</b>, kein offizielles Angebot der Stadt Bern. Angaben ohne Gewähr; massgebend ist die Signalisation vor Ort.</p>
-    <p><b>Datenschutz:</b> Diese Seite setzt keine Cookies und speichert nichts. Beim Laden ruft dein Browser Daten bei map.bern.ch, bei OpenStreetMap (Stadtplan) und bei swisstopo (übrige Karten und Adresssuche) ab; diese Dienste sehen dabei deine IP-Adresse und bei der Suche den eingegebenen Text. Dein Standort wird nur in deinem Browser verwendet und nicht übertragen.</p>
+    <p><b>Impressum:</b> Jeremie Schmid, Eigerstrasse 6, 3007 Bern, Schweiz. E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
+    <p><b>Datenschutz:</b> Diese Seite setzt keine Cookies und speichert nichts. Beim Laden ruft dein Browser Daten bei map.bern.ch, bei OpenStreetMap (Stadtplan) und bei swisstopo (übrige Karten und Adresssuche) ab; diese Dienste sehen dabei deine IP-Adresse und bei der Suche den eingegebenen Text. Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Die Seite liegt bei Netlify, das Zugriffe protokolliert. Fragen zum Datenschutz: jeremie.schmid@gmail.com</p>
   </footer>
 </aside>
 
@@ -199,15 +200,15 @@ button,input,select{font:inherit;color:inherit}
 #map{height:100vh;background:#e9ecef}
 @media (max-width:760px){#map{height:58vh}}
 .leaflet-popup-content{font:15px/1.45 "Barlow",system-ui,sans-serif;margin:12px 14px}
-.pop h3{margin:0 0 4px;font:700 17px/1.2 "Barlow Semi Condensed",sans-serif;color:#0b5cad}
+.pop h3{margin:0 0 4px;font:700 17px/1.2 "Barlow Semi Condensed",sans-serif;color:#17202b}
 .pop table{border-collapse:collapse}
 .pop td{padding:1px 0;vertical-align:top}
 .pop td:first-child{color:#5b6878;padding-right:10px;white-space:nowrap}
 .pop .psub{color:#5b6878;font-size:14px;margin:-2px 0 8px}
 .pop .pnote{margin:6px 0 0;font-size:13px;color:#5b6878}
 .pop .pbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-.pop .pbtn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;background:#0b5cad;color:#fff!important;font-weight:600;text-decoration:none}
-.pop .plink{color:#0b5cad;font-weight:600;font-size:14px}
+.pop .pbtn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;background:#0068e0;color:#fff!important;font-weight:600;text-decoration:none}
+.pop .plink{color:#0068e0;font-weight:600;font-size:14px}
 .legend{background:#fff;color:#17202b;padding:6px 10px;border-radius:6px;font:13px "Barlow",sans-serif;box-shadow:0 1px 4px rgb(0 0 0/.25)}
 </style>
 <main id="map" aria-label="Karte"></main>
@@ -217,7 +218,7 @@ button,input,select{font:inherit;color:inherit}
 {
 const API='https://map.bern.ch/arcgis/rest/services/Geoportal/';
 const LAYERS=[
-  {key:'blau',id:12,name:'Blaue Zone (Anwohnerkarte)',color:'#2b8cff',on:true},
+  {key:'blau',id:12,name:'Blaue Zone (Anwohnerkarte)',color:'#0a7cff',on:true},
   {key:'weiss',id:13,name:'Weiss mit Anwohnerkarte',color:'#8a97a6',on:false},
   {key:'kurz',id:14,name:'Weiss Kurzzeit',color:'#7a5bc7',on:false},
   {key:'paid',id:11,name:'Gebührenpflichtig',color:'#d9822b',on:false}
@@ -320,7 +321,7 @@ async function init(){
       if(l.key==='blau')blue=feats.map(f=>({f,c:centroid(f.geometry)}));
       if(l.on)groups[l.key].addTo(map);
     });
-    groups.zonen=L.geoJSON(zones.filter(z=>z.properties.PKZ_name),{style:{color:'#0b5cad',weight:1.5,dashArray:'5 5',fill:false,interactive:false}});
+    groups.zonen=L.geoJSON(zones.filter(z=>z.properties.PKZ_name),{style:{color:'#0a7cff',weight:2,dashArray:'5 5',fill:false,interactive:false}});
     buildLayerList();
     const b=LAYERS[0];
     setStatus(`<b>${b.count.toLocaleString('de-CH')}</b> blaue Parkfelder auf <b>${blue.length.toLocaleString('de-CH')}</b> markierten Flächen geladen.`,100);
@@ -331,7 +332,7 @@ async function init(){
 
 function buildLayerList(){
   const items=[...LAYERS.map(l=>({key:l.key,name:l.name,color:l.color,on:l.on,count:l.count+' Felder'})),{key:'zonen',name:'Parkkartenzonen (Grenzen)',color:'transparent',on:false,count:zones.filter(z=>z.properties.PKZ_name).length+' Zonen',dash:true}];
-  $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="background:${i.color};${i.dash?'border:2px dashed #0b5cad':''}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
+  $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="background:${i.color};${i.dash?'border:2px dashed #0a7cff':''}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
   $('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
 }
 
@@ -385,7 +386,7 @@ function drawDial(markMin){
   for(let i=0;i<24;i++){const a=(i/24)*2*Math.PI-Math.PI/2,r1=40,r2=i%2?36:33;ticks.push(`<line x1="${50+r1*Math.cos(a)}" y1="${50+r1*Math.sin(a)}" x2="${50+r2*Math.cos(a)}" y2="${50+r2*Math.sin(a)}" stroke="#fff" stroke-width="${i%2?1:2}"/>`)}
   let hand='';
   if(markMin!=null){const a=((markMin%720)/720)*2*Math.PI-Math.PI/2;hand=`<line x1="50" y1="50" x2="${50+28*Math.cos(a)}" y2="${50+28*Math.sin(a)}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`}
-  s.innerHTML=`<circle cx="50" cy="50" r="48" fill="#0b5cad"/><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="1.5"/>${ticks.join('')}${hand}<circle cx="50" cy="50" r="4" fill="#fff"/>`;
+  s.innerHTML=`<circle cx="50" cy="50" r="48" fill="#0068e0"/><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="1.5"/>${ticks.join('')}${hand}<circle cx="50" cy="50" r="4" fill="#fff"/>`;
 }
 function updateDisc(){
   const [h,m]=($('t').value||'08:00').split(':').map(Number);const mins=h*60+m;const dow=+$('dow').value;
