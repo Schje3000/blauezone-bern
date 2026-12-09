@@ -218,14 +218,30 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .coffee{position:fixed;right:16px;bottom:24px;z-index:1000;height:56px;padding:0 20px 0 8px;border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;text-decoration:none}
 .coffee .h{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.coffee{border:0}
 .coffee:hover{background:#f5cf00}
+#kafiCard{width:360px;right:16px;bottom:92px}
+#kafiCard .tip{top:auto;bottom:-8px;left:auto;right:40px;border-radius:0 0 3px 0}
+.kafitxt{margin:10px 0 14px;font-size:15px;color:var(--mute)}
+.paybtn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;margin-top:8px}
+.paybtn.twint{background:#000;color:#fff}
+.paybtn.card2{background:var(--yellow);color:var(--ink)}
 .legal{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:999;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;font-size:13px;color:#3d4856;white-space:nowrap;display:flex;gap:14px;align-items:center}
 .legal button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 </style>
-<a class="coffee" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener" aria-label="Zausch mer es Kafi? Spende über Buy Me a Coffee">
+<button class="coffee" id="kafiBtn" aria-expanded="false" aria-controls="kafiCard">
   <span class="h"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span>
   <span class="lbltxt">Zausch mer es Kafi? :)</span>
-</a>
+</button>
+<section class="card" id="kafiCard" aria-label="Zausch mer es Kafi?">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Zausch mer es Kafi? :)</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <p class="kafitxt">Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p>
+  <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a>
+  <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a>
+  <p class="fine">TWINT öffnet auf dem Handy direkt die App, am Computer einen QR-Code. Karte über Buy Me a Coffee.</p>
+</section>
 <div class="legal">
   <span id="attr">© swisstopo, Geodaten Stadt Bern</span>
   <button data-legal="impressum">Impressum</button>
@@ -260,12 +276,12 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <h2>Impressum</h2>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Blaue Zone Bern ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Stadt Bern und steht in keiner Verbindung zu ihr.</p>
-      <p>Freiwillige Unterstützung über Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
+      <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
       <h2>Datenschutz</h2>
       <p>Diese Seite setzt keine Cookies, hat kein Tracking und speichert keine Personendaten. Nur deine gewählte Hintergrundkarte bleibt in deinem Browser gespeichert.</p>
-      <p>Beim Laden ruft dein Browser Daten bei der Stadt Bern (map.bern.ch), bei swisstopo (Karten, Adresssuche und Adressen im Popup) und, wenn du den Stadtplan wählst, bei OpenStreetMap ab. Diese Dienste sehen dabei deine IP-Adresse, bei der Suche auch den eingegebenen Text. Die Seite liegt bei Netlify, das Zugriffe protokolliert.</p>
+      <p>Beim Laden ruft dein Browser Daten bei der Stadt Bern (map.bern.ch), bei swisstopo (Karten, Adresssuche und Adressen im Popup) und, wenn du den Stadtplan wählst, bei OpenStreetMap ab. Diese Dienste sehen dabei deine IP-Adresse, bei der Suche auch den eingegebenen Text. Die Seite liegt bei Netlify, das Zugriffe protokolliert. Für Spenden wirst du zu TWINT oder Buy Me a Coffee weitergeleitet, dort gelten deren Datenschutzbestimmungen.</p>
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
@@ -295,7 +311,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .coffee .h{background:none}
   .lbltxt,.hidem,#attr{display:none}
   .legal{bottom:36px;padding:6px 12px}
-  .card,#searchCard,#setCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
   .card .tip{display:none}
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
   .answer .big{font-size:40px}
@@ -425,12 +441,12 @@ function buildLayerList(){
 $('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
 
 /* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
-const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard')};
+const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard')};
 let openCard=null;
-function anchorFor(name){return name==='search'?$('searchBox'):name==='disc'?$('discBtn'):$('setBtn')}
+function anchorFor(name){return name==='search'?$('searchBox'):name==='disc'?$('discBtn'):name==='kafi'?$('kafiBtn'):$('setBtn')}
 function place(name){
   const c=cards[name];if(isMobile()){c.style.left='';c.style.top='';return}
-  if(name==='set')return;
+  if(name==='set'||name==='kafi')return;
   const a=anchorFor(name).getBoundingClientRect(),w=c.offsetWidth,cx=a.left+a.width/2;
   const left=Math.max(12,Math.min(cx-Math.min(170,w/2),innerWidth-w-12));
   c.style.left=left+'px';c.style.top=($('pill').getBoundingClientRect().bottom+14)+'px';
@@ -441,15 +457,16 @@ function show(name){
   openCard=name;
   [$('discBtn'),$('discBtnM')].forEach(b=>b.setAttribute('aria-expanded',String(name==='disc')));
   $('setBtn').setAttribute('aria-expanded',String(name==='set'));
+  $('kafiBtn').setAttribute('aria-expanded',String(name==='kafi'));
   $('status').style.visibility=(name==='search'||name==='disc')&&!isMobile()?'hidden':'';
   if(name)place(name);
 }
 const toggle=n=>show(openCard===n?null:n);
-$('discBtn').onclick=()=>toggle('disc');$('discBtnM').onclick=()=>toggle('disc');$('setBtn').onclick=()=>toggle('set');
+$('discBtn').onclick=()=>toggle('disc');$('discBtnM').onclick=()=>toggle('disc');$('setBtn').onclick=()=>toggle('set');$('kafiBtn').onclick=()=>toggle('kafi');
 document.querySelectorAll('.card [data-close]').forEach(b=>b.onclick=()=>show(null));
 addEventListener('resize',()=>{if(openCard)place(openCard)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('legalModal').classList.contains('open'))closeLegal();else{show(null);$('sugg').style.display='none'}}});
-map.on('click',()=>{if(openCard==='set')show(null)});
+map.on('click',()=>{if(openCard==='set'||openCard==='kafi')show(null)});
 
 /* ---------- Suche ---------- */
 let pin=null;
