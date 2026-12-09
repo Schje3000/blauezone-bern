@@ -27,7 +27,7 @@
 </style>
 <style>
 /* VOICE: sachlich, wie ein gutes Strassensignal. IDEA: die blaue Parkscheibe.
-   PICTURE: die Karte selbst, Felder in Signalblau auf farbigem Stadtplan.
+   PICTURE: die Karte selbst, Felder in Signalblau auf dem Luftbild.
    COLOUR and TYPE: Signalblau, Weiss, Grau; Barlow. LAYOUT: Panel links, Karte rechts; mobil gestapelt. */
 :root{color-scheme:light dark;
   --blue:#0b5cad;--blue-d:#084a8c;--blue-l:light-dark(#e6effa,#16273b);
@@ -103,30 +103,48 @@ button,input,select{font:inherit;color:inherit}
   </div>
 
 <style>
-.disc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.dial{width:96px;height:96px}
-.inputs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.intro{margin:0 0 12px;font-size:15px;color:var(--mute)}
+.inputs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .inputs label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
 .inputs input,.inputs select{height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px}
-.res .big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:34px;line-height:1;color:var(--blue)}
-.res .lbl{font-size:13px;color:var(--mute)}
-.res p{margin:4px 0 0;font-size:15px}
+.answer{background:var(--blue);color:#fff;border-radius:10px;padding:14px 16px}
+.answer .lbl{font-size:14px;opacity:.9}
+.answer .big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:44px;line-height:1.05}
+.answer .sub{font-size:15px;opacity:.95}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:15px}
+.steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.dial{width:64px;height:64px}
+.how{margin-top:14px;font-size:14px}
+.how summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px;display:flex;align-items:center}
+.how ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 </style>
   <div class="sec">
-    <h2>Parkscheibe</h2>
+    <h2>Wie lange darf ich parkieren?</h2>
+    <p class="intro">Gib ein, wann du in der blauen Zone ankommst. Du siehst, bis wann du bleiben darfst und wie du die Parkscheibe einstellst.</p>
     <div class="inputs">
-      <label>Ankunft<input id="t" type="time" step="60"></label>
-      <label>Tag<select id="dow">
+      <label>Ankunftszeit<input id="t" type="time" step="60"></label>
+      <label>Wochentag<select id="dow">
         <option value="1">Montag</option><option value="2">Dienstag</option><option value="3">Mittwoch</option>
         <option value="4">Donnerstag</option><option value="5">Freitag</option><option value="6">Samstag</option><option value="0">Sonntag / Feiertag</option>
       </select></label>
       <label>&nbsp;<button class="btn ghost" id="now">Jetzt</button></label>
     </div>
-    <div class="disc">
-      <svg class="dial" id="dial" viewBox="0 0 100 100" aria-hidden="true"></svg>
-      <div class="res" id="res"></div>
-    </div>
+    <div class="answer" id="answer"></div>
+    <ol class="steps" id="steps"></ol>
+    <details class="how">
+      <summary>So funktioniert die blaue Zone</summary>
+      <ul>
+        <li>Montag bis Samstag, 8.00 bis 18.00 Uhr: Du darfst eine Stunde parkieren.</li>
+        <li>Die Parkscheibe stellst du nie auf die genaue Ankunftszeit, sondern auf den nächsten Strich. Die Striche sind alle 30 Minuten (8.00, 8.30, 9.00 usw.). Ab diesem Strich zählt die Stunde. So hast du je nach Ankunft 61 bis 90 Minuten.</li>
+        <li>Mittagspause: Kommst du zwischen 11.30 und 13.29 Uhr an, darfst du bis 14.30 Uhr bleiben.</li>
+        <li>Abend und Nacht: Kommst du zwischen 18.00 und 7.59 Uhr an, darfst du bis 9.00 Uhr am nächsten Werktag bleiben. Zwischen 19.00 und 7.59 Uhr brauchst du keine Scheibe, wenn du vor 8.00 Uhr wegfährst.</li>
+        <li>Sonntage und Feiertage: keine Beschränkung, ausser eine Zusatztafel sagt etwas anderes.</li>
+        <li>Mit einer gültigen Parkkarte (Anwohner- oder Besucherkarte) darfst du länger bleiben.</li>
+      </ul>
+    </details>
     <p class="note">Regeln nach Signalisationsverordnung (SSV, Anhang 3). Massgebend ist immer die Signalisation vor Ort.</p>
   </div>
 
@@ -194,7 +212,7 @@ button,input,select{font:inherit;color:inherit}
 {
 const API='https://map.bern.ch/arcgis/rest/services/Geoportal/';
 const LAYERS=[
-  {key:'blau',id:12,name:'Blaue Zone (Anwohnerkarte)',color:'#0b5cad',on:true},
+  {key:'blau',id:12,name:'Blaue Zone (Anwohnerkarte)',color:'#2b8cff',on:true},
   {key:'weiss',id:13,name:'Weiss mit Anwohnerkarte',color:'#8a97a6',on:false},
   {key:'kurz',id:14,name:'Weiss Kurzzeit',color:'#7a5bc7',on:false},
   {key:'paid',id:11,name:'Gebührenpflichtig',color:'#d9822b',on:false}
@@ -206,20 +224,19 @@ const $=id=>document.getElementById(id);
 const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([46.948,7.447],14);
 const ST='https://wmts.geo.admin.ch/1.0.0/';
 const BASES=[
+  {key:'luft',name:'Luftbild (swisstopo)',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,attribution:'© swisstopo | Geodaten Stadt Bern'}},
   {key:'osm',name:'Stadtplan (OpenStreetMap)',url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',o:{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> | Geodaten Stadt Bern'}},
   {key:'lk',name:'Landeskarte farbig (swisstopo)',url:ST+'ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18,attribution:'© swisstopo | Geodaten Stadt Bern'}},
-  {key:'luft',name:'Luftbild (swisstopo)',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,attribution:'© swisstopo | Geodaten Stadt Bern'}},
   {key:'grau',name:'Landeskarte grau (swisstopo)',url:ST+'ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18,attribution:'© swisstopo | Geodaten Stadt Bern'}}
 ];
 let baseLayer=null;
 function setBase(key){
-  const b=BASES.find(x=>x.key===key)||BASES[0];
+  const b=BASES.find(x=>x.key===key)||BASES.find(x=>x.key==='luft');
   if(baseLayer)map.removeLayer(baseLayer);
   baseLayer=L.tileLayer(b.url,b.o).addTo(map);baseLayer.bringToBack();
-  try{localStorage.setItem('bz-base',b.key)}catch(e){}
   return b.key;
 }
-let savedBase='osm';try{savedBase=localStorage.getItem('bz-base')||'osm'}catch(e){}
+let savedBase='luft';try{savedBase=localStorage.getItem('bz-karte')||'luft'}catch(e){}
 savedBase=setBase(savedBase);
 const renderer=L.canvas({padding:.3});
 
@@ -260,8 +277,10 @@ async function init(){
     zones=await zp;
     LAYERS.forEach((l,i)=>{
       const feats=res[i];l.count=feats.reduce((s,f)=>s+(f.properties.Anzahl_parkfelder||0),0);
-      groups[l.key]=L.geoJSON(feats,{renderer,style:{color:l.color,weight:3,fillColor:l.color,fillOpacity:.75,opacity:.95},
+      const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
+      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},
         onEachFeature:(f,lay)=>lay.on('click',e=>L.popup().setLatLng(e.latlng).setContent(popupHtml(f.properties,e.latlng.lat,e.latlng.lng)).openOn(map))});
+      groups[l.key]=L.layerGroup([halo,main]);
       if(l.key==='blau')blue=feats.map(f=>({f,c:centroid(f.geometry)}));
       if(l.on)groups[l.key].addTo(map);
     });
@@ -335,21 +354,27 @@ function drawDial(markMin){
 function updateDisc(){
   const [h,m]=($('t').value||'08:00').split(':').map(Number);const mins=h*60+m;const dow=+$('dow').value;
   const r=calc(dow,mins);
-  if(r.free){drawDial(null);$('res').innerHTML=`<div class="lbl">Sonntag oder Feiertag</div><p>In der blauen Zone gilt keine Parkzeitbeschränkung, ausser eine Zusatztafel zeigt etwas anderes.</p>`;return}
+  if(r.free){
+    $('answer').innerHTML=`<div class="lbl">Sonntag oder Feiertag</div><div class="big">Keine Limite</div><div class="sub">Keine Parkscheibe nötig, ausser eine Zusatztafel zeigt etwas anderes.</div>`;
+    $('steps').innerHTML='';return}
+  const dayTxt=r.day==='Montag'?'am Montag':r.day==='morgen'?'morgen':'heute';
+  let why='Eine Stunde ab dem Strich, auf den du die Scheibe gestellt hast.';
+  if(r.lunch)why='Mittagsregel: Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben.';
+  else if(r.night&&mins<480)why='Nachtregel: Wer vor 8.00 Uhr ankommt, darf bis 9.00 Uhr bleiben.';
+  else if(r.night)why=`Nachtregel: Wer ab 18.00 Uhr ankommt, darf bis 9.00 Uhr am nächsten Werktag bleiben${r.day==='Montag'?' (der Sonntag ist frei)':''}.`;
+  $('answer').innerHTML=`<div class="lbl">Du darfst parkieren bis</div><div class="big">${hm(r.dep)} Uhr</div><div class="sub">${dayTxt}</div>`;
+  $('steps').innerHTML=`
+    <li><span class="n">1</span><span>Du kommst um <b>${hm(mins)} Uhr</b> an.</span><span></span></li>
+    <li><span class="n">2</span><span>Stelle die blaue Parkscheibe auf <b>${hm(r.mark)} Uhr</b>.<small>Immer auf den nächsten Halbstunden-Strich nach deiner Ankunft, nicht auf die genaue Uhrzeit.</small></span><svg class="dial" id="dial" viewBox="0 0 100 100" role="img" aria-label="Parkscheibe auf ${hm(r.mark)} Uhr"></svg></li>
+    <li><span class="n">3</span><span>Fahre spätestens <b>${dayTxt} um ${hm(r.dep)} Uhr</b> weg.<small>${esc(why)}</small></span><span></span></li>`;
   drawDial(r.mark);
-  const until=r.day?`${r.day} ${hm(r.dep)}`:hm(r.dep);
-  let extra='';
-  if(r.lunch)extra='Mittagsregel: Ankunft zwischen 11.30 und 13.29 Uhr, Parkieren bis 14.30 Uhr.';
-  else if(r.night)extra='Nachtregel: Bei Ankunft zwischen 18.00 und 7.59 Uhr darfst du bis 9.00 Uhr parkieren (am Abend: bis 9.00 Uhr am nächsten Werktag). Zwischen 19.00 und 7.59 Uhr braucht es keine Scheibe, wenn du vor 8.00 Uhr wegfährst.';
-  else extra='Eine Stunde ab dem eingestellten Strich.';
-  $('res').innerHTML=`<div class="lbl">Scheibe einstellen auf</div><div class="big">${hm(r.mark)}</div><p>Wegfahren bis <b>${esc(until)}</b></p><p class="note" style="margin-top:6px">${extra}</p>`;
 }
 function setNow(){const d=new Date();$('t').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('dow').value=String(d.getDay());updateDisc()}
 $('t').addEventListener('input',updateDisc);$('dow').addEventListener('change',updateDisc);$('now').addEventListener('click',setNow);
 setNow();
 
 $('bases').innerHTML=BASES.map(b=>`<label><input type="radio" name="base" value="${b.key}" ${b.key===savedBase?'checked':''}>${esc(b.name)}</label>`).join('');
-$('bases').addEventListener('change',e=>{if(e.target.name==='base')setBase(e.target.value)});
+$('bases').addEventListener('change',e=>{if(e.target.name!=='base')return;setBase(e.target.value);try{localStorage.setItem('bz-karte',e.target.value)}catch(err){}});
 init();
 }
 </script>
