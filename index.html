@@ -203,6 +203,11 @@ button,input,select{font:inherit;color:inherit}
 .pop table{border-collapse:collapse}
 .pop td{padding:1px 0;vertical-align:top}
 .pop td:first-child{color:#5b6878;padding-right:10px;white-space:nowrap}
+.pop .psub{color:#5b6878;font-size:14px;margin:-2px 0 8px}
+.pop .pnote{margin:6px 0 0;font-size:13px;color:#5b6878}
+.pop .pbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.pop .pbtn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;background:#0b5cad;color:#fff!important;font-weight:600;text-decoration:none}
+.pop .plink{color:#0b5cad;font-weight:600;font-size:14px}
 .legend{background:#fff;color:#17202b;padding:6px 10px;border-radius:6px;font:13px "Barlow",sans-serif;box-shadow:0 1px 4px rgb(0 0 0/.25)}
 </style>
 <main id="map" aria-label="Karte"></main>
@@ -261,11 +266,42 @@ function inGeom(pt,g){const polys=g.type==='Polygon'?[g.coordinates]:g.coordinat
 function zoneAt(lat,lng){const z=zones.find(f=>f.properties.PKZ_name&&inGeom([lng,lat],f.geometry));return z?z.properties:null}
 function fmtDate(ms){if(!ms)return'';const d=new Date(ms);return d.toLocaleDateString('de-CH')}
 
-function popupHtml(p,lat,lng){
+const TYPES={'P blau (APK)':'Blaue Zone mit Anwohnerparkkarte','P weiss (APK)':'Weisse Zone mit Anwohnerparkkarte'};
+function typeName(p){return TYPES[p.Art_beschrieb]||p.Art_beschrieb||'Parkfeld'}
+function popupHtml(p,lat,lng,addr){
   const z=zoneAt(lat,lng);
-  const rows=[['Typ',p.Art_beschrieb],['Parkfelder',p.Anzahl_parkfelder],['Parkkartenzone',z?z.PKZ_name+(z.Info_beschrieb==='Auch Sonntags'?' (auch sonntags)':''):'nicht ermittelt'],
-    ['Lagegenauigkeit',p.Lage_beschrieb],['Bemerkung',p.Bemerkung],['Stand',fmtDate(p.Letzte_Aenderung)]].filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!=='');
-  return `<div class="pop"><h3>${esc(p.Art_beschrieb||'Parkfeld')}</h3><table>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`;
+  const title=addr===undefined?'Adresse wird gesucht …':(addr?addr.street:'Adresse unbekannt');
+  const sub=addr&&addr.place?addr.place:'';
+  const rows=[['Typ',typeName(p)],['Parkfelder',p.Anzahl_parkfelder],['Parkkartenzone',z?z.PKZ_name+(z.Info_beschrieb==='Auch Sonntags'?' (auch sonntags)':''):'nicht ermittelt'],
+    ['Bemerkung',p.Bemerkung],['Stand',fmtDate(p.Letzte_Aenderung)]].filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!=='');
+  const inexact=/ungenau/i.test(p.Lage_beschrieb||'')?'<p class="pnote">Lage auf der Karte ungefähr.</p>':'';
+  const g='https://www.google.com/maps/search/?api=1&query='+lat.toFixed(6)+','+lng.toFixed(6);
+  const r='https://www.google.com/maps/dir/?api=1&destination='+lat.toFixed(6)+','+lng.toFixed(6);
+  return `<div class="pop"><h3>${esc(title)}</h3>${sub?`<div class="psub">${esc(sub)}</div>`:''}<table>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>${inexact}<div class="pbtns"><a class="pbtn" href="${r}" target="_blank" rel="noopener">Route in Google Maps</a><a class="plink" href="${g}" target="_blank" rel="noopener">Auf Google Maps zeigen</a></div></div>`;
+}
+const addrCache={};
+async function addressAt(lat,lng){
+  const k=lat.toFixed(5)+','+lng.toFixed(5);if(k in addrCache)return addrCache[k];
+  const d=0.0015,ext=`&sr=4326&imageDisplay=400,400,96&mapExtent=${lng-d},${lat-d},${lng+d},${lat+d}&returnGeometry=true&lang=de`;
+  const base=`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryPoint&geometry=${lng},${lat}`;
+  let out=null;
+  try{
+    for(const tol of [40,120]){
+      const j=await fetch(base+ext+'&tolerance='+tol+'&layers=all:ch.bfs.gebaeude_wohnungs_register').then(r=>r.json());
+      const c=(j.results||[]).filter(x=>x.attributes&&x.attributes.strname&&x.attributes.deinr&&x.geometry)
+        .map(x=>({a:x.attributes,dd:(x.geometry.x-lng)**2+(x.geometry.y-lat)**2})).sort((u,v)=>u.dd-v.dd)[0];
+      if(c){const s=Array.isArray(c.a.strname)?c.a.strname[0]:c.a.strname;out={street:`${s} ${c.a.deinr}`,place:`${c.a.dplz4||''} ${c.a.dplzname||''}`.trim()};break}
+    }
+    if(!out){
+      const j=await fetch(base+ext+'&tolerance=40&layers=all:ch.swisstopo.amtliches-strassenverzeichnis').then(r=>r.json());
+      const a=(j.results||[])[0];if(a)out={street:a.attributes.label,place:a.attributes.zip_label||''};
+    }
+  }catch(e){out=null}
+  addrCache[k]=out;return out;
+}
+function openFieldPopup(p,ll){
+  const pop=L.popup().setLatLng(ll).setContent(popupHtml(p,ll.lat,ll.lng)).openOn(map);
+  addressAt(ll.lat,ll.lng).then(a=>{if(map.hasLayer(pop))pop.setContent(popupHtml(p,ll.lat,ll.lng,a))});
 }
 
 function setStatus(html,pct){$('status').innerHTML=html;if(pct!=null)$('prog').style.width=Math.min(100,pct)+'%'}
@@ -279,7 +315,7 @@ async function init(){
       const feats=res[i];l.count=feats.reduce((s,f)=>s+(f.properties.Anzahl_parkfelder||0),0);
       const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
       const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},
-        onEachFeature:(f,lay)=>lay.on('click',e=>L.popup().setLatLng(e.latlng).setContent(popupHtml(f.properties,e.latlng.lat,e.latlng.lng)).openOn(map))});
+        onEachFeature:(f,lay)=>lay.on('click',e=>openFieldPopup(f.properties,e.latlng))});
       groups[l.key]=L.layerGroup([halo,main]);
       if(l.key==='blau')blue=feats.map(f=>({f,c:centroid(f.geometry)}));
       if(l.on)groups[l.key].addTo(map);
@@ -311,7 +347,7 @@ function showPlace(lat,lng,label){
   $('here').innerHTML=`<b>${esc(label)}</b><br>`+(z?`Parkkartenzone <span class="zonebadge">${esc(z.PKZ_name)}</span>${z.Info_beschrieb==='Auch Sonntags'?' gilt auch sonntags':''}`:'Keine Parkkartenzone an diesem Punkt gefunden.');
   const near=blue.map(b=>({b,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
   $('near').innerHTML=near.length?near.map((n,i)=>`<li><button data-i="${i}"><span>${(k=>k===1?'1 blaues Feld':(k||'?')+' blaue Felder')(n.b.f.properties.Anzahl_parkfelder)}<br><span class="n">${esc(n.b.f.properties.Lage_beschrieb||'')}</span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button></li>`).join(''):'';
-  $('near').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const n=near[+btn.dataset.i];map.setView(n.b.c,19);L.popup().setLatLng(n.b.c).setContent(popupHtml(n.b.f.properties,n.b.c[0],n.b.c[1])).openOn(map)};
+  $('near').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const n=near[+btn.dataset.i];map.setView(n.b.c,19);openFieldPopup(n.b.f.properties,L.latLng(n.b.c))};
 }
 async function geocode(text){
   const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(/bern/i.test(text)?'':' Bern'));
