@@ -228,6 +228,14 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .setbtn{position:fixed;left:16px;bottom:calc(var(--peek) + 16px);z-index:1000;height:56px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
 .setbtn[aria-expanded="true"]{background:var(--blue-l)}
+.setbtn{padding:0 18px 0 8px}
+.sbthumb{position:relative;width:40px;height:40px;border-radius:50%;flex:none;background:#c9d1da center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sbthumb svg{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--ink-blue);box-shadow:0 0 0 2px #fff}
+.sbtxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.1}
+.sbbase{font-size:15px;font-weight:600}
+.sbsw{display:flex;gap:4px}.sbsw:empty{display:none}
+.sbsw i{width:16px;height:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sbcount{display:none}
 #setCard{width:360px;bottom:calc(var(--peek) + 84px);left:16px}
 #setCard .tip{top:auto;bottom:-8px;left:30px;border-radius:0 0 3px 0}
 .bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
@@ -241,8 +249,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 </style>
 <button class="setbtn" id="setBtn" aria-expanded="false" aria-controls="setCard">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
-  <span class="lbltxt">Karte und Ebenen</span>
+  <span class="sbthumb" id="sbThumb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+  <span class="sbtxt lbltxt"><span class="sbbase" id="sbBase">Karte und Ebenen</span><span class="sbsw" id="sbSw"></span></span>
+  <span class="sbcount" id="sbCount" aria-hidden="true"></span>
 </button>
 <section class="card" id="setCard" aria-label="Karte und Ebenen">
   <div class="tip" aria-hidden="true"></div>
@@ -375,6 +384,10 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .ctrls{top:auto;bottom:calc(var(--peek) + 88px);right:12px}
   .zoom{display:none}
   .setbtn{left:14px;width:56px;padding:0;justify-content:center;border-radius:50%}
+  .sbthumb{width:46px;height:46px}
+  .sbthumb svg{display:none}
+  .sbcount{display:flex;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink-blue);color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+  .sbcount:empty{display:none}
   .coffee{right:14px;width:56px;padding:0;justify-content:center;border-radius:50%}
   .coffee .h{background:none}
   .lbltxt,.hidem{display:none}
@@ -440,12 +453,24 @@ function setBase(key){
   baseLayer=L.tileLayer(b.url,b.o).addTo(map);baseLayer.bringToBack();
   updAttr();
   document.querySelectorAll('#bases button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===b.key)));
+  updSetBtn();
 }
 try{baseKey=localStorage.getItem('bz-karte')||'luft'}catch(e){}
 /* Vorschaubild je Karte: eine echte Kachel aus dem Stadtzentrum */
 const TZ=15,TX=Math.floor((C.center[1]+180)/360*2**TZ),TY=Math.floor((1-Math.log(Math.tan(C.center[0]*Math.PI/180)+1/Math.cos(C.center[0]*Math.PI/180))/Math.PI)/2*2**TZ);
 $('bases').innerHTML=BASES.map(b=>`<button data-k="${b.key}" aria-pressed="false"><img alt="" loading="lazy" src="${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}">${esc(b.name)}</button>`).join('');
 $('bases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setBase(b.dataset.k);try{localStorage.setItem('bz-karte',b.dataset.k)}catch(err){}});
+function updSetBtn(){
+  const b=BASES.find(x=>x.key===baseKey)||BASES[0];
+  $('sbThumb').style.backgroundImage=`url("${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}")`;
+  $('sbBase').textContent=b.name;
+  let on=[];
+  try{on=LAYERS.filter(l=>groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
+  if(groups.zonen&&map.hasLayer(groups.zonen))on.push({n:'Parkkartenzonen',c:'background:rgba(77,123,255,.3);box-shadow:inset 0 0 0 1.5px #2f5bff'});
+  $('sbSw').innerHTML=on.map(o=>`<i style="${o.c}" title="${esc(o.n)}"></i>`).join('');
+  $('sbCount').textContent=on.length?String(on.length):'';
+  $('setBtn').setAttribute('aria-label',`Karte und Ebenen. Hintergrund: ${b.name}${on.length?'. Ebenen: '+on.map(o=>o.n).join(', '):''}`);
+}
 setBase(baseKey);
 $('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();
 
@@ -545,9 +570,10 @@ async function init(){
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
   const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:fmt(l.count)})),{key:'zonen',name:'Parkkartenzonen',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 Zone':nz+' Zonen'}];
+  setTimeout(updSetBtn);
   $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
 }
-$('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
+$('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn()});
 
 /* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
 const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard'),city:$('cityCard')};
@@ -590,7 +616,7 @@ $('sheetHead').onclick=()=>sheetTo(!sheetOpen());
 let zHi=null,zPop=null;
 function focusZone(name){
   const fs=zones.filter(z=>z.z.name===name);if(!fs.length)return;
-  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#layers input[data-k=zonen]');if(cb)cb.checked=true}
+  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#layers input[data-k=zonen]');if(cb)cb.checked=true;updSetBtn()}
   if(zHi)map.removeLayer(zHi);map.closePopup();
   zHi=L.geoJSON(fs.map(f=>({type:'Feature',geometry:f.geometry,properties:{}})),{renderer:zoneRenderer,interactive:false,style:{color:'#ffcc00',weight:5,opacity:1,fillColor:'#ffdd00',fillOpacity:.28}}).addTo(map);
   sheetTo(false);
