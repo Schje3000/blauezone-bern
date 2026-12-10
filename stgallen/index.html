@@ -43,7 +43,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <body>
 
 <style>
-#map{position:fixed;inset:0;background:#2a3328}
+#map{position:absolute;top:0;left:0;width:100%;height:100vh;height:100dvh;background:#2a3328}
 .leaflet-container{font:inherit}
 .leaflet-popup-content{font:15px/1.45 "Barlow",system-ui,sans-serif;margin:12px 14px}
 .pop{min-width:250px;max-width:300px;--pc:var(--ink-blue);--pt:#e6f0ff;--pd:#0c447c}
@@ -343,9 +343,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 </style>
 
 <style>
-.info{position:relative;z-index:1500;width:min(980px,calc(100% - 32px));margin:100vh auto 0;margin-top:100dvh;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);padding:0 24px 40px}
-.sheethead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:72px;margin:0 0 18px;padding:0;border:0;background:none;color:var(--ink-blue);font-weight:600;font-size:17px;cursor:grab;touch-action:pan-y}
-.sheethead .bar{width:48px;height:5px;border-radius:3px;background:#c8d0da}
+.info{position:relative;z-index:1500;width:100%;margin:100vh 0 0;margin-top:100dvh;background:#fff;border-top:1px solid var(--line);padding:0 24px 40px}
+.sheethead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;margin:0 0 18px;padding:0;border:0;background:none;color:var(--ink-blue);font-weight:600;font-size:17px;cursor:grab;touch-action:pan-y}
+.sheethead .bar{display:none}
 .sheethead .lbl{display:flex;align-items:center;gap:8px}
 .sheethead svg{transition:transform .25s}
 .infobtn{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
@@ -355,6 +355,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .sheetfoot button{border:0;background:none;padding:6px 0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .info .in{max-width:860px;margin:0 auto}
 .info h1{font:700 clamp(32px,4.4vw,46px)/1.08 "Barlow Semi Condensed",sans-serif;margin:0 0 14px}
+.info h1 .eyebrow{display:block;margin:0 0 8px;font:700 15px/1.2 "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-blue)}
 .info h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}
 .info h3{font:600 18px/1.3 "Barlow",sans-serif;margin:0 0 6px}
 .info p,.info li,.info td{font-size:17px;line-height:1.6}
@@ -386,7 +387,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .links a.alt{background:var(--blue-l);color:var(--ink-blue)}
 .srcnote{font-size:14px!important;color:var(--mute);margin-top:30px!important}
 @media (max-width:760px){
-  .info{width:100%;padding:0 18px 40px;border-radius:24px 24px 0 0}
+  .info{padding:0 18px 40px}
   .sheethead{font-size:16px;margin-bottom:12px}
   .infobtn{bottom:calc(var(--peek) + 86px);height:40px;font-size:14px;padding:0 15px}
   .stats{grid-template-columns:1fr;gap:8px}
@@ -399,7 +400,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="info" id="info" aria-labelledby="infoH1">
 <div class="in">
 <button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Zurück zur Karte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
-<h1 id="infoH1">Blaue Zone St. Gallen: Karte aller blauen Parkfelder</h1>
+<h1 id="infoH1"><span class="eyebrow">Blaue Zone St. Gallen</span> Karte aller blauen Parkfelder</h1>
 <p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt St. Gallen, aus den offenen Daten der Stadt (Stand Juli 2023). Tippe auf ein Feld für Adresse, Regel und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
 <div class="stats">
 <div><b>rund 6 300</b><span>blaue Parkfelder</span></div>
@@ -830,7 +831,7 @@ function focusZone(name){
 document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>focusZone(b.dataset.zone));
 map.on('popupclose',e=>{if(zHi&&e.popup===zPop){map.removeLayer(zHi);zHi=null;zPop=null}});
 function sheetLbl(){const o=sheetOpen();$('infoBtn').setAttribute('aria-expanded',String(o))}
-addEventListener('scroll',sheetLbl,{passive:true});sheetLbl();
+addEventListener('scroll',()=>{sheetLbl();if(openCard&&scrollY>40)show(null)},{passive:true});sheetLbl();
 /* Wischen auf der Blattkante: hoch öffnet, runter schliesst */
 let ty=null;$('sheetHead').addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
 $('sheetHead').addEventListener('touchend',e=>{if(ty===null)return;const dy=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(dy)>25)sheetTo(dy<0)},{passive:true});
