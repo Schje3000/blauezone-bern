@@ -12,8 +12,8 @@ BASE_URL = "https://blauezonen.ch"
 CITIES = [
     {"key": "bern", "name": "Bern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]},
     {"key": "luzern", "name": "Luzern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]},
+    {"key": "stgallen", "name": "St. Gallen", "live": True, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]},
     {"key": "zuerich", "name": "Zürich", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]},
-    {"key": "stgallen", "name": "St. Gallen", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.4245, 9.3767]},
     {"key": "biel", "name": "Biel/Bienne", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]},
 ]
 
@@ -55,6 +55,25 @@ CITY_CONF = {
     },
 }
 
+CITY_CONF["stgallen"] = {
+    "key": "stgallen", "name": "St. Gallen", "center": [47.4245, 9.3767], "zoom": 15,
+    "source": "Daten Stadt St.Gallen",
+    "stand": "5.7.2023",
+    "order": {"url": "https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkzonen.html", "by": "Stadt St.Gallen", "label": "EBZ-Bewilligung ↗"},
+    "blueSub": "Mo bis Sa, 8 bis 19 Uhr · über Nacht ohne Bewilligung nur 1× pro Woche",
+    "night": "In der Erweiterten Blauen Zone von St. Gallen darfst du ohne Bewilligung nur einmal pro Kalenderwoche über Nacht (19 bis 8 Uhr) parkieren.",
+    "src": {"type": "ods", "url": "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/ppv-parkflaeche"},
+    "zones": None,
+    "layers": [
+        {"key": "blau", "name": "Erweiterte Blaue Zone", "color": "#0a7cff", "on": True, "where": 'markierungsart="Erweiterte Blaue Zone"'},
+        {"key": "weiss", "name": "Weisse Zone", "color": "#8a97a6", "on": False, "where": 'markierungsart="Weisse Zone (nicht bewirtschaftet)"'},
+        {"key": "paid", "name": "Weiss mit Parkuhr", "color": "#e07a1f", "on": False, "where": 'markierungsart="Weiss (bewirtschaftet)"'},
+    ],
+    "title": "Blaue Zone St. Gallen: Karte aller blauen Parkfelder",
+    "desc": "Interaktive Karte aller Parkfelder der Erweiterten Blauen Zone in St. Gallen, mit Adresssuche, Nachtregel und Parkscheiben-Rechner. Offene Daten der Stadt St.Gallen.",
+    "ogdesc": "Wo darf ich in St. Gallen mit Parkscheibe parkieren und wie lange? Karte der Erweiterten Blauen Zone mit Parkscheiben-Rechner.",
+}
+
 LEGAL = """<div class="modal" id="legalModal">
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Impressum und Datenschutz">
     <div class="cardhead" style="align-items:center">
@@ -68,14 +87,15 @@ LEGAL = """<div class="modal" id="legalModal">
     <div class="tabpane" data-pane="impressum">
       <h2>Impressum</h2>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
-      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern und Luzern und steht in keiner Verbindung zu ihnen.</p>
+      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
       <h2>Datenschutz</h2>
-      <p>Diese Seite setzt keine Cookies, hat kein Tracking und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
+      <p>Diese Seite setzt keine Cookies und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
+      <p><b>Besucherstatistik:</b> Für eine grobe Statistik der Seitenaufrufe nutzen wir GoatCounter (goatcounter.com). GoatCounter setzt keine Cookies und speichert laut Anbieter keine Personendaten dauerhaft. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmgrösse und das Land, ohne Bezug zu einer Person.</p>
       <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
-      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch oder map.stadtluzern.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
+      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch, map.stadtluzern.ch oder daten.stadt.sg.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
       <p><b>Weiterleitungen:</b> Erst wenn du darauf tippst, öffnet sich Google Maps (Route) oder die Spendenseite von TWINT oder Buy Me a Coffee. Dort gelten deren Datenschutzbestimmungen.</p>
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
@@ -84,6 +104,7 @@ LEGAL = """<div class="modal" id="legalModal">
       <p>Alle Angaben ohne Gewähr. Massgebend ist immer die Signalisation vor Ort. Für Bussen wird keine Haftung übernommen.</p>
       <p><b>Bern:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt-bern"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden.</p>
       <p><b>Luzern:</b> Geodaten Stadt Luzern, Geoinformationszentrum (Öffentlicher Parkplatz, Parkkartenzonen), bei jedem Aufruf live abgefragt.</p>
+      <p><b>St. Gallen:</b> Stadt St.Gallen, Open Data (Parkplätze und Parkflächen der Stadt St.Gallen), Datenstand 5.7.2023, bei jedem Aufruf abgefragt. Freie Nutzung mit Quellenangabe.</p>
       <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
@@ -110,6 +131,16 @@ INFO = {
     },
 }
 
+INFO["stgallen"] = {
+    "felder": "rund 6 300", "zonen": "1×", "zonen_txt": "pro Woche über Nacht ohne Bewilligung",
+    "zones": [], "zone_intro": "", "sunday": "Laut Stadt St.Gallen brauchst du in der Erweiterten Blauen Zone an Sonn- und Feiertagen von 8 bis 19 Uhr keine Bewilligung.",
+    "stand_txt": "Juli 2023", "live_txt": "aus den offenen Daten der Stadt (Stand Juli 2023)",
+    "night": "Tagsüber gilt die normale Regel: werktags von 8 bis 19 Uhr eine Stunde mit Parkscheibe. Über Nacht, von 19 bis 8 Uhr, darfst du in der Erweiterten Blauen Zone laut Stadt St.Gallen nur einmal pro Kalenderwoche ohne Bewilligung parkieren. Wer öfter über Nacht parkiert, braucht eine Nachtparkbewilligung.",
+    "extra": '<h2>Erweiterte Blaue Zone in St. Gallen</h2>\n<p>In St. Gallen heissen die blauen Felder Erweiterte Blaue Zone (EBZ). Mit der Parkscheibe gilt tagsüber die Regel der blauen Zone. Länger parkieren darfst du nur mit einer Bewilligung der Stadt, zum Beispiel als Anwohnerin oder Anwohner in deinem Sektor, als Pendlerin oder Pendler oder mit einer Tagesbewilligung. Über Nacht darfst du ohne Bewilligung nur einmal pro Kalenderwoche parkieren. Bewilligungen gibt es bei der Stadtpolizei und über Parkingpay. Preise und Bedingungen legt die Stadt fest:</p>\n<ul><li><a href="https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkzonen.html" target="_blank" rel="noopener">Erweiterte Blaue Zone, Stadt St.Gallen</a></li></ul>\n<p>Die offenen Daten der Stadt St.Gallen zu den Parkfeldern stammen vom Juli 2023. Neuere Änderungen fehlen auf der Karte. Massgebend ist die Signalisation vor Ort.</p>',
+    "karten": "",
+    "laenger": "Mit einer Bewilligung für die Erweiterte Blaue Zone der Stadt St.Gallen, etwa für Anwohnende, Pendelnde oder als Tagesbewilligung. Sonst bleiben Felder mit Parkuhr oder ein Parkhaus.",
+}
+
 
 def faq(key):
     n = CITY_CONF[key]["name"]; i = INFO[key]
@@ -121,9 +152,23 @@ def faq(key):
         ("Brauche ich am Samstag eine Parkscheibe?", "Ja. Der Samstag gilt als Werktag. Die Parkscheibe ist also auch samstags von 8.00 bis 19.00 Uhr nötig."),
         ("Und am Sonntag und an Feiertagen?", so),
         ("Was gilt über Mittag?", "Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben."),
-        ("Was gilt am Abend und in der Nacht?", "Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr am Morgen des nächsten Werktags bleiben. Zwischen 19.00 und 8.00 Uhr brauchst du keine Parkscheibe, wenn du vor 8.00 Uhr wegfährst."),
+        ("Was gilt am Abend und in der Nacht?", i.get("night") or "Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr am Morgen des nächsten Werktags bleiben. Zwischen 19.00 und 8.00 Uhr brauchst du keine Parkscheibe, wenn du vor 8.00 Uhr wegfährst."),
         ("Wie kann ich länger als eine Stunde parkieren?", i["laenger"]),
     ]
+
+
+def zone_html(n, i):
+    import html as H
+    if not i["zones"]:
+        return ""
+    chips = "".join(f'<li><button type="button" data-zone="{H.escape(z)}" aria-label="Zone {H.escape(z)} auf der Karte zeigen">{H.escape(z)}</button></li>' for z in i["zones"])
+    return f"""<h2>Parkkarten in {n}</h2>
+{i["karten"]}
+
+<h2>Parkkartenzonen in {n}</h2>
+<p>{i["zone_intro"]}</p>
+<ul class="zchips">{chips}</ul>
+<p>Tippe auf eine Zone, um sie auf der Karte zu sehen. Unter „Karte und Ebenen“ blendest du alle Zonen ein, und bei einer Adresssuche zeigt die Karte, in welcher Zone der Ort liegt.</p>"""
 
 
 def info_html(key):
@@ -136,13 +181,13 @@ def info_html(key):
 <div class="in">
 <button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Zurück zur Karte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
 <h1 id="infoH1">Blaue Zone {n}: Karte aller blauen Parkfelder</h1>
-<p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt {n}, live aus den Geodaten der Stadt. Tippe auf ein Feld für Adresse, Parkkartenzone und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
+<p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt {n}, {i.get("live_txt", "live aus den Geodaten der Stadt")}. Tippe auf ein Feld für Adresse, {"Parkkartenzone" if i["zones"] else "Regel"} und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
 <div class="stats">
 <div><b>{i["felder"]}</b><span>blaue Parkfelder</span></div>
 <div><b>{i["zonen"]}</b><span>{i["zonen_txt"]}</span></div>
 <div><b>1 Std.</b><span>mit Parkscheibe, werktags</span></div>
 </div>
-<p class="srcnote" style="margin-top:4px!important">Zahlen: {c["source"]}, Stand Dezember 2026.</p>
+<p class="srcnote" style="margin-top:4px!important">Zahlen: {c["source"]}, Stand {i.get("stand_txt", "Dezember 2026")}.</p>
 
 <h2>Die Regeln der blauen Zone</h2>
 <p>An Werktagen, also Montag bis Samstag, brauchst du von 8.00 bis 19.00 Uhr eine Parkscheibe. Du stellst sie nicht auf die genaue Ankunftszeit, sondern auf den nächsten Halbstunden-Strich. Ab dort darfst du eine Stunde bleiben.</p>
@@ -159,13 +204,8 @@ def info_html(key):
 <h2>Samstag, Sonntag und Feiertage</h2>
 <p>Der Samstag ist ein Werktag, die Parkscheibe gilt also auch dann. An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung nicht, ausser eine Zusatztafel sagt etwas anderes.{(" " + i["sunday"]) if i["sunday"] else ""}</p>
 
-<h2>Parkkarten in {n}</h2>
-{i["karten"]}
-
-<h2>Parkkartenzonen in {n}</h2>
-<p>{i["zone_intro"]}</p>
-<ul class="zchips">{"".join(f'<li><button type="button" data-zone="{H.escape(z)}" aria-label="Zone {H.escape(z)} auf der Karte zeigen">{H.escape(z)}</button></li>' for z in i["zones"])}</ul>
-<p>Tippe auf eine Zone, um sie auf der Karte zu sehen. Unter „Karte und Ebenen“ blendest du alle Zonen ein, und bei einer Adresssuche zeigt die Karte, in welcher Zone der Ort liegt.</p>
+{i.get("extra", "")}
+{zone_html(n, i)}
 
 <h2>Häufige Fragen</h2>
 <div class="faq">
@@ -184,7 +224,7 @@ def info_html(key):
 
 def city_page(key):
     c = CITY_CONF[key]
-    conf = {k: c[k] for k in ("key", "name", "center", "zoom", "source", "src", "zones", "order")}
+    conf = {k: c.get(k) for k in ("key", "name", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night")}
     layers = []
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}

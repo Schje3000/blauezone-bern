@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Bern und Luzern</title>
-<meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Live-Daten der Städte Bern und Luzern, weitere Schweizer Städte folgen.">
+<meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Daten der Städte Bern, Luzern und St. Gallen, weitere Schweizer Städte folgen.">
 <meta name="theme-color" content="#0068e0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blaue Zone: Wo und wie lange darf ich parkieren?">
-<meta property="og:description" content="Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit Live-Daten der Städte.">
+<meta property="og:description" content="Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit offenen Daten der Städte.">
 <meta property="og:image" content="https://blauezonen.ch/og.png">
 <meta property="og:url" content="{{URL}}">
 <link rel="canonical" href="{{URL}}">
@@ -137,6 +137,7 @@ a.cc:hover{outline:3px solid var(--blue)}
   .hidem{display:none}
 }
 </style>
+<script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -147,7 +148,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 
   <main class="hero">
     <h1>Wo und wie lange darf ich parkieren?</h1>
-    <p class="lead">Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit Live-Daten der Städte.</p>
+    <p class="lead">Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit offenen Daten der Städte.</p>
     <div class="searchwrap">
       <div class="spill">
         <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -232,7 +233,7 @@ try{
 
 /* Städte */
 $('grid').innerHTML=CITIES.map(c=>c.live
-  ?`<li><a class="cc" href="/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Live-Daten</span></a></li>`
+  ?`<li><a class="cc" href="/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.badge||'Live-Daten')}</span></a></li>`
   :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Demnächst verfügbar</span></div></li>`).join('');
 $('rulesCta').innerHTML=LIVE.map(c=>`<a href="/${c.key}/">Karte ${esc(c.name)}</a>`).join('');
 try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`/${c.key}/`;$('recent').innerHTML=`Zuletzt angesehen: ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
