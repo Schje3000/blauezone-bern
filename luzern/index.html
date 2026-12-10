@@ -52,7 +52,12 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop td{padding:1px 0;vertical-align:top}
 .pop td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
 .pop .pnote{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.pop .pbtns{margin-top:12px}
+.pop .pbtns{margin-top:12px;display:grid;gap:8px}
+.pop .pbtn.alt{background:var(--blue-l);color:var(--ink-blue)!important}
+.pop .zlink{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--ink-blue)}
+.zlbl{background:none;border:0}
+.zlbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a49d8;font:700 14px/1.3 "Barlow Semi Condensed",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hidezl .zlbl{display:none}
 .pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--ink-blue);color:#fff!important;font-weight:600;text-decoration:none}
 </style>
 <main id="map" aria-label="Karte der blauen Zonen in Luzern"></main>
@@ -478,13 +483,25 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
-const C={"key": "luzern", "name": "Luzern", "center": [47.0502, 8.3093], "zoom": 15, "source": "Geodaten Stadt Luzern", "src": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentlicher_parkplatz/MapServer/13", "fields": "OBJECTID,PP_TYP_TEXT,PP_ZAHL,BETRIEBSKONZEPT_TEXT,GEBUEHR_TEXT,BEMERKUNG", "oid": "OBJECTID"}, "zones": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/parkkartenzone/MapServer/14", "fields": "OBJECTID,NAME,PP_TYP_TEXT", "oid": "OBJECTID"}, "layers": [{"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": true, "where": "PP_TYP_TEXT LIKE 'blau%'"}, {"key": "weiss", "name": "Weiss mit Parkscheibe", "color": "#8a97a6", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkscheibe%'"}, {"key": "paid", "name": "Weiss mit Parkuhr", "color": "#e07a1f", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkuhr%'"}]};
+const C={"key": "luzern", "name": "Luzern", "center": [47.0502, 8.3093], "zoom": 15, "source": "Geodaten Stadt Luzern", "src": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentlicher_parkplatz/MapServer/13", "fields": "OBJECTID,PP_TYP_TEXT,PP_ZAHL,BETRIEBSKONZEPT_TEXT,GEBUEHR_TEXT,BEMERKUNG", "oid": "OBJECTID"}, "zones": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/parkkartenzone/MapServer/14", "fields": "OBJECTID,NAME,PP_TYP_TEXT", "oid": "OBJECTID"}, "order": {"url": "https://www.stadtluzern.ch/dienstleistungeninformation/27083", "by": "Stadt Luzern, Parkbewilligung"}, "layers": [{"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": true, "where": "PP_TYP_TEXT LIKE 'blau%'"}, {"key": "weiss", "name": "Weiss mit Parkscheibe", "color": "#8a97a6", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkscheibe%'"}, {"key": "paid", "name": "Weiss mit Parkuhr", "color": "#e07a1f", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkuhr%'"}]};
 const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zürich", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "St. Gallen", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]}];
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
 const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView(C.center,C.zoom);
 const renderer=L.canvas({padding:.3});
+map.createPane('zonen').style.zIndex=350;
+const zoneRenderer=L.canvas({pane:'zonen',padding:.3});
+/* Beschriftungspunkt einer Zone: Mitte der grössten Fläche, sonst ein Punkt im Innern */
+function labelPoint(g){
+  const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+  const area=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]+r[i][0])*(r[j][1]-r[i][1]);return Math.abs(a/2)};
+  const p=polys.slice().sort((a,b)=>area(b[0])-area(a[0]))[0];const r=p[0];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of r){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+  const cand=[[(x0+x1)/2,(y0+y1)/2],[r.reduce((s,q)=>s+q[0],0)/r.length,r.reduce((s,q)=>s+q[1],0)/r.length]];
+  for(let k=1;k<6;k++)for(let m=1;m<6;m++)cand.push([x0+(x1-x0)*k/6,y0+(y1-y0)*m/6]);
+  const c=cand.find(q=>inRing(q,r))||r[0];return[c[1],c[0]];
+}
 const ST='https://wmts.geo.admin.ch/1.0.0/';
 const BASES=[
   {key:'luft',name:'Luftbild',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19}},
@@ -544,8 +561,9 @@ function popupHtml(p,lat,lng,addr){
   const title=addr===undefined?'Adresse wird gesucht …':(addr?addr.street:'Parkfeld');
   const rows=[['Typ',p.typ],['Parkfelder',p.n],['Regel',p.regel],['Gebühr',p.gebuehr],['Parkkartenzone',zoneTxt(z)],['Bemerkung',p.bem],['Stand',fmtDate(p.stand)]].filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!=='');
   const inexact=p.ungenau?'<p class="pnote">Lage auf der Karte ungefähr.</p>':'';
+  const zl=z&&C.order?`<a class="zlink" href="${C.order.url}" target="_blank" rel="noopener">Parkkarte für Zone ${esc(z.name)} bestellen ↗</a>`:'';
   const ll=lat.toFixed(6)+','+lng.toFixed(6);
-  return `<div class="pop"><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<table>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>${inexact}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a></div></div>`;
+  return `<div class="pop"><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<table>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>${zl}${inexact}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a></div></div>`;
 }
 const addrCache={};
 async function addressAt(lat,lng){
@@ -563,8 +581,14 @@ async function addressAt(lat,lng){
   }catch(e){out=null}
   addrCache[k]=out;return out;
 }
+const popOpts=()=>({autoPanPaddingTopLeft:L.point(16,isMobile()?180:110),autoPanPaddingBottomRight:L.point(16,isMobile()?150:90)});
+function zonePopupHtml(z){
+  const sub=z.typ||('Stadt '+C.name);
+  const sun=z.sunday?'<p class="pnote">Laut Daten der Stadt gilt die Zone auch sonntags. Massgebend ist die Zusatztafel vor Ort.</p>':'';
+  return `<div class="pop"><h3>Parkkartenzone ${esc(z.name)}</h3><div class="psub">${esc(sub)}</div><p style="margin:0">Mit einer gültigen Parkkarte für diese Zone darfst du länger parkieren als mit der Parkscheibe. Bezug und Preise regelt die Stadt.</p>${sun}<div class="pbtns"><a class="pbtn" href="${C.order.url}" target="_blank" rel="noopener">Parkkarte bestellen ↗</a></div><p class="pnote">Bestellung: ${esc(C.order.by)}</p></div>`;
+}
 function openFieldPopup(p,ll){
-  const pop=L.popup().setLatLng(ll).setContent(popupHtml(p,ll.lat,ll.lng)).openOn(map);
+  const pop=L.popup(popOpts()).setLatLng(ll).setContent(popupHtml(p,ll.lat,ll.lng)).openOn(map);
   addressAt(ll.lat,ll.lng).then(a=>{if(map.hasLayer(pop))pop.setContent(popupHtml(p,ll.lat,ll.lng,a))});
 }
 
@@ -580,12 +604,14 @@ async function init(){
       const feats=res[i];feats.forEach(f=>{f.properties=NORM[C.key](f.properties||{})});
       l.count=feats.reduce((s,f)=>s+(Number(f.properties.n)||0),0);
       const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
-      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},onEachFeature:(f,lay)=>lay.on('click',e=>openFieldPopup(f.properties,e.latlng))});
+      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;openFieldPopup(f.properties,e.latlng)})});
       groups[l.key]=L.layerGroup([halo,main]);
       if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.stand||0));if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt-'+C.key);if(st)st.textContent=', letzte Änderung am '+dataStand}}
       if(l.on)groups[l.key].addTo(map);
     });
-    groups.zonen=L.geoJSON(zones.map(z=>({type:'Feature',geometry:z.geometry,properties:{}})),{style:{color:'#0a7cff',weight:2,dashArray:'6 6',fill:false,interactive:false}});
+    const zPolys=L.geoJSON(zones.map(z=>({type:'Feature',geometry:z.geometry,properties:{}})),{renderer:zoneRenderer,interactive:false,style:{color:'#2f5bff',weight:2.5,opacity:.95,fillColor:'#4d7bff',fillOpacity:.17}});
+    const zLbls=zones.map(z=>L.marker(labelPoint(z.geometry),{interactive:false,keyboard:false,icon:L.divIcon({className:'zlbl',html:`<span>${esc(z.z.name)}</span>`,iconSize:null})}));
+    groups.zonen=L.layerGroup([zPolys,...zLbls]);
     buildLayerList();
     setStatus(`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
@@ -594,7 +620,7 @@ async function init(){
 }
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
-  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:fmt(l.count)})),{key:'zonen',name:'Parkkartenzonen',sw:'border:2px dashed #0a7cff',on:false,count:nz===1?'1 Zone':nz+' Zonen'}];
+  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:fmt(l.count)})),{key:'zonen',name:'Parkkartenzonen',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 Zone':nz+' Zonen'}];
   $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
 }
 $('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
@@ -626,7 +652,12 @@ $('cityBtn').onclick=()=>toggle('city');$('discBtn').onclick=()=>toggle('disc');
 document.querySelectorAll('.card [data-close]').forEach(b=>b.onclick=()=>show(null));
 addEventListener('resize',()=>{if(openCard)place(openCard)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('legalModal').classList.contains('open'))closeLegal();else{show(null);$('sugg').style.display='none'}}});
-map.on('click',()=>{if(openCard==='set'||openCard==='kafi'||openCard==='city')show(null)});
+map.on('click',e=>{
+  if(openCard==='set'||openCard==='kafi'||openCard==='city')show(null);
+  if(e.originalEvent&&e.originalEvent._field)return;
+  if(groups.zonen&&map.hasLayer(groups.zonen)&&C.order){const z=zoneAt(e.latlng.lat,e.latlng.lng);if(z)L.popup(popOpts()).setLatLng(e.latlng).setContent(zonePopupHtml(z)).openOn(map)}
+});
+const zlZoom=()=>map.getContainer().classList.toggle('hidezl',map.getZoom()<13);map.on('zoomend',zlZoom);zlZoom();
 $('infoBtn').onclick=()=>{show(null);$('info').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('toMap').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('cities').innerHTML=CITIES.map(c=>c.live?`<li><a href="/${c.key}/"${c.key===C.key?' aria-current="page"':''}>${esc(c.name)}<small>Live</small></a></li>`:`<li><span class="c">${esc(c.name)}<small>${esc(c.short)}</small></span></li>`).join('');

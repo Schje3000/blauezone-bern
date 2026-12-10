@@ -21,6 +21,7 @@ CITY_CONF = {
     "bern": {
         "key": "bern", "name": "Bern", "center": [46.948, 7.447], "zoom": 15,
         "source": "Geodaten Stadt Bern",
+        "order": {"url": "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/sue/polizeiinspektorat/orts-und-gewerbepolizei/parkkarten", "by": "Polizeiinspektorat Stadt Bern"},
         "src": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12",
                 "fields": "Objectid,Art_beschrieb,Anzahl_parkfelder,Lage_beschrieb,Bemerkung,Letzte_Aenderung", "oid": "Objectid"},
         "zones": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkkartenzonen/MapServer/1",
@@ -38,6 +39,7 @@ CITY_CONF = {
     "luzern": {
         "key": "luzern", "name": "Luzern", "center": [47.0502, 8.3093], "zoom": 15,
         "source": "Geodaten Stadt Luzern",
+        "order": {"url": "https://www.stadtluzern.ch/dienstleistungeninformation/27083", "by": "Stadt Luzern, Parkbewilligung"},
         "src": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentlicher_parkplatz/MapServer/13",
                 "fields": "OBJECTID,PP_TYP_TEXT,PP_ZAHL,BETRIEBSKONZEPT_TEXT,GEBUEHR_TEXT,BEMERKUNG", "oid": "OBJECTID"},
         "zones": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/parkkartenzone/MapServer/14",
@@ -181,7 +183,7 @@ def info_html(key):
 
 def city_page(key):
     c = CITY_CONF[key]
-    conf = {k: c[k] for k in ("key", "name", "center", "zoom", "source", "src", "zones")}
+    conf = {k: c[k] for k in ("key", "name", "center", "zoom", "source", "src", "zones", "order")}
     layers = []
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}
