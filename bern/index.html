@@ -45,9 +45,18 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 #map{position:fixed;inset:0;background:#2a3328}
 .leaflet-container{font:inherit}
 .leaflet-popup-content{font:15px/1.45 "Barlow",system-ui,sans-serif;margin:12px 14px}
-.pop{min-width:250px}
-.pop h3{margin:0 0 2px;padding-right:18px;font:700 24px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--ink-blue)}
-.pop .psub{color:var(--mute);font-size:14px;margin:0 0 8px}
+.pop{min-width:250px;max-width:300px;--pc:var(--ink-blue);--pt:#e6f0ff;--pd:#0c447c}
+.pop.k-paid{--pc:#c2610f;--pt:#fdf0e3;--pd:#7a3f08}
+.pop.k-weiss{--pc:#4f5d6d;--pt:#eef1f4;--pd:#2c3742}
+.pop.k-kurz{--pc:#6243b8;--pt:#f0ecfb;--pd:#3c2a7a}
+.pop .ppill{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:var(--pt);color:var(--pd);font-size:12px;font-weight:600}
+.pop .prule{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--pt);color:var(--pd)}
+.pop .prule b{display:block;font:700 20px/1.15 "Barlow Semi Condensed",sans-serif}
+.pop .prule span{display:block;font-size:14px;line-height:1.35;margin-top:3px}
+.pop .pmeta{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.pop .pbtn.ghost{background:#fff;color:var(--pc)!important;box-shadow:inset 0 0 0 1.5px var(--pc);height:42px;font-size:15px}
+.pop h3{margin:0 0 2px;padding-right:18px;font:700 24px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--pc,var(--ink-blue))}
+.pop .psub{color:var(--mute);font-size:14px;margin:0}
 .pop table{border-collapse:collapse}
 .pop td{padding:1px 0;vertical-align:top}
 .pop td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
@@ -58,7 +67,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .zlbl{background:none;border:0}
 .zlbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a49d8;font:700 14px/1.3 "Barlow Semi Condensed",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .hidezl .zlbl{display:none}
-.pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--ink-blue);color:#fff!important;font-weight:600;text-decoration:none}
+.pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--pc,var(--ink-blue));color:#fff!important;font-weight:600;text-decoration:none}
 </style>
 <main id="map" aria-label="Karte der blauen Zonen in Bern"></main>
 
@@ -562,7 +571,7 @@ $('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();
 const LAYERS=C.layers;
 const tidy=t=>t?String(t).replace(/(\d{2}):(\d{2})/g,'$1.$2').replace(/\s*-\s*/g,' bis ').replace(/(\d+)\s*min\b/,'$1 Min.'):'';
 const NORM={
-  bern:p=>({n:p.Anzahl_parkfelder,typ:({'P blau (APK)':'Blaue Zone mit Anwohnerparkkarte','P weiss (APK)':'Weisse Zone mit Anwohnerparkkarte'})[p.Art_beschrieb]||p.Art_beschrieb||'Parkfeld',bem:p.Bemerkung,stand:p.Letzte_Aenderung,ungenau:/ungenau/i.test(p.Lage_beschrieb||'')}),
+  bern:p=>({n:p.Anzahl_parkfelder,typ:({'P blau (APK)':'Blaue Zone mit Anwohnerparkkarte','P weiss (APK)':'Weisse Zone mit Anwohnerparkkarte'})[p.Art_beschrieb]||p.Art_beschrieb||'Parkfeld',bem:p.Bemerkung,stand:p.Letzte_Aenderung,numm:p.Art_beschrieb==='nummeriert',ungenau:/ungenau/i.test(p.Lage_beschrieb||'')}),
   luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
 };
 const ZNORM={
@@ -589,14 +598,57 @@ const fmtDate=ms=>ms?new Date(ms).toLocaleDateString('de-CH'):'';
 const zoneTxt=z=>z?z.name+(z.sunday?' (auch sonntags)':''):'nicht ermittelt';
 
 /* ---------- Popup mit Adresse ---------- */
+const money=v=>'Fr. '+v;
+const hrs=m=>{m=+m;return m%60?m+' Min.':(m/60)+' Std.'};
+const clock=t=>t.replace(/\b0?(\d{1,2})[.:]00\b/g,'$1').replace(/(^|[^.\d])0(\d)\b/g,'$1$2');
+const uhr=t=>/\d$/.test(t)?t+' Uhr':t;
+/* Tariftext der Stadt Luzern lesbar machen, z.B. "1.00/Std., Tagespauschale 10.00, 07.00-19.00, tägl." */
+function tariff(t){
+  let m0=String(t).match(/^(\d+)h kostenlos.*?(\d+\.\d{2})\/Std/i);
+  if(m0)return{head:`${m0[1]} Std. gratis`,sub:`danach ${money(m0[2])} pro Std.`+(/24\s*h/i.test(t)?' · rund um die Uhr':'')};
+  const parts=String(t).split(/,\s*/).map(x=>x.trim()).filter(Boolean);let head='',rest=[],when=[];
+  for(const x of parts){
+    let m=x.match(/^(\d+\.\d{2})\s*\/\s*(\d*)\s*(Std|min|Min)\.?/);
+    if(m&&!head){head=`${money(m[1])} pro ${m[3]==='Std'?(m[2]&&m[2]!=='1'?m[2]+' Std.':'Std.'):m[2]+' Min.'}`;continue}
+    if(m){rest.push(`${money(m[1])} pro ${m[3]==='Std'?(m[2]&&m[2]!=='1'?m[2]+' Std.':'Std.'):m[2]+' Min.'}`);continue}
+    if((m=x.match(/^\+\s*je\s*(\d+\.\d{2})\/Std\.?/i))){rest.push(`danach ${money(m[1])} pro Std.`);continue}
+    if((m=x.match(/Tagespauschale\s*(\d+\.\d{2})(.*)/i))){rest.push(`Tagespauschale ${money(m[1])}`);if(/tägl/i.test(m[2]))when.unshift('täglich');continue}
+    if((m=x.match(/^(\d+)h kostenlos.*?(\d+\.\d{2})\/Std/i))){head=`${m[1]} Std. gratis, dann ${money(m[2])} pro Std.`;continue}
+    if(/^24\s*h/i.test(x)){when.push('rund um die Uhr');continue}
+    if(/^tägl\.?$/i.test(x)){when.unshift('täglich');continue}
+    if((m=x.match(/^(\d{2}\.\d{2})-(\d{2}\.\d{2})$/))){when.push(`${clock(m[1])} bis ${clock(m[2])} Uhr`);continue}
+    if(/\(Minimum\)/.test(x)){rest.push(x.replace(/^(\d+\.\d{2})\/(\d+)min\.?\s*\(Minimum\)/,(q,a,b)=>`mindestens ${money(a)} für ${b} Min.`));continue}
+    rest.push(x);
+  }
+  when=[...new Set(when)];const w=when.join(' ').replace('täglich rund um die Uhr','täglich, rund um die Uhr');
+  return {head:head||String(t),sub:[w,...new Set(rest)].filter(Boolean).join(' · ')};
+}
+function ruleOf(p,z){
+  const k=p.k,r=p.regel||'';
+  if(k==='paid'){
+    if(p.gebuehr){const t=tariff(p.gebuehr);const lim=(r.match(/Max\. Parkdauer ([^/]+?)(?: \d+ bis \d+| u\.|$)/)||[])[1];return{head:t.head,sub:[t.sub,lim?'höchstens '+lim.trim():''].filter(Boolean).join(' · ')}}
+    return{head:'Tarif am Automaten',sub:p.numm?'Parkfeld nummeriert: Feldnummer am Automaten eingeben.':''};
+  }
+  if(k==='blau'){
+    const m=r.match(/(\d+)\s*Min/);
+    if(m){const w=r.replace(/,?\s*\d+\s*Min\.?/,'').replace(/^Mo bis Sa,?\s*/,'Mo bis Sa, ');return{head:hrs(m[1])+' mit Parkscheibe',sub:uhr(clock(w))+(z?` · mit Parkkarte Zone ${z.name} länger`:'')}}
+    return{head:'1 Std. mit Parkscheibe',sub:'Mo bis Sa, 8 bis 19 Uhr'+(z?` · mit Parkkarte Zone ${z.name} länger`:'')};
+  }
+  if(r){const m=r.match(/Max\.? Parkdauer (\d+) Std/)||r.match(/(\d+)\s*min/i);const isMin=m&&/min/i.test(m[0]);
+    return{head:m?(isMin?hrs(m[1]):m[1]+' Std.')+(/Parkscheibe/.test(p.typ)?' mit Parkscheibe':''):p.typ,sub:uhr(clock(r.replace(/\s*\/\s*Max\.? Parkdauer.*$/,'').replace(/,?\s*\d+\s*min\b\.?/i,'').replace(/^Tägl\./,'täglich').trim()))}}
+  if(k==='weiss')return{head:p.typ,sub:'Massgebend ist die Signalisation vor Ort.'};
+  return{head:p.typ,sub:'Dauer gemäss Tafel vor Ort.'};
+}
 function popupHtml(p,lat,lng,addr){
   const z=zoneAt(lat,lng);
   const title=addr===undefined?'Adresse wird gesucht …':(addr?addr.street:'Parkfeld');
-  const rows=[['Typ',p.typ],['Parkfelder',p.n],['Regel',p.regel],['Gebühr',p.gebuehr],['Parkkartenzone',zoneTxt(z)],['Bemerkung',p.bem],['Stand',fmtDate(p.stand)]].filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!=='');
-  const inexact=p.ungenau?'<p class="pnote">Lage auf der Karte ungefähr.</p>':'';
-  const zl=z&&C.order?`<a class="zlink" href="${C.order.url}" target="_blank" rel="noopener">Parkkarte für Zone ${esc(z.name)} bestellen ↗</a>`:'';
+  const ru=ruleOf(p,z);
+  const n=Number(p.n)||0;
+  const meta=[n?(n===1?'1 Parkfeld':fmt(n)+' Parkfelder'):'',z&&p.k!=='paid'?'Zone '+z.name+(z.sunday?' (auch sonntags)':''):'',p.stand?'Stand '+fmtDate(p.stand):''].filter(Boolean).join(' · ');
+  const notes=[p.bem?`<p class="pnote">${esc(p.bem)}</p>`:'',p.ungenau?'<p class="pnote">Lage auf der Karte ungefähr.</p>':''].join('');
+  const order=z&&C.order&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Parkkarte Zone ${esc(z.name)} bestellen ↗</a>`:'';
   const ll=lat.toFixed(6)+','+lng.toFixed(6);
-  return `<div class="pop"><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<table>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>${zl}${inexact}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a></div></div>`;
+  return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a>${order}</div></div>`;
 }
 const addrCache={};
 async function addressAt(lat,lng){
@@ -634,7 +686,7 @@ async function init(){
     const zf=await zp;
     zones=zf.map(f=>({geometry:f.geometry,z:ZNORM[C.key](f.properties||{})})).filter(x=>x.z&&x.geometry).sort((u,v)=>(v.z.blue?1:0)-(u.z.blue?1:0));
     LAYERS.forEach((l,i)=>{
-      const feats=res[i];feats.forEach(f=>{f.properties=NORM[C.key](f.properties||{})});
+      const feats=res[i];feats.forEach(f=>{f.properties=NORM[C.key](f.properties||{});f.properties.k=l.key;f.properties.lname=l.name});
       l.count=feats.reduce((s,f)=>s+(Number(f.properties.n)||0),0);
       const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
       const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;openFieldPopup(f.properties,e.latlng)})});
