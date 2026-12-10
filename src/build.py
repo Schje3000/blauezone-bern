@@ -134,7 +134,7 @@ def info_html(key):
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     return f"""<section class="info" id="info" aria-labelledby="infoH1">
 <div class="in">
-<button class="tomap" id="toMap" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Zur Karte</button>
+<button class="sheethead" id="sheetHead" type="button" aria-controls="info" aria-expanded="false"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt" data-closed="Infos zur blauen Zone in {n}">Infos zur blauen Zone in {n}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button>
 <h1 id="infoH1">Blaue Zone {n}: Karte aller blauen Parkfelder</h1>
 <p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt {n}, live aus den Geodaten der Stadt. Tippe auf ein Feld für Adresse, Parkkartenzone und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
 <div class="stats">
@@ -164,8 +164,8 @@ def info_html(key):
 
 <h2>Parkkartenzonen in {n}</h2>
 <p>{i["zone_intro"]}</p>
-<ul class="zchips">{"".join(f"<li>{H.escape(z)}</li>" for z in i["zones"])}</ul>
-<p>Auf der Karte blendest du die Zonen unter „Karte und Ebenen“ ein. Bei einer Adresssuche zeigt die Karte, in welcher Zone der Ort liegt.</p>
+<ul class="zchips">{"".join(f'<li><button type="button" data-zone="{H.escape(z)}" aria-label="Zone {H.escape(z)} auf der Karte zeigen">{H.escape(z)}</button></li>' for z in i["zones"])}</ul>
+<p>Tippe auf eine Zone, um sie auf der Karte zu sehen. Unter „Karte und Ebenen“ blendest du alle Zonen ein, und bei einer Adresssuche zeigt die Karte, in welcher Zone der Ort liegt.</p>
 
 <h2>Häufige Fragen</h2>
 <div class="faq">
@@ -176,6 +176,7 @@ def info_html(key):
 <ul class="links">{others}<li><a class="alt" href="/">Alle Städte</a></li></ul>
 
 <p class="srcnote">Quellen: {c["source"]} (live abgefragt), Signalisationsverordnung (SSV) Art. 48 und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt {n}.</p>
+<div class="sheetfoot"><button type="button" data-legal="impressum">Impressum</button><button type="button" data-legal="datenschutz">Datenschutz</button><button type="button" data-legal="haftung">Haftung und Quellen</button><span>Kein Angebot der Stadt {n}</span></div>
 </div>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </section>"""
