@@ -192,7 +192,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .setbtn[aria-expanded="true"]{background:var(--blue-l)}
 #setCard{width:360px;bottom:92px;left:16px}
 #setCard .tip{top:auto;bottom:-8px;left:30px;border-radius:0 0 3px 0}
-.bases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
 .bases button{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:12px;line-height:1.2;text-align:center}
 .bases img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#e9ecef}
 .bases button[aria-pressed="true"] img{outline:3px solid var(--ink-blue);outline-offset:1px}
@@ -243,7 +243,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   <p class="fine">TWINT öffnet auf dem Handy direkt die App, am Computer einen QR-Code. Karte über Buy Me a Coffee.</p>
 </section>
 <div class="legal">
-  <span id="attr">© swisstopo, Geodaten Stadt Bern</span>
+  <span id="attr"><span class="amore">Karte </span>© swisstopo · Geodaten Stadt Bern</span>
   <button data-legal="impressum">Impressum</button>
   <button data-legal="datenschutz">Datenschutz</button>
   <span class="hidem">Kein Angebot der Stadt Bern</span>
@@ -282,20 +282,25 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
     </div>
     <div class="tabpane" data-pane="datenschutz">
       <h2>Datenschutz</h2>
-      <p>Diese Seite setzt keine Cookies, hat kein Tracking und speichert keine Personendaten. Nur deine gewählte Hintergrundkarte bleibt in deinem Browser gespeichert.</p>
-      <p>Beim Laden ruft dein Browser Daten bei der Stadt Bern (map.bern.ch), bei swisstopo (Karten, Adresssuche und Adressen im Popup) und, wenn du den Stadtplan wählst, bei OpenStreetMap ab. Diese Dienste sehen dabei deine IP-Adresse, bei der Suche auch den eingegebenen Text. Die Seite liegt bei Netlify, das Zugriffe protokolliert. Für Spenden wirst du zu TWINT oder Buy Me a Coffee weitergeleitet, dort gelten deren Datenschutzbestimmungen.</p>
+      <p>Diese Seite setzt keine Cookies, hat kein Tracking und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte bleibt in deinem Browser gespeichert (localStorage).</p>
+      <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
+      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der Stadt Bern (map.bern.ch) ab und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
+      <p><b>Weiterleitungen:</b> Erst wenn du darauf tippst, öffnet sich Google Maps (Route) oder die Spendenseite von TWINT oder Buy Me a Coffee. Dort gelten deren Datenschutzbestimmungen.</p>
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
       <h2>Haftung und Quellen</h2>
       <p>Alle Angaben ohne Gewähr. Massgebend ist immer die Signalisation vor Ort. Für Bussen wird keine Haftung übernommen.</p>
-      <p><b>Daten:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), live abgefragt. Adressen: Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>. <b>Regeln:</b> Signalisationsverordnung (SSV), Anhang 3.</p>
+      <p><b>Daten:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden. Adressen: Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
   </div>
 </div>
 
 <style>
+@media (max-width:1279px){.legal .hidem,.amore{display:none}}
+@media (min-width:761px) and (max-width:1060px){.legal{flex-wrap:wrap;justify-content:center;row-gap:0;border-radius:16px;max-width:calc(100% - 520px)} #attr{flex-basis:100%;text-align:center}}
+@media (max-width:360px){.legal button{font-size:12px}}
 @media (max-width:760px){
   .top{left:12px;right:12px;transform:none;width:auto;max-width:none;align-items:flex-start;gap:8px}
   .pill{width:100%;padding:5px}
@@ -311,8 +316,10 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .setbtn{left:14px;width:56px;padding:0;justify-content:center;border-radius:50%}
   .coffee{right:14px;width:56px;padding:0;justify-content:center;border-radius:50%}
   .coffee .h{background:none}
-  .lbltxt,.hidem,#attr{display:none}
-  .legal{bottom:36px;padding:6px 12px}
+  .lbltxt,.hidem{display:none}
+  .legal{bottom:30px;padding:5px 10px;flex-wrap:wrap;justify-content:center;row-gap:0;column-gap:10px;border-radius:14px;max-width:calc(100% - 140px)}
+  #attr{flex-basis:100%;text-align:center;font-size:10.5px;line-height:1.25;white-space:normal;color:#56616e}
+  .amore{display:none}
   .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
   .card .tip{display:none}
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
@@ -344,17 +351,17 @@ const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:fa
 const renderer=L.canvas({padding:.3});
 const ST='https://wmts.geo.admin.ch/1.0.0/';
 const BASES=[
-  {key:'luft',name:'Luftbild',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19},attr:'© swisstopo, Geodaten Stadt Bern'},
-  {key:'osm',name:'Stadtplan',url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',o:{maxZoom:19},attr:'© OpenStreetMap-Mitwirkende, Geodaten Stadt Bern'},
-  {key:'lk',name:'Landeskarte',url:ST+'ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18},attr:'© swisstopo, Geodaten Stadt Bern'},
-  {key:'grau',name:'Grau',url:ST+'ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18},attr:'© swisstopo, Geodaten Stadt Bern'}
+  {key:'luft',name:'Luftbild',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19}},
+  {key:'lk',name:'Landeskarte',url:ST+'ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18}},
+  {key:'grau',name:'Grau',url:ST+'ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18}}
 ];
-let baseLayer=null,baseKey='luft';
+let baseLayer=null,baseKey='luft',dataStand='';
+function updAttr(){$('attr').innerHTML=`<span class="amore">Karte </span>© swisstopo · Geodaten Stadt Bern${dataStand?`<span class="amore">, Stand ${esc(dataStand)}</span>`:''}`}
 function setBase(key){
   const b=BASES.find(x=>x.key===key)||BASES[0];baseKey=b.key;
   if(baseLayer)map.removeLayer(baseLayer);
   baseLayer=L.tileLayer(b.url,b.o).addTo(map);baseLayer.bringToBack();
-  $('attr').textContent=b.attr;
+  updAttr();
   document.querySelectorAll('#bases button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===b.key)));
 }
 try{baseKey=localStorage.getItem('bz-karte')||'luft'}catch(e){}
@@ -435,7 +442,7 @@ async function init(){
       const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
       const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},onEachFeature:(f,lay)=>lay.on('click',e=>openFieldPopup(f.properties,e.latlng))});
       groups[l.key]=L.layerGroup([halo,main]);
-      if(l.key==='blau')blue=feats.map(f=>({f,c:centroid(f.geometry)}));
+      if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.Letzte_Aenderung||0));if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt');if(st)st.textContent=', letzte Änderung am '+dataStand}}
       if(l.on)groups[l.key].addTo(map);
     });
     groups.zonen=L.geoJSON(zones.filter(z=>z.properties.PKZ_name),{style:{color:'#0a7cff',weight:2,dashArray:'6 6',fill:false,interactive:false}});
