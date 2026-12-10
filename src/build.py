@@ -4,7 +4,7 @@ import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-BASE_URL = "https://blauezone-bern.netlify.app"
+BASE_URL = "https://blauezonen.ch"
 
 # Reihenfolge nach Suchvolumen (Seobility, google.ch)
 # Live-Städte zuerst, danach Städte mit offenen Felddaten in Vorbereitung.

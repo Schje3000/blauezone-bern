@@ -1,0 +1,2 @@
+# Alte Netlify-Adresse dauerhaft auf die eigene Domain umleiten
+https://blauezone-bern.netlify.app/* https://blauezonen.ch/:splat 301!

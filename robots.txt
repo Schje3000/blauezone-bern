@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blauezone-bern.netlify.app/sitemap.xml
+Sitemap: https://blauezonen.ch/sitemap.xml
