@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zone bleue : où et combien de temps puis-je stationner ? Carte pour les villes suisses</title>
+<meta name="description" content="Carte des places bleues et des zones de stationnement avec calculateur de disque. Données des villes de Berne, Lucerne, Zurich, Saint-Gall et Bienne.">
+<meta name="theme-color" content="#0068e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zone bleue : où et combien de temps puis-je stationner ?">
+<meta property="og:description" content="Places bleues, zones de stationnement et calculateur de disque pour les villes suisses. Avec les données ouvertes des villes.">
+<meta property="og:image" content="https://blauezonen.ch/og.png">
+<meta property="og:url" content="https://blauezonen.ch/fr/">
+<link rel="canonical" href="https://blauezonen.ch/fr/">
+<meta property="og:locale" content="fr_CH">
+<link rel="alternate" hreflang="de-CH" href="https://blauezonen.ch/">
+<link rel="alternate" hreflang="fr-CH" href="https://blauezonen.ch/fr/">
+<link rel="alternate" hreflang="en" href="https://blauezonen.ch/en/">
+<link rel="alternate" hreflang="it-CH" href="https://blauezonen.ch/it/">
+<link rel="alternate" hreflang="x-default" href="https://blauezonen.ch/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/leaflet.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Blaue Zone","url":"https://blauezonen.ch/fr/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-CH","description":"Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner für Schweizer Städte.","offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"}}</script>
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+:root{--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:#fff;background:#141b24}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bg{position:fixed;inset:0;z-index:0;background:#2a3328}
+#bg .leaflet-pane,#bg .leaflet-control-container{pointer-events:none}
+.shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,20,30,.62) 0%,rgba(12,20,30,.5) 45%,rgba(12,20,30,.78) 100%);pointer-events:none}
+.page{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px 24px}
+
+.langsw{position:fixed;top:16px;right:16px;z-index:1100}
+.langsw summary{list-style:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.25);font-weight:700;font-size:15px;color:#17202b;cursor:pointer;user-select:none}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw[open] summary{background:#e6f0ff}
+.langsw ul{position:absolute;right:0;top:52px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);min-width:170px}
+.langsw a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:#17202b;text-decoration:none;font-size:15px}
+.langsw a b{width:24px;color:#0068e0}
+.langsw a:hover{background:#f4f6f9}
+.langsw a[aria-current]{background:#e6f0ff;font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 26px/1 "Barlow Semi Condensed",sans-serif;align-self:flex-start}
+.brand img{display:block;height:38px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 40px}
+h1{font:700 clamp(36px,5.2vw,60px)/1.05 "Barlow Semi Condensed",sans-serif;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.lead{font-size:clamp(16px,1.6vw,19px);max-width:560px;margin:0 0 26px;color:#eef3f9}
+.searchwrap{position:relative;width:min(620px,100%)}
+.spill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);color:var(--ink)}
+.spill input{flex:1;border:0;outline:0;background:transparent;font-size:17px;height:46px}
+.locb{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;white-space:nowrap;flex:none}
+.locb:hover{background:#0058c0}
+.sugg{position:absolute;top:66px;left:0;right:0;background:#fff;color:var(--ink);border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:5;text-align:left}
+.sugg button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;min-height:44px}
+.sugg button:hover,.sugg button:focus{background:var(--blue-l)}
+.msg{margin:14px auto 0;max-width:520px;background:#fff7d6;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:15px}
+.msg a{color:var(--ink-blue);font-weight:600}
+.recent{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
+.recent:hover{background:rgba(255,255,255,.26)}
+
+.citiesec{width:100%;max-width:1240px;margin:0 auto 18px}
+.citiesec h2{font:600 16px/1 "Barlow",sans-serif;margin:0 0 10px;color:#fff}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cc{display:flex;flex-direction:column;justify-content:space-between;gap:14px;height:142px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.82);color:var(--ink);text-decoration:none}
+.cc b{font:700 22px/1.1 "Barlow Semi Condensed",sans-serif}
+.cc .n{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:4px}
+.cc .st{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:#e7ebf0;color:var(--mute)}
+a.cc{background:#fff;box-shadow:var(--shadow)}
+a.cc .st{background:var(--ink-blue);color:#fff}
+a.cc:hover{outline:3px solid var(--blue)}
+.cc.off{background:rgba(235,239,244,.72);color:#5b6878}
+.cc.off b{color:#46525f}
+.cc.off .st{background:var(--yellow);color:var(--ink)}
+
+.foot{display:flex;justify-content:center}
+.legal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;font-size:13px;color:#3d4856}
+.legal button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+
+.coffee{position:fixed;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border:0;border-radius:50%;background:var(--yellow);box-shadow:var(--shadow);display:grid;place-items:center}
+.coffee:hover{background:#f5cf00}
+.card{position:fixed;z-index:6;right:16px;bottom:84px;width:360px;max-width:calc(100vw - 24px);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.3);padding:18px 20px;display:none}
+.card.open{display:block}
+.card .tip{position:absolute;bottom:-8px;right:20px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f8;font-size:20px;line-height:1;flex:none;display:grid;place-items:center;color:var(--ink)}
+.kafitxt{margin:10px 0 14px;font-size:15px;color:var(--mute)}
+.paybtn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;margin-top:8px}
+.paybtn.twint{background:#000;color:#fff}
+.paybtn.card2{background:var(--yellow);color:var(--ink)}
+.fine{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:0 26px 22px}
+.dialog>.cardhead{position:sticky;top:0;z-index:3;background:#fff;padding:22px 0 10px}
+.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
+.tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
+.tabpane.on{display:block}
+.tabpane h2,.rules h2{font-size:24px;margin-bottom:8px}
+.tabpane p{margin:0 0 10px}
+.tabpane a{color:var(--ink-blue)}
+.rules{font-size:15px;line-height:1.55}
+.rules p,.rules ul{margin:0 0 12px}
+.rules ul{padding-left:20px;display:grid;gap:6px}
+.rules table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:15px}
+.rules th,.rules td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.rules th{font-size:13px;color:var(--mute);font-weight:600}
+.rules .cta{display:flex;flex-wrap:wrap;gap:8px}
+.rules .cta a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;text-decoration:none}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .page{padding:14px 14px 96px}
+  .brand img{height:32px}
+  .hero{justify-content:flex-start;padding:48px 0 32px}
+  .spill{flex-wrap:wrap;border-radius:24px;padding:6px}
+  .spill input{padding:0 12px;min-width:100%}
+  .spill .ico{display:none}
+  .locb{width:100%;justify-content:center}
+  .sugg{top:122px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cc{height:124px}
+  .legal{border-radius:14px}
+  .coffee{right:12px;bottom:12px}
+  .card{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card .tip{display:none}
+  .modal{padding:0;place-items:end stretch}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog>.cardhead{padding:14px 0 8px}
+  .tabs{flex:1}
+  .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
+  .hidem{display:none}
+}
+</style>
+<script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<details class="langsw" id="langSw"><summary aria-label="Choisir la langue: Français">FR<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/" hreflang="de-CH" lang="de-CH"><b>DE</b> Deutsch</a></li><li><a href="/fr/" hreflang="fr-CH" lang="fr-CH" aria-current="true"><b>FR</b> Français</a></li><li><a href="/en/" hreflang="en" lang="en"><b>EN</b> English</a></li><li><a href="/it/" hreflang="it-CH" lang="it-CH"><b>IT</b> Italiano</a></li></ul></details>
+<div id="bg" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+
+<div class="page">
+  <a class="brand" href="/fr/" aria-label="Zone bleue, accueil"><img src="/assets/logo-weiss.svg" alt="Blaue Zone" width="225" height="38"></a>
+
+  <main class="hero">
+    <h1>Où et combien de temps puis-je stationner ?</h1>
+    <p class="lead">Places bleues, zones de stationnement et calculateur de disque pour les villes suisses. Avec les données ouvertes des villes.</p>
+    <div class="searchwrap">
+      <div class="spill">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Ville ou adresse, p. ex. Rue Centrale Bienne" aria-label="Chercher une ville ou une adresse" autocomplete="off" enterkeyhint="search">
+        <button class="locb" id="loc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Ma position</button>
+      </div>
+      <ul class="sugg" id="sugg" role="listbox"></ul>
+    </div>
+    <div class="msg" id="msg" role="status" hidden></div>
+    <a class="recent" id="recent" href="/" hidden></a>
+  </main>
+
+  <section class="citiesec" aria-labelledby="cth">
+    <h2 id="cth">Villes</h2>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <footer class="foot">
+    <div class="legal">
+      <button data-rules>Comment fonctionne la zone bleue</button>
+      <button data-legal="impressum">Mentions légales</button>
+      <button data-legal="datenschutz">Protection des données</button>
+    </div>
+  </footer>
+</div>
+
+<button class="coffee" id="kafiBtn" aria-expanded="false" aria-controls="kafiCard" aria-label="Tu m’offres un café ?">
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg>
+</button>
+<section class="card" id="kafiCard" aria-label="Tu m’offres un café ?">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Tu m’offres un café ? :)</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <p class="kafitxt">La carte est gratuite et sans publicité. Si elle vous a évité une amende, un café me ferait plaisir.</p>
+  <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Avec TWINT</a>
+  <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Par carte</a>
+  <p class="fine">Sur mobile, TWINT ouvre directement l’app, sur ordinateur un code QR. Carte via Buy Me a Coffee.</p>
+</section>
+
+<div class="modal" id="rulesModal">
+  <div class="dialog rules" role="dialog" aria-modal="true" aria-labelledby="rh">
+    <div class="cardhead"><h2 id="rh">Comment fonctionne la zone bleue</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+    <p>Dans la zone bleue, le disque de stationnement est obligatoire les jours ouvrables, du lundi au samedi, de 8:00 à 19:00. On ne le règle pas sur l’heure exacte d’arrivée, mais sur le prochain trait de demi-heure. À partir de là, vous pouvez rester une heure.</p>
+    <table>
+      <thead><tr><th>Arrivée</th><th>Disque sur</th><th>Repartir avant</th></tr></thead>
+      <tbody>
+        <tr><td>9:05</td><td>9:30</td><td>10:30</td></tr>
+        <tr><td>11:40</td><td>12:00</td><td>14:30 (règle de midi)</td></tr>
+        <tr><td>17:45</td><td>18:00</td><td>19:00</td></tr>
+        <tr><td>18:15</td><td>18:30</td><td>9:00 le jour ouvrable suivant</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>Midi :</b> Si vous arrivez entre 11:30 et 13:29, vous pouvez rester jusqu’à 14:30.</li>
+      <li><b>Soir et nuit :</b> Si vous arrivez entre 18:00 et 7:59, vous pouvez rester jusqu’à 9:00. Entre 19:00 et 7:59, le disque n’est pas nécessaire si vous repartez avant 8:00.</li>
+      <li><b>Dimanches et jours fériés :</b> aucune restriction, sauf indication contraire sur un panneau complémentaire.</li>
+      <li><b>Carte de stationnement :</b> Avec une carte valable pour résidents ou visiteurs, vous pouvez rester plus longtemps dans votre zone.</li>
+    </ul>
+    <p class="fine">Source : ordonnance sur la signalisation routière (OSR), art. 48 et annexe 3. Seule la signalisation sur place fait foi.</p>
+    <div class="cta" id="rulesCta"></div>
+  </div>
+</div>
+
+<div class="modal" id="legalModal">
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Mentions légales et protection des données">
+    <div class="cardhead" style="align-items:center">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="impressum">Mentions légales</button>
+        <button role="tab" data-tab="datenschutz">Protection des données</button>
+        <button role="tab" data-tab="haftung">Responsabilité<span class="hidem"> et sources</span></button>
+      </div>
+      <button class="x" data-close aria-label="Fermer" style="width:40px;height:40px">×</button>
+    </div>
+    <div class="tabpane" data-pane="impressum">
+      <h2>Mentions légales</h2>
+      <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
+      <p><b>Responsable du contenu</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Berne, Suisse<br>E-mail : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
+      <p>Zone bleue (Blaue Zone) est un projet privé et non commercial. Ce n’est pas une offre des villes de Berne, Lucerne, Zurich, Saint-Gall et Bienne et il n’a aucun lien avec elles.</p>
+      <p>Un soutien volontaire via TWINT ou Buy Me a Coffee est un don sans contrepartie.</p>
+    </div>
+    <div class="tabpane" data-pane="datenschutz">
+      <h2>Protection des données</h2>
+      <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
+      <p>Ce site ne place pas de cookies et n’enregistre lui-même aucune donnée personnelle. Seuls le fond de carte choisi et la dernière ville consultée restent enregistrés dans votre navigateur (localStorage).</p>
+      <p><b>Statistique de visites :</b> Pour une statistique sommaire des pages vues, nous utilisons GoatCounter (goatcounter.com). Selon le fournisseur, GoatCounter ne place pas de cookies et n’enregistre pas durablement de données personnelles. Sont enregistrés la page consultée, la page de provenance, le navigateur, le système d’exploitation, la taille d’écran et le pays, sans lien avec une personne.</p>
+      <p><b>Hébergement :</b> Le site est hébergé par Netlify, Inc. aux États-Unis. Netlify enregistre des données techniques d’accès comme l’adresse IP, l’heure et le navigateur afin de livrer et de protéger le site. Selon ses propres indications, Netlify est certifié selon le Swiss-U.S. Data Privacy Framework. Depuis le 15 septembre 2024, le Conseil fédéral reconnaît un niveau de protection adéquat pour les entreprises américaines certifiées.</p>
+      <p><b>Cartes et données :</b> Au chargement, votre navigateur obtient les places directement auprès de la ville concernée (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch ou ogd.stadt-zuerich.ch) et les fonds de carte auprès de swisstopo (wmts.geo.admin.ch). Les données de Bienne sont stockées en copie sur blauezonen.ch. Pour la recherche d’adresse et l’adresse dans la fenêtre d’information, votre saisie ou le point cliqué est transmis à geo.admin.ch, l’infrastructure fédérale de géodonnées. Ces services en Suisse voient votre adresse IP.</p>
+      <p><b>Redirections :</b> Google Maps (itinéraire) ou la page de don de TWINT ou Buy Me a Coffee ne s’ouvrent que si vous les touchez. Leurs règles de protection des données s’y appliquent.</p>
+      <p>Votre position n’est utilisée que dans votre navigateur et n’est pas transmise. Questions : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
+    </div>
+    <div class="tabpane" data-pane="haftung">
+      <h2>Responsabilité et sources</h2>
+      <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
+      <p>Toutes les indications sans garantie. Seule la signalisation sur place fait foi. Aucune responsabilité n’est assumée pour les amendes.</p>
+      <p><b>Berne :</b> Géodonnées Ville de Berne (places publiques, zones de stationnement), consultées en direct à chaque visite<span id="standTxt-bern"></span>. La ville de Berne n’assume aucune garantie pour ces données ; seules les autorités donnent des renseignements juridiquement contraignants.</p>
+      <p><b>Lucerne :</b> Géodonnées Ville de Lucerne, centre de géoinformation (places publiques, zones de stationnement), consultées en direct à chaque visite.</p>
+      <p><b>Zurich :</b> Géodonnées Ville de Zurich, service de la circulation (places publiques DAV), consultées en direct à chaque visite. Utilisation libre.</p>
+      <p><b>Saint-Gall :</b> Ville de Saint-Gall, Open Data (places et surfaces de stationnement), état des données 5.7.2023, consultées à chaque visite. Utilisation libre avec indication de la source.</p>
+      <p><b>Bienne :</b> Géodonnées Ville de Bienne, infrastructures et mobilité (places de stationnement publiques), reprises une fois par mois et stockées sur blauezonen.ch. Utilisation avec indication de la source.</p>
+      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48 et annexe 3.</p>
+      <p>Police : Barlow (SIL Open Font License). Bibliothèque cartographique : Leaflet (licence BSD).</p>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CITIES=[{"key": "bern", "name": "Berne", "live": true, "short": "Live", "note": "Places bleues et zones de stationnement", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Lucerne", "live": true, "short": "Live", "note": "Places bleues et zones de stationnement", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zurich", "live": true, "short": "Live", "note": "Places et bandes bleues", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "Saint-Gall", "live": true, "short": "Live", "note": "Zone bleue étendue", "badge": "Données 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Bienne", "live": true, "short": "Live", "note": "Places bleues, mises à jour chaque mois", "badge": "Mensuel", "center": [47.1368, 7.2468]}];
+const LP='/fr';
+const LIVE=CITIES.filter(c=>c.live);
+const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+
+/* Hintergrund: Luftbild mit echten blauen Feldern */
+try{
+  const map=L.map('bg',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,preferCanvas:true}).setView([46.9545,7.4318],16);
+  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:19}).addTo(map);
+  const b=map.getBounds();
+  fetch(`https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12/query?where=1%3D1&geometry=${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Objectid&returnGeometry=true&outSR=4326&geometryPrecision=6&f=geojson`)
+    .then(r=>r.json()).then(j=>L.geoJSON(j,{interactive:false,style:{color:'#0a7cff',weight:4,fillColor:'#0a7cff',fillOpacity:.85,opacity:.9}}).addTo(map)).catch(()=>{});
+}catch(e){}
+
+/* Städte */
+$('grid').innerHTML=CITIES.map(c=>c.live
+  ?`<li><a class="cc" href="${LP}/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.badge||'Données en direct')}</span></a></li>`
+  :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Bientôt disponible</span></div></li>`).join('');
+$('rulesCta').innerHTML=LIVE.map(c=>`<a href="${LP}/${c.key}/">Carte de ${esc(c.name)}</a>`).join('');
+try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`${LP}/${c.key}/`;$('recent').innerHTML=`Vu récemment : ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
+
+/* Suche und Weiterleitung zur passenden Stadt */
+function msg(html){$('msg').hidden=!html;$('msg').innerHTML=html||''}
+function go(lat,lng,label){
+  const n=LIVE.map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
+  if(n&&n.d<15000){location.href=`${LP}/${n.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}`;return}
+  msg(`Il n’y a pas encore de carte pour <b>${esc(label)}</b>. Disponibles : ${LIVE.map(c=>`<a href="${LP}/${c.key}/">${esc(c.name)}</a>`).join(', ')}.`);
+}
+async function geocode(text){
+  const j=await fetch('https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text)).then(r=>r.json());
+  return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
+}
+let tmr,last=[];
+$('q').addEventListener('input',()=>{clearTimeout(tmr);msg('');const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
+  tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';go(r.lat,r.lng,r.label)});
+$('q').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(tmr);$('sugg').style.display='none';const v=$('q').value.trim();if(!v)return;
+  const c=LIVE.find(x=>x.name.toLowerCase()===v.toLowerCase());if(c){location.href=`${LP}/${c.key}/`;return}
+  try{const r=await geocode(v);if(r[0])go(r[0].lat,r[0].lng,r[0].label);else msg('Aucune adresse trouvée.')}catch(err){msg('La recherche d’adresse n’est pas disponible pour le moment.')}});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('sugg').style.display='none'});
+$('loc').onclick=()=>{
+  if(!navigator.geolocation){msg('Votre navigateur ne partage pas de position.');return}
+  msg('Recherche de la position …');
+  navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude,p.coords.longitude,'Votre position'),()=>msg('Position indisponible. Cherchez une adresse.'),{enableHighAccuracy:true,timeout:10000});
+};
+
+/* Kafi */
+const kc=$('kafiCard');
+$('kafiBtn').onclick=()=>{const o=!kc.classList.contains('open');kc.classList.toggle('open',o);$('kafiBtn').setAttribute('aria-expanded',String(o))};
+kc.querySelector('[data-close]').onclick=()=>{kc.classList.remove('open');$('kafiBtn').setAttribute('aria-expanded','false')};
+
+/* Regeln und Rechtliches */
+let lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function openLegal(tab){
+  openModal('legalModal');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===tab));
+  document.querySelector(`[data-tab="${tab}"]`).focus();
+}
+document.querySelector('[data-rules]').onclick=()=>{openModal('rulesModal');$('rulesModal').querySelector('.x').focus()};
+document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legal));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openLegal(b.dataset.tab));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModals()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModals();kc.classList.remove('open');$('sugg').style.display='none'}});
+if(location.hash==='#impressum'||location.hash==='#datenschutz')openLegal(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

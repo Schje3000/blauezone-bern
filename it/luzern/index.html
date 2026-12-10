@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="it-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zona blu Lucerna: mappa di tutti i posteggi blu</title>
+<meta name="description" content="Mappa interattiva di tutti i posteggi blu della città di Lucerna, con zone di parcheggio, tariffe, ricerca di indirizzi e calcolatore del disco orario. Dati in diretta della città di Lucerna.">
+<meta name="theme-color" content="#0068e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zona blu Lucerna: mappa di tutti i posteggi blu">
+<meta property="og:description" content="Dove e per quanto posso parcheggiare con il disco orario a Lucerna? Mappa di tutti i posteggi blu con calcolatore.">
+<meta property="og:image" content="https://blauezonen.ch/og.png">
+<meta property="og:url" content="https://blauezonen.ch/it/luzern/">
+<link rel="canonical" href="https://blauezonen.ch/it/luzern/">
+<meta property="og:locale" content="it_CH">
+<link rel="alternate" hreflang="de-CH" href="https://blauezonen.ch/luzern/">
+<link rel="alternate" hreflang="fr-CH" href="https://blauezonen.ch/fr/luzern/">
+<link rel="alternate" hreflang="en" href="https://blauezonen.ch/en/luzern/">
+<link rel="alternate" hreflang="it-CH" href="https://blauezonen.ch/it/luzern/">
+<link rel="alternate" hreflang="x-default" href="https://blauezonen.ch/luzern/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/leaflet.css">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+/* VOICE: sachlich wie ein Strassensignal. IDEA: die blaue Parkscheibe. PICTURE: die Karte selbst, vollflächig.
+   COLOUR and TYPE: Blau C, Weiss, Gelb für den Kafi; Barlow. LAYOUT: schwebende Pillen über der Karte, Karten mit Sprechblasen-Spitze. */
+:root{--peek:0px;--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a3328;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<style>
+#map{position:absolute;top:0;left:0;width:100%;height:100vh;height:100dvh;background:#2a3328}
+.leaflet-container{font:inherit}
+.leaflet-popup-content{font:15px/1.45 "Barlow",system-ui,sans-serif;margin:12px 14px}
+.pop{min-width:250px;max-width:300px;--pc:var(--ink-blue);--pt:#e6f0ff;--pd:#0c447c}
+.pop.k-paid{--pc:#c2610f;--pt:#fdf0e3;--pd:#7a3f08}
+.pop.k-weiss{--pc:#4f5d6d;--pt:#eef1f4;--pd:#2c3742}
+.pop.k-kurz{--pc:#6243b8;--pt:#f0ecfb;--pd:#3c2a7a}
+.pop .ppill{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:var(--pt);color:var(--pd);font-size:12px;font-weight:600}
+.pop .prule{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--pt);color:var(--pd)}
+.pop .prule b{display:block;font:700 20px/1.15 "Barlow Semi Condensed",sans-serif}
+.pop .prule span{display:block;font-size:14px;line-height:1.35;margin-top:3px}
+.pop .pmeta{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.pop .pbtn.ghost{background:#fff;color:var(--pc)!important;box-shadow:inset 0 0 0 1.5px var(--pc);height:42px;font-size:15px}
+.pop h3{margin:0 0 2px;padding-right:18px;font:700 24px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--pc,var(--ink-blue))}
+.pop .psub{color:var(--mute);font-size:14px;margin:0}
+.pop table{border-collapse:collapse}
+.pop td{padding:1px 0;vertical-align:top}
+.pop td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
+.pop .pnote{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.pop .pbtns{margin-top:12px;display:grid;gap:8px}
+.pop .pbtn.alt{background:var(--blue-l);color:var(--ink-blue)!important}
+.pop .zlink{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--ink-blue)}
+.zlbl{background:none;border:0}
+.zlbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a49d8;font:700 14px/1.3 "Barlow Semi Condensed",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hidezl .zlbl{display:none}
+.pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--pc,var(--ink-blue));color:#fff!important;font-weight:600;text-decoration:none}
+</style>
+<main id="map" aria-label="Mappa delle zone blu a Lucerna"></main>
+
+<style>
+.top{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px)}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--shadow)}
+.logo{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.logo svg{width:100%;height:100%}
+.citybtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px 0 2px;border:0;border-radius:999px;background:transparent;font-size:17px;font-weight:600;color:var(--ink-blue);flex:none}
+.citybtn:hover,.citybtn[aria-expanded="true"]{background:var(--blue-l)}
+.citybtn .caret{transition:transform .2s}
+.citybtn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.search{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;width:340px;position:relative}
+.search:focus-within{background:#eef3f9}
+.search input{border:0;outline:0;background:transparent;font-size:17px;width:100%}
+.divider{width:1px;height:28px;background:var(--line);flex:none}
+.discbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-size:17px;font-weight:600;white-space:nowrap}
+.discbtn[aria-expanded="true"]{background:var(--ink-blue);color:#fff}
+.discbtn.m{display:none}
+.cnotice{margin:0;display:flex;align-items:flex-start;gap:10px;max-width:min(520px,calc(100vw - 28px));background:#fff;border-radius:14px;padding:9px 14px 9px 10px;box-shadow:var(--shadow);font-size:14px;line-height:1.4;color:var(--ink)}
+.cnotice .nx{margin-left:auto;border:0;background:none;font-size:18px;line-height:1;padding:0 0 0 6px;color:var(--mute);cursor:pointer}
+.cnotice .ex{width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
+.langsw{position:fixed;top:16px;right:16px;z-index:1100}
+.langsw summary{list-style:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;user-select:none}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw[open] summary{background:var(--blue-l,#e6f0ff)}
+.langsw ul{position:absolute;right:0;top:52px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:var(--shadow);min-width:170px}
+.langsw a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+.langsw a b{width:24px;color:var(--ink-blue,#0068e0)}
+.langsw a:hover{background:#f4f6f9}
+.langsw a[aria-current]{background:#e6f0ff;font-weight:600}
+.chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
+.chip.err{background:#b3261e}
+.sugg{position:absolute;top:58px;left:0;width:100%;min-width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:2}
+.sugg button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;min-height:44px}
+.sugg button:hover,.sugg button:focus{background:var(--blue-l)}
+</style>
+<details class="langsw" id="langSw"><summary aria-label="Scegli la lingua: Italiano">IT<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/luzern/" hreflang="de-CH" lang="de-CH"><b>DE</b> Deutsch</a></li><li><a href="/fr/luzern/" hreflang="fr-CH" lang="fr-CH"><b>FR</b> Français</a></li><li><a href="/en/luzern/" hreflang="en" lang="en"><b>EN</b> English</a></li><li><a href="/it/luzern/" hreflang="it-CH" lang="it-CH" aria-current="true"><b>IT</b> Italiano</a></li></ul></details>
+<header class="top" id="top">
+  <div class="pill" id="pill">
+    <button class="citybtn" id="cityBtn" aria-expanded="false" aria-controls="cityCard" aria-label="Cambia città, attuale Lucerna">
+      <span class="logo" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0068e0"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M22 49V27" stroke-width="7"/><circle cx="33" cy="27" r="11" stroke-width="7"/><path d="M33 27v-4.6M33 27l3.6 2.2" stroke-width="2.8"/></g></svg></span>
+      <span class="cname">Lucerna</span>
+      <svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <label class="search" id="searchBox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Dove vuoi parcheggiare?" aria-label="Cerca un indirizzo a Lucerna" autocomplete="off" enterkeyhint="search">
+      <ul class="sugg" id="sugg" role="listbox"></ul>
+    </label>
+    <div class="divider" aria-hidden="true"></div>
+    <button class="discbtn d" id="discBtn" aria-expanded="false" aria-controls="discCard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Per quanto posso parcheggiare?
+    </button>
+  </div>
+  <button class="discbtn m" id="discBtnM" aria-expanded="false" aria-controls="discCard">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    Per quanto posso parcheggiare?
+  </button>
+  
+  <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Caricamento dei posteggi di Lucerna …</span></div>
+</header>
+
+<style>
+.ctrls{position:fixed;top:72px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.zoom{display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.zoom button,.locbtn{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
+.zoom hr{margin:0;border:0;height:1px;background:var(--line)}
+.locbtn{border-radius:14px;box-shadow:var(--shadow)}
+</style>
+<div class="ctrls">
+  <div class="zoom"><button id="zin" aria-label="Ingrandisci">+</button><hr><button id="zout" aria-label="Riduci">−</button></div>
+  <button class="locbtn" id="loc" aria-label="La mia posizione"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg></button>
+</div>
+
+<style>
+.card{position:fixed;z-index:1600;background:#fff;border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.3);padding:18px 20px;width:420px;max-width:calc(100vw - 24px);display:none}
+.card.open{display:block}
+.card .tip{position:absolute;top:-8px;left:var(--px,40px);width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f8;font-size:20px;line-height:1;flex:none;display:grid;place-items:center}
+.grab{display:none}
+#searchCard{width:520px}
+.place{font-weight:600;font-size:18px;line-height:1.3}
+.zoneinfo{font-size:15px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;background:var(--ink-blue);color:#fff;font-weight:600;border-radius:5px;padding:0 7px;margin:0 2px}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.near{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:42vh;overflow:auto}
+.near button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid #e3e8ee;border-radius:12px;padding:9px 14px;text-align:left;min-height:48px}
+.near button:hover{border-color:var(--blue)}
+.near .d{font-weight:600;white-space:nowrap}
+.near .s{color:var(--mute);font-size:14px;display:block}
+</style>
+<style>
+#cityCard{width:320px}
+.cities{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.cities a,.cities span.c{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
+.cities a:hover{background:var(--blue-l)}
+.cities a[aria-current="page"]{background:var(--blue-l);color:var(--ink-blue)}
+.cities span.c{color:#8a95a3;font-weight:500}
+.cities small{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--yellow);color:var(--ink);white-space:nowrap}
+.cities a small{background:var(--ink-blue);color:#fff}
+.allc{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink-blue)}
+.otherc{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7d6;font-size:15px}
+.otherc a{color:var(--ink-blue);font-weight:600}
+</style>
+<section class="card" id="cityCard" aria-label="Scegli la città">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Scegli la città</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <ul class="cities" id="cities"></ul>
+  <a class="allc" href="/it/">Tutte le città e pagina iniziale</a>
+</section>
+
+<section class="card" id="searchCard" aria-label="Risultato della ricerca">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="cardhead">
+    <div><div class="place" id="place"></div><div class="zoneinfo" id="zoneinfo"></div></div>
+    <button class="x" data-close aria-label="Chiudi">×</button>
+  </div>
+  <div class="otherc" id="otherc" hidden></div>
+  <div class="lbl" id="nearLbl">Posteggi blu più vicini</div>
+  <ul class="near" id="near"></ul>
+</section>
+
+<style>
+.inputs{display:flex;gap:8px;margin:14px 0;align-items:flex-end}
+.inputs label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.inputs input,.inputs select,.nowbtn{height:48px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:#fff}
+.inputs input{width:120px}
+.inputs .grow{flex:1}
+.inputs select{width:100%}
+.nowbtn{background:var(--card);font-weight:600;padding:0 16px}
+.answer{background:var(--ink-blue);color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.answer .al{font-size:14px;opacity:.92}
+.answer .big{font:700 44px/1.05 "Barlow Semi Condensed",sans-serif}
+.answer .sub{font-size:15px}
+.dial{width:80px;height:80px;flex:none}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--ink-blue);font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.how{margin-top:10px;font-size:14px}
+.how summary{cursor:pointer;font-weight:600;color:var(--ink-blue);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none;font-size:15px}
+.how summary::-webkit-details-marker{display:none}
+.how summary svg{transition:transform .2s}
+.how[open] summary svg{transform:rotate(180deg)}
+.how ul{margin:4px 0 0;padding-left:18px;display:grid;gap:6px}
+.fine{font-size:12px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="card" id="discCard" aria-label="Per quanto posso parcheggiare?">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Per quanto posso parcheggiare?</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="inputs">
+    <label>Arrivo<input id="t" type="time" step="60"></label>
+    <label class="grow">Giorno<select id="dow">
+      <option value="1">Lunedì</option><option value="2">Martedì</option><option value="3">Mercoledì</option>
+      <option value="4">Giovedì</option><option value="5">Venerdì</option><option value="6">Sabato</option><option value="0">Domenica / festivo</option>
+    </select></label>
+    <button class="nowbtn" id="now">Adesso</button>
+  </div>
+  <div class="answer" id="answer"></div>
+  <ol class="steps" id="steps"></ol>
+  <details class="how">
+    <summary>Eccezioni: mezzogiorno, sera, domenica e contrassegno <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ul>
+      <li>Regola di base: il disco orario vale nei giorni feriali, da lunedì a sabato, dalle 8:00 alle 19:00. Chi arriva tra le 8:00 e le 17:59 può restare un’ora dalla tacca impostata. Le tacche sono ogni 30 minuti, quindi hai da 61 a 90 minuti a seconda dell’arrivo.</li>
+      <li>Mezzogiorno: arrivo tra le 11:30 e le 13:29, sosta fino alle 14:30.</li>
+      <li>Sera e notte: arrivo tra le 18:00 e le 7:59, sosta fino alle 9:00 del giorno feriale successivo. Tra le 19:00 e le 7:59 non serve il disco se riparti prima delle 8:00.</li>
+      <li>Domeniche e giorni festivi: nessuna limitazione, salvo diversa indicazione su un pannello complementare.</li>
+      <li>Con un contrassegno valido per residenti o visitatori puoi restare più a lungo.</li>
+    </ul>
+  </details>
+  <p class="fine">Regole secondo l’ordinanza sulla segnaletica stradale (OSStr, allegato 3). Fa stato la segnaletica sul posto.</p>
+</section>
+
+<style>
+.setbtn{position:fixed;left:16px;bottom:calc(var(--peek) + 44px);z-index:1000;height:56px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+.setbtn[aria-expanded="true"]{background:var(--blue-l)}
+.setbtn{padding:0 18px 0 8px}
+.sbthumb{position:relative;width:40px;height:40px;border-radius:50%;flex:none;background:#c9d1da center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sbthumb svg{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--ink-blue);box-shadow:0 0 0 2px #fff}
+.sbtxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.1}
+.sbbase{font-size:15px;font-weight:600}
+.sbsw{display:flex;gap:4px}.sbsw:empty{display:none}
+.sbsw i{width:16px;height:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sbcount{display:none}
+#setCard{width:360px;bottom:calc(var(--peek) + 112px);left:16px}
+#setCard .tip{top:auto;bottom:-8px;left:30px;border-radius:0 0 3px 0}
+.bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.bases button{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:12px;line-height:1.2;text-align:center}
+.bases img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#e9ecef}
+.bases button[aria-pressed="true"] img{outline:3px solid var(--ink-blue);outline-offset:1px}
+.bases button[aria-pressed="true"]{font-weight:600}
+.layers label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:15px;cursor:pointer}
+.layers input{width:20px;height:20px;accent-color:var(--ink-blue)}
+.sw{width:22px;height:12px;border-radius:3px;flex:none}
+.cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+</style>
+<button class="setbtn" id="setBtn" aria-expanded="false" aria-controls="setCard">
+  <span class="sbthumb" id="sbThumb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+  <span class="sbtxt lbltxt"><span class="sbbase" id="sbBase">Mappa e livelli</span><span class="sbsw" id="sbSw"></span></span>
+  <span class="sbcount" id="sbCount" aria-hidden="true"></span>
+</button>
+<section class="card" id="setCard" aria-label="Mappa e livelli">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Mappa di base</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="bases" id="bases"></div>
+  <h2>Livelli</h2>
+  <div class="layers" id="layers" style="margin-top:6px"></div>
+</section>
+
+<style>
+.coffee{position:fixed;right:16px;bottom:calc(var(--peek) + 44px);z-index:1000;height:56px;padding:0 20px 0 8px;border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;text-decoration:none}
+.coffee .h{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.coffee{border:0}
+.coffee:hover{background:#f5cf00}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.22)}60%{transform:scale(1)}}
+.coffee.beat .h svg,.kafibox.beat .kh svg{animation:beat 1.5s ease-in-out 3}
+.kafitip{position:fixed;right:16px;bottom:calc(var(--peek) + 112px);z-index:1100;width:min(270px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 40px 12px 14px;font-size:14px;line-height:1.4;color:var(--ink);animation:tipin .35s ease-out}
+.kafitip::after{content:"";position:absolute;right:40px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0}
+.kafitip b{display:block;font-size:15px}
+.kafitip .tipbtn{border:0;background:none;padding:0;margin-top:6px;font:inherit;font-weight:600;color:var(--ink-blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.kafitip .tipx{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:var(--card);font-size:16px;line-height:1;cursor:pointer}
+@keyframes tipin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.coffee.beat .h svg,.kafibox.beat .kh svg,.kafitip{animation:none}}
+#kafiCard{width:360px;right:16px;bottom:calc(var(--peek) + 112px)}
+#kafiCard .tip{top:auto;bottom:-8px;left:auto;right:40px;border-radius:0 0 3px 0}
+.kafitxt{margin:10px 0 14px;font-size:15px;color:var(--mute)}
+.kafibox{display:flex;gap:16px;align-items:flex-start;margin:36px 0 8px;padding:20px;border-radius:20px;background:#fff7c2}
+.kafibox .kh{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.kafibox h2{margin:0 0 4px!important;font-size:22px!important}
+.kafibox p{margin:0 0 12px;color:var(--ink)}
+.kafibox .kb{display:flex;flex-wrap:wrap;gap:8px}
+.kafibox .paybtn{margin:0;height:44px;padding:0 20px;font-size:15px}
+@media (max-width:760px){.kafibox{padding:16px;gap:12px}.kafibox .kh{width:40px;height:40px}.kafibox .paybtn{flex:1}}
+.paybtn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;margin-top:8px}
+.paybtn.twint{background:#000;color:#fff}
+.paybtn.card2{background:var(--yellow);color:var(--ink)}
+.legal{position:fixed;right:16px;bottom:calc(var(--peek) + 12px);z-index:999;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 12px;font-size:12px;max-width:calc(100% - 280px);color:#3d4856;white-space:nowrap;display:flex;gap:14px;align-items:center}
+.legal button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+</style>
+<button class="coffee" id="kafiBtn" aria-expanded="false" aria-controls="kafiCard">
+  <span class="h"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span>
+  <span class="lbltxt">Mi offri un caffè? :)</span>
+</button>
+<div class="kafitip" id="kafiTip" role="status" hidden><button class="tipx" id="kafiTipX" type="button" aria-label="Chiudi nota">×</button><b>La mappa ti è stata utile?</b>Un caffè la mantiene gratuita e senza pubblicità.<br><button class="tipbtn" id="kafiTipGo" type="button">Mi offri un caffè? :)</button></div>
+<section class="card" id="kafiCard" aria-label="Mi offri un caffè?">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Mi offri un caffè? :)</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <p class="kafitxt">La mappa è gratuita e senza pubblicità. Se ti ha evitato una multa, mi farebbe piacere un caffè.</p>
+  <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Con TWINT</a>
+  <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Con carta</a>
+  <p class="fine">Sul telefono TWINT apre direttamente l’app, sul computer un codice QR. Carta tramite Buy Me a Coffee.</p>
+</section>
+<div class="legal">
+  <span id="attr"><span class="amore">Mappa </span>© swisstopo · Geodati Città di Lucerna</span>
+</div>
+<button class="infobtn" id="infoBtn" type="button" aria-controls="info"><span>Info sulla zona blu<span class="hidem"> a Lucerna</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<style>
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:0 26px 22px}
+.dialog>.cardhead{position:sticky;top:0;z-index:3;background:#fff;padding:22px 0 10px}
+.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap}
+.tabs button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
+.tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
+.tabpane.on{display:block}
+.tabpane h2{font-size:24px;margin-bottom:8px}
+.tabpane p{margin:0 0 10px}
+.tabpane a{color:var(--ink-blue)}
+</style>
+
+<style>
+.info{position:relative;z-index:1500;width:100%;margin:100vh 0 0;margin-top:100dvh;background:#fff;border-top:1px solid var(--line);padding:0 24px 40px}
+.sheethead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;margin:0 0 18px;padding:0;border:0;background:none;color:var(--ink-blue);font-weight:600;font-size:17px;cursor:grab;touch-action:pan-y}
+.sheethead .bar{display:none}
+.sheethead .lbl{display:flex;align-items:center;gap:8px}
+.sheethead svg{transition:transform .25s}
+.infobtn{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
+.infobtn:hover{background:#0058c0}
+.sheethead:hover .bar{background:var(--ink-blue)}
+.sheetfoot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.sheetfoot button{border:0;background:none;padding:6px 0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.info .in{max-width:860px;margin:0 auto}
+.info h1{font:700 clamp(32px,4.4vw,46px)/1.08 "Barlow Semi Condensed",sans-serif;margin:0 0 14px}
+.info h1 .eyebrow{display:block;margin:0 0 8px;font:700 15px/1.2 "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-blue)}
+.info h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}
+.info h3{font:600 18px/1.3 "Barlow",sans-serif;margin:0 0 6px}
+.info p,.info li,.info td{font-size:17px;line-height:1.6}
+.info p{margin:0 0 14px;max-width:70ch}
+.info a{color:var(--ink-blue);font-weight:600}
+.lead2{font-size:19px!important;color:#3d4856}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 8px}
+.stats div{background:var(--card);border-radius:18px;padding:16px 18px}
+.stats b{display:block;font:700 34px/1.05 "Barlow Semi Condensed",sans-serif;color:var(--ink-blue)}
+.stats span{font-size:15px;color:var(--mute)}
+.rtab{border-collapse:collapse;width:100%;margin:8px 0 16px}
+.rtab th,.rtab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rtab th{font-size:14px;color:var(--mute);font-weight:600}
+.info ul{padding-left:22px;margin:0 0 14px}
+.info li{margin-bottom:6px}
+.zchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important}
+.zchips li{margin:0}
+.zchips button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-weight:600;font-size:15px;cursor:pointer}
+.zchips button::after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z'/%3E%3Ccircle cx='12' cy='10.2' r='2.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z'/%3E%3Ccircle cx='12' cy='10.2' r='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.zchips button:hover{background:var(--ink-blue);color:#fff}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--ink-blue);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0!important}
+.links a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--ink-blue);color:#fff;text-decoration:none}
+.links a.alt{background:var(--blue-l);color:var(--ink-blue)}
+.srcnote{font-size:14px!important;color:var(--mute);margin-top:30px!important}
+@media (max-width:760px){
+  .info{padding:0 18px 40px}
+  .sheethead{font-size:16px;margin-bottom:12px}
+  .infobtn{bottom:calc(var(--peek) + 86px);height:40px;font-size:14px;padding:0 15px}
+  .stats{grid-template-columns:1fr;gap:8px}
+  .stats div{display:flex;align-items:baseline;gap:10px;padding:12px 16px}
+  .stats b{font-size:28px}
+  .info p,.info li,.info td{font-size:16px}
+  .rtab th,.rtab td{padding:8px 6px;font-size:15px}
+}
+</style>
+<section class="info" id="info" aria-labelledby="infoH1">
+<div class="in">
+<button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Torna alla mappa</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<h1 id="infoH1"><span class="eyebrow">Zona blu Lucerna</span> Mappa di tutti i posteggi blu</h1>
+<p class="lead2">La mappa qui sopra mostra tutti i posteggi blu di Lucerna, in diretta dai geodati della città. Tocca un posteggio per l’indirizzo, la zona di parcheggio e il percorso. Con «Per quanto posso parcheggiare?» calcoli fino a quando vale il tuo disco orario.</p>
+<div class="stats">
+<div><b>circa 1 600</b><span>posteggi blu</span></div>
+<div><b>15</b><span>zone di parcheggio (da A a U e Z)</span></div>
+<div><b>1 ora</b><span>con disco orario, giorni feriali</span></div>
+</div>
+<p class="srcnote" style="margin-top:4px!important">Cifre: Geodati Città di Lucerna, stato dicembre 2026.</p>
+
+<h2>Le regole della zona blu</h2>
+<p>Nei giorni feriali, da lunedì a sabato, serve il disco orario dalle 8:00 alle 19:00. Non lo imposti sull’ora esatta di arrivo, ma sulla prossima tacca della mezz’ora. Da lì puoi restare un’ora.</p>
+<table class="rtab">
+<thead><tr><th>Arrivo</th><th>Disco su</th><th>Ripartire entro</th></tr></thead>
+<tbody>
+<tr><td>9:05</td><td>9:30</td><td>10:30</td></tr><tr><td>11:40</td><td>12:00</td><td>14:30 (regola di mezzogiorno)</td></tr><tr><td>17:45</td><td>18:00</td><td>19:00</td></tr><tr><td>18:15</td><td>18:30</td><td>9:00 del giorno feriale successivo</td></tr>
+</tbody>
+</table>
+
+<h2>Sabato, domenica e giorni festivi</h2>
+<p>Il sabato è un giorno feriale, quindi il disco orario vale anche allora. La domenica e nei giorni festivi la limitazione non vale, salvo diversa indicazione su un pannello complementare.</p>
+
+
+<h2>Contrassegni a Lucerna</h2>
+<p>Secondo la città di Lucerna, nella maggior parte delle zone da A a U puoi sostare un’ora con il disco sui posteggi blu. I contrassegni per residenti e aziende locali valgono solo sui posteggi blu, tranne nelle zone A e D. Nella zona Z, più lontana dal centro, sui posteggi bianchi di regola puoi sostare tre o cinque ore con il disco. I contrassegni di lunga durata si ottengono con l’app Parkingpay.</p>
+<ul><li><a href="https://www.stadtluzern.ch/dienstleistungeninformation/42" target="_blank" rel="noopener">Posteggi pubblici (città di Lucerna, in tedesco)</a></li><li><a href="https://www.stadtluzern.ch/dienstleistungeninformation/27083" target="_blank" rel="noopener">Autorizzazione di parcheggio (città di Lucerna, in tedesco)</a></li></ul>
+
+<h2>Zone di parcheggio a Lucerna</h2>
+<p>La città di Lucerna suddivide il parcheggio in zone indicate da lettere. I geodati della città contengono queste zone:</p>
+<ul class="zchips"><li><button type="button" data-zone="A" aria-label="Mostra la zona A sulla mappa">A</button></li><li><button type="button" data-zone="B" aria-label="Mostra la zona B sulla mappa">B</button></li><li><button type="button" data-zone="C" aria-label="Mostra la zona C sulla mappa">C</button></li><li><button type="button" data-zone="D" aria-label="Mostra la zona D sulla mappa">D</button></li><li><button type="button" data-zone="E" aria-label="Mostra la zona E sulla mappa">E</button></li><li><button type="button" data-zone="F" aria-label="Mostra la zona F sulla mappa">F</button></li><li><button type="button" data-zone="H" aria-label="Mostra la zona H sulla mappa">H</button></li><li><button type="button" data-zone="K" aria-label="Mostra la zona K sulla mappa">K</button></li><li><button type="button" data-zone="M" aria-label="Mostra la zona M sulla mappa">M</button></li><li><button type="button" data-zone="N" aria-label="Mostra la zona N sulla mappa">N</button></li><li><button type="button" data-zone="R" aria-label="Mostra la zona R sulla mappa">R</button></li><li><button type="button" data-zone="S" aria-label="Mostra la zona S sulla mappa">S</button></li><li><button type="button" data-zone="T" aria-label="Mostra la zona T sulla mappa">T</button></li><li><button type="button" data-zone="U" aria-label="Mostra la zona U sulla mappa">U</button></li><li><button type="button" data-zone="Z" aria-label="Mostra la zona Z sulla mappa">Z</button></li></ul>
+<p>Tocca una zona per vederla sulla mappa. In «Mappa e livelli» mostri tutte le zone, e con una ricerca di indirizzo la mappa indica in quale zona si trova il luogo.</p>
+
+<h2>Domande frequenti</h2>
+<div class="faq">
+<details><summary>Per quanto posso parcheggiare nella zona blu a Lucerna?</summary><p>Nei giorni feriali dalle 8:00 alle 19:00, un’ora. Imposti il disco orario sulla prossima tacca della mezz’ora dopo l’arrivo, da lì conta l’ora. A seconda dell’arrivo sono da 61 a 90 minuti.</p></details><details><summary>Serve il disco orario il sabato?</summary><p>Sì. Il sabato è un giorno feriale. Il disco è quindi necessario anche il sabato dalle 8:00 alle 19:00.</p></details><details><summary>E la domenica e nei giorni festivi?</summary><p>La domenica e nei giorni festivi la limitazione della zona blu non vale, salvo diversa indicazione su un pannello complementare.</p></details><details><summary>Cosa vale a mezzogiorno?</summary><p>Chi arriva tra le 11:30 e le 13:29 può restare fino alle 14:30.</p></details><details><summary>Cosa vale la sera e la notte?</summary><p>Chi arriva tra le 18:00 e le 7:59 può restare fino alle 9:00 del mattino del giorno feriale successivo. Tra le 19:00 e le 8:00 non serve il disco se riparti prima delle 8:00.</p></details><details><summary>Come posso parcheggiare per più di un’ora?</summary><p>Con un contrassegno della città di Lucerna valido per la tua zona. Nella zona Z sui posteggi bianchi con disco sono di solito ammesse tre o cinque ore. Altrimenti restano i posteggi con parchimetro o un autosilo.</p></details>
+</div>
+
+<h2>Altre città</h2>
+<ul class="links"><li><a href="/it/bern/">Zona blu Berna</a></li><li><a href="/it/zuerich/">Zona blu Zurigo</a></li><li><a href="/it/stgallen/">Zona blu San Gallo</a></li><li><a href="/it/biel/">Zona blu Bienne</a></li><li><a class="alt" href="/it/">Tutte le città</a></li></ul>
+
+<p class="srcnote">Fonti: Geodati Città di Lucerna (consultati in diretta), ordinanza sulla segnaletica stradale (OSStr) art. 48 e allegato 3. Tutte le indicazioni senza garanzia, fa stato la segnaletica sul posto. Zona blu non è un’offerta della città di Lucerna.</p>
+<div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>La mappa ti è stata utile?</h2><p>La mappa è gratuita e senza pubblicità. Se ti ha evitato una multa, mi farebbe piacere un caffè.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Con TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Con carta</a></div></div></div>
+<div class="sheetfoot"><button type="button" data-legal="impressum">Note legali</button><button type="button" data-legal="datenschutz">Protezione dei dati</button><button type="button" data-legal="haftung">Responsabilità e fonti</button><span>Non è un’offerta della città di Lucerna</span></div>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "it-CH", "mainEntity": [{"@type": "Question", "name": "Per quanto posso parcheggiare nella zona blu a Lucerna?", "acceptedAnswer": {"@type": "Answer", "text": "Nei giorni feriali dalle 8:00 alle 19:00, un’ora. Imposti il disco orario sulla prossima tacca della mezz’ora dopo l’arrivo, da lì conta l’ora. A seconda dell’arrivo sono da 61 a 90 minuti."}}, {"@type": "Question", "name": "Serve il disco orario il sabato?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Il sabato è un giorno feriale. Il disco è quindi necessario anche il sabato dalle 8:00 alle 19:00."}}, {"@type": "Question", "name": "E la domenica e nei giorni festivi?", "acceptedAnswer": {"@type": "Answer", "text": "La domenica e nei giorni festivi la limitazione della zona blu non vale, salvo diversa indicazione su un pannello complementare."}}, {"@type": "Question", "name": "Cosa vale a mezzogiorno?", "acceptedAnswer": {"@type": "Answer", "text": "Chi arriva tra le 11:30 e le 13:29 può restare fino alle 14:30."}}, {"@type": "Question", "name": "Cosa vale la sera e la notte?", "acceptedAnswer": {"@type": "Answer", "text": "Chi arriva tra le 18:00 e le 7:59 può restare fino alle 9:00 del mattino del giorno feriale successivo. Tra le 19:00 e le 8:00 non serve il disco se riparti prima delle 8:00."}}, {"@type": "Question", "name": "Come posso parcheggiare per più di un’ora?", "acceptedAnswer": {"@type": "Answer", "text": "Con un contrassegno della città di Lucerna valido per la tua zona. Nella zona Z sui posteggi bianchi con disco sono di solito ammesse tre o cinque ore. Altrimenti restano i posteggi con parchimetro o un autosilo."}}]}</script>
+</section>
+
+<div class="modal" id="legalModal">
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Note legali e protezione dei dati">
+    <div class="cardhead" style="align-items:center">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="impressum">Note legali</button>
+        <button role="tab" data-tab="datenschutz">Protezione dei dati</button>
+        <button role="tab" data-tab="haftung">Responsabilità<span class="hidem"> e fonti</span></button>
+      </div>
+      <button class="x" data-close aria-label="Chiudi" style="width:40px;height:40px">×</button>
+    </div>
+    <div class="tabpane" data-pane="impressum">
+      <h2>Note legali</h2>
+      <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
+      <p><b>Responsabile del contenuto</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Berna, Svizzera<br>E-mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
+      <p>Zona blu (Blaue Zone) è un progetto privato e non commerciale. Non è un’offerta delle città di Berna, Lucerna, Zurigo, San Gallo e Bienne e non ha alcun legame con esse.</p>
+      <p>Un sostegno volontario tramite TWINT o Buy Me a Coffee è una donazione senza controprestazione.</p>
+    </div>
+    <div class="tabpane" data-pane="datenschutz">
+      <h2>Protezione dei dati</h2>
+      <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
+      <p>Questo sito non usa cookie e non salva dati personali. Nel tuo browser restano salvati solo la mappa di base scelta e l’ultima città visitata (localStorage).</p>
+      <p><b>Statistica delle visite:</b> Per una statistica approssimativa delle pagine viste usiamo GoatCounter (goatcounter.com). Secondo il fornitore, GoatCounter non usa cookie e non salva in modo permanente dati personali. Vengono rilevati la pagina visitata, la pagina di provenienza, il browser, il sistema operativo, la dimensione dello schermo e il paese, senza riferimento a una persona.</p>
+      <p><b>Hosting:</b> Il sito è ospitato da Netlify, Inc. negli Stati Uniti. Netlify registra dati tecnici di accesso come indirizzo IP, ora e browser per fornire e proteggere il sito. Secondo le proprie indicazioni Netlify è certificata secondo lo Swiss-U.S. Data Privacy Framework. Dal 15 settembre 2024 il Consiglio federale riconosce un livello adeguato di protezione dei dati per le aziende statunitensi certificate.</p>
+      <p><b>Mappe e dati:</b> Al caricamento il tuo browser ottiene i posteggi direttamente dalla città interessata (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch o ogd.stadt-zuerich.ch) e le mappe di base da swisstopo (wmts.geo.admin.ch). I dati di Bienne sono salvati come copia su blauezonen.ch. Per la ricerca di indirizzi e l’indirizzo nel popup, il testo inserito o il punto cliccato viene trasmesso a geo.admin.ch, l’infrastruttura federale dei geodati. Questi servizi in Svizzera vedono il tuo indirizzo IP.</p>
+      <p><b>Inoltri:</b> Google Maps (percorso) o la pagina di donazione di TWINT o Buy Me a Coffee si aprono solo se li tocchi. Lì valgono le loro norme sulla protezione dei dati.</p>
+      <p>La tua posizione è usata solo nel tuo browser e non viene trasmessa. Domande: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
+    </div>
+    <div class="tabpane" data-pane="haftung">
+      <h2>Responsabilità e fonti</h2>
+      <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
+      <p>Tutte le indicazioni senza garanzia. Fa stato sempre la segnaletica sul posto. Non si assume alcuna responsabilità per multe.</p>
+      <p><b>Berna:</b> Geodati Città di Berna (posteggi pubblici, zone di parcheggio), consultati in diretta a ogni visita<span id="standTxt-bern"></span>. La città di Berna non garantisce questi dati; informazioni giuridicamente vincolanti sono fornite dalle autorità.</p>
+      <p><b>Lucerna:</b> Geodati Città di Lucerna, centro di geoinformazione (posteggi pubblici, zone di parcheggio), consultati in diretta a ogni visita.</p>
+      <p><b>Zurigo:</b> Geodati Città di Zurigo, servizio traffico (posteggi pubblici DAV), consultati in diretta a ogni visita. Uso libero.</p>
+      <p><b>San Gallo:</b> Città di San Gallo, open data (posteggi e superfici di parcheggio), stato dei dati 5.7.2023, consultati a ogni visita. Uso libero con indicazione della fonte.</p>
+      <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
+      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48 e allegato 3.</p>
+      <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>
+    </div>
+  </div>
+</div>
+
+<style>
+@media (max-width:1279px){.legal .hidem,.amore{display:none}}
+@media (max-width:360px){.legal button{font-size:12px}}
+@media (max-width:760px){
+  .top{left:12px;right:12px;transform:none;width:auto;max-width:none;align-items:flex-start;gap:8px}
+  .pill{width:100%;padding:5px}
+  .logo{width:40px;height:40px}
+  .citybtn{height:44px;font-size:16px;gap:6px;padding:0 6px 0 2px}
+  .search{width:auto;flex:1;height:44px;padding:0 10px}
+  .search input{font-size:16px}
+  .divider,.discbtn.d{display:none}
+  .discbtn.m{display:flex;height:44px;font-size:16px;padding:0 16px;box-shadow:var(--shadow);background:#fff}
+  .discbtn.m[aria-expanded="true"]{background:var(--ink-blue)}
+  .chip{font-size:13px}
+  .ctrls{top:auto;bottom:calc(var(--peek) + 112px);right:12px}
+  .langsw{top:var(--lstop,21px);right:12px}
+  .langsw summary{height:44px;border-radius:999px;padding:0 10px 0 12px;gap:4px}
+  .top .pill{width:calc(100% - 66px)}
+  .zoom{display:none}
+  .setbtn{left:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
+  .sbthumb{width:46px;height:46px}
+  .sbthumb svg{display:none}
+  .sbcount{display:flex;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink-blue);color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+  .sbcount:empty{display:none}
+  .coffee{right:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
+  .coffee .h{background:none}
+  .lbltxt,.hidem{display:none}
+  .legal{right:14px;bottom:10px;padding:2px 10px;font-size:11px;max-width:calc(100% - 100px)}
+  #attr{flex-basis:100%;text-align:center;font-size:10.5px;line-height:1.25;white-space:normal;color:#56616e}
+  .amore{display:none}
+  .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card .tip{display:none}
+  .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
+  .answer .big{font-size:40px}
+  .dial{width:72px;height:72px}
+  .inputs input{width:104px}
+  .near{max-height:none}
+  .modal{padding:0;place-items:end stretch}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog>.cardhead{padding:14px 0 8px}
+  .dialog .cardhead{gap:8px}
+  .tabs{flex:1}
+  .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
+  .tabpane{font-size:15px;margin-top:14px}
+  .tabpane h2{font-size:21px}
+  .tabpane a{overflow-wrap:anywhere}
+}
+</style>
+
+<script src="/assets/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('de-CH');
+const isMobile=()=>matchMedia('(max-width:760px)').matches;
+if(isMobile())$('q').placeholder='Indirizzo';
+const C={"key": "luzern", "name": "Lucerna", "qname": "Luzern", "center": [47.0502, 8.3093], "zoom": 15, "source": "Geodati Città di Lucerna", "src": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentlicher_parkplatz/MapServer/13", "fields": "OBJECTID,PP_TYP_TEXT,PP_ZAHL,BETRIEBSKONZEPT_TEXT,GEBUEHR_TEXT,BEMERKUNG", "oid": "OBJECTID"}, "zones": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/parkkartenzone/MapServer/14", "fields": "OBJECTID,NAME,PP_TYP_TEXT", "oid": "OBJECTID"}, "order": {"url": "https://www.stadtluzern.ch/dienstleistungeninformation/27083", "by": "Città di Lucerna, autorizzazione di parcheggio"}, "stand": null, "blueSub": null, "night": null, "layers": [{"key": "blau", "name": "Zona blu", "color": "#0a7cff", "on": true, "where": "PP_TYP_TEXT LIKE 'blau%'"}, {"key": "weiss", "name": "Bianco con disco", "color": "#8a97a6", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkscheibe%'"}, {"key": "paid", "name": "Bianco con parchimetro", "color": "#e07a1f", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkuhr%'"}]};
+const CITIES=[{"key": "bern", "name": "Berna", "live": true, "short": "Live", "note": "Posteggi blu e zone di parcheggio", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Lucerna", "live": true, "short": "Live", "note": "Posteggi blu e zone di parcheggio", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zurigo", "live": true, "short": "Live", "note": "Posteggi e strisce blu", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "San Gallo", "live": true, "short": "Live", "note": "Zona blu estesa", "badge": "Dati 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Bienne", "live": true, "short": "Live", "note": "Posteggi blu, aggiornati ogni mese", "badge": "Mensile", "center": [47.1368, 7.2468]}];
+const LP='/it';
+try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
+
+/* ---------- Karte und Hintergründe ---------- */
+const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView(C.center,C.zoom);
+const renderer=L.canvas({padding:.3});
+map.createPane('zonen').style.zIndex=350;
+const zoneRenderer=L.canvas({pane:'zonen',padding:.3});
+/* Beschriftungspunkt einer Zone: Mitte der grössten Fläche, sonst ein Punkt im Innern */
+function labelPoint(g){
+  const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+  const area=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]+r[i][0])*(r[j][1]-r[i][1]);return Math.abs(a/2)};
+  const p=polys.slice().sort((a,b)=>area(b[0])-area(a[0]))[0];const r=p[0];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of r){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+  const cand=[[(x0+x1)/2,(y0+y1)/2],[r.reduce((s,q)=>s+q[0],0)/r.length,r.reduce((s,q)=>s+q[1],0)/r.length]];
+  for(let k=1;k<6;k++)for(let m=1;m<6;m++)cand.push([x0+(x1-x0)*k/6,y0+(y1-y0)*m/6]);
+  const c=cand.find(q=>inRing(q,r))||r[0];return[c[1],c[0]];
+}
+const ST='https://wmts.geo.admin.ch/1.0.0/';
+const BASES=[
+  {key:'luft',name:'Foto aerea',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19}},
+  {key:'lk',name:'Carta nazionale',url:ST+'ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18}},
+  {key:'grau',name:'Grigio',url:ST+'ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18}}
+];
+let baseLayer=null,baseKey='luft',dataStand='';
+function updAttr(){$('attr').innerHTML=`<span class="amore">Mappa </span>© swisstopo · ${esc(C.source)}${dataStand?`<span class="amore">, stato ${esc(dataStand)}</span>`:''}`}
+function setBase(key){
+  const b=BASES.find(x=>x.key===key)||BASES[0];baseKey=b.key;
+  if(baseLayer)map.removeLayer(baseLayer);
+  baseLayer=L.tileLayer(b.url,b.o).addTo(map);baseLayer.bringToBack();
+  updAttr();
+  document.querySelectorAll('#bases button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===b.key)));
+  updSetBtn();
+}
+try{baseKey=localStorage.getItem('bz-karte')||'luft'}catch(e){}
+/* Vorschaubild je Karte: eine echte Kachel aus dem Stadtzentrum */
+const TZ=15,TX=Math.floor((C.center[1]+180)/360*2**TZ),TY=Math.floor((1-Math.log(Math.tan(C.center[0]*Math.PI/180)+1/Math.cos(C.center[0]*Math.PI/180))/Math.PI)/2*2**TZ);
+$('bases').innerHTML=BASES.map(b=>`<button data-k="${b.key}" aria-pressed="false"><img alt="" loading="lazy" src="${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}">${esc(b.name)}</button>`).join('');
+$('bases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setBase(b.dataset.k);try{localStorage.setItem('bz-karte',b.dataset.k)}catch(err){}});
+function updSetBtn(){
+  const b=BASES.find(x=>x.key===baseKey)||BASES[0];
+  $('sbThumb').style.backgroundImage=`url("${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}")`;
+  $('sbBase').textContent=b.name;
+  let on=[];
+  try{on=LAYERS.filter(l=>groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
+  if(groups.zonen&&map.hasLayer(groups.zonen))on.push({n:'Zone di parcheggio',c:'background:rgba(77,123,255,.3);box-shadow:inset 0 0 0 1.5px #2f5bff'});
+  $('sbSw').innerHTML=on.map(o=>`<i style="${o.c}" title="${esc(o.n)}"></i>`).join('');
+  $('sbCount').textContent=on.length?String(on.length):'';
+  $('setBtn').setAttribute('aria-label',`Mappa e livelli. Sfondo: ${b.name}${on.length?'. Livelli: '+on.map(o=>o.n).join(', '):''}`);
+}
+setBase(baseKey);
+$('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();
+
+/* ---------- Daten der Stadt (Adapter je Stadt) ---------- */
+const LAYERS=C.layers;
+const tidy=t=>t?String(t).replace(/(\d{2}):(\d{2})/g,'$1.$2').replace(/\s*-\s*/g,' a ').replace(/(\d+)\s*min\b/,'$1 Min.'):'';
+const NORM={
+  bern:p=>({n:p.Anzahl_parkfelder,typ:({'P blau (APK)':'Zona blu con contrassegno residenti','P weiss (APK)':'Zona bianca con contrassegno residenti'})[p.Art_beschrieb]||p.Art_beschrieb||'Posteggio',bem:p.Bemerkung,stand:p.Letzte_Aenderung,numm:p.Art_beschrieb==='nummeriert',ungenau:/ungenau/i.test(p.Lage_beschrieb||'')}),
+  stgallen:p=>({n:p.anzahl_pp,typ:p.markierungsart||'Posteggio'}),
+  biel:p=>{const m=String(p.stand||'').match(/(\d+)\.(\d+)\.(\d{4})/);return{n:p.n,typ:p.farbe==='blau'?'Zona blu':'Marcatura bianca',stand:m?Date.UTC(+m[3],m[2]-1,+m[1]):0}},
+  zuerich:p=>{const line=p.laenge!==undefined&&p.art===undefined;const t0=p.art||p.typ||'Posteggio';const t=({'Parkscheibe':'Bianco con disco','Standard':'A pagamento'})[t0]||t0;return{n:line?0:1,len:line?Math.round(p.laenge||0):0,typ:t,maxdauer:p.parkdauer||null,bez:p.bezeichnung||'',stand:p.stand?Date.parse(p.stand):0}},
+  luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,disc:/Parkscheibe/i.test(t),typ:/blau/i.test(t)?'Zona blu':/Parkscheibe/i.test(t)?'Bianco con disco':/Parkuhr/i.test(t)?'Bianco con parchimetro':t||'Posteggio',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
+};
+const ZNORM={
+  bern:p=>p.PKZ_name?{name:p.PKZ_name,sunday:p.Info_beschrieb==='Auch Sonntags',blue:true}:null,
+  luzern:p=>p.NAME?{name:String(p.NAME).replace(/^Zone\s+/,''),typ:p.PP_TYP_TEXT,blue:/blau/i.test(p.PP_TYP_TEXT||'')}:null
+};
+const wfsCache={};
+async function loadLayer(src,onPage){
+  if(src.type==='geojson'){
+    wfsCache[src.url]=wfsCache[src.url]||fetch(src.url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>j.features||[]);
+    const f=(await wfsCache[src.url]).filter(x=>!src.filter||src.filter.vals.includes((x.properties||{})[src.filter.prop]));
+    onPage&&onPage(f.length);return f;
+  }
+  if(src.type==='wfs'){
+    const parts=await Promise.all(src.parts.map(async pt=>{
+      wfsCache[pt.typename]=wfsCache[pt.typename]||fetch(`${src.url}?service=WFS&version=1.1.0&request=GetFeature&outputFormat=application/vnd.geo%2Bjson&srsName=EPSG:4326&typename=${pt.typename}`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>j.features||[]);
+      const all=await wfsCache[pt.typename];
+      return all.filter(f=>pt.vals.includes((f.properties||{})[pt.prop])&&(!pt.where||Object.entries(pt.where).every(([k,v])=>String(f.properties[k])===String(v))));
+    }));
+    const f=parts.flat();onPage&&onPage(f.length);return f;
+  }
+  if(src.type==='ods'){
+    const r=await fetch(`${src.url}/exports/geojson?where=${encodeURIComponent(src.where)}`);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const f=(await r.json()).features||[];onPage&&onPage(f.length);return f;
+  }
+  const all=[];let offset=0;
+  for(let g=0;g<30;g++){
+    const r=await fetch(`${src.url}/query?where=${encodeURIComponent(src.where||'1=1')}&outFields=${src.fields}&returnGeometry=true&outSR=4326&geometryPrecision=6&orderByFields=${src.oid}&resultOffset=${offset}&resultRecordCount=1000&f=geojson`);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();if(j.error)throw new Error(j.error.message);
+    const f=j.features||[];all.push(...f);onPage&&onPage(f.length);
+    if(f.length<1000&&!j.exceededTransferLimit)break;offset+=f.length;if(!f.length)break;
+  }
+  return all;
+}
+let zones=[],blue=[],groups={},loaded=0;
+const flatPts=c=>typeof c[0]==='number'?[c]:c.flatMap(flatPts);
+const centroid=g=>{const r=g.type==='Polygon'?g.coordinates[0]:g.type==='MultiPolygon'?g.coordinates[0][0]:flatPts(g.coordinates);let x=0,y=0;for(const p of r){x+=p[0];y+=p[1]}return[y/r.length,x/r.length]};
+function inRing(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))ins=!ins}return ins}
+const inGeom=(pt,g)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(p=>inRing(pt,p[0])&&!p.slice(1).some(h=>inRing(pt,h)));
+const zoneAt=(lat,lng)=>{const z=zones.find(f=>inGeom([lng,lat],f.geometry));return z?z.z:null};
+const fmtDate=ms=>ms?new Date(ms).toLocaleDateString('de-CH'):'';
+const zoneTxt=z=>z?z.name+(z.sunday?' (anche la domenica)':''):'non determinata';
+
+/* ---------- Popup mit Adresse ---------- */
+const money=v=>'Fr. '+v;
+const hrs=m=>{m=+m;return m%60?m+' min':(m/60)+' h'};
+const clock=t=>t.replace(/\b0?(\d{1,2})[.:]00\b/g,'$1').replace(/(^|[^.\d])0(\d)\b/g,'$1$2');
+const uhr=t=>/\d$/.test(t)?t:t;
+/* Tariftext der Stadt Luzern lesbar machen, z.B. "1.00/Std., Tagespauschale 10.00, 07.00-19.00, tägl." */
+function tariff(t){
+  let m0=String(t).match(/^(\d+)h kostenlos.*?(\d+\.\d{2})\/Std/i);
+  if(m0)return{head:`${m0[1]} h gratis`,sub:`poi ${money(m0[2])} all’ora`+(/24\s*h/i.test(t)?' · 24 ore su 24':'')};
+  const parts=String(t).split(/,\s*/).map(x=>x.trim()).filter(Boolean);let head='',rest=[],when=[];
+  for(const x of parts){
+    let m=x.match(/^(\d+\.\d{2})\s*\/\s*(\d*)\s*(Std|min|Min)\.?/);
+    if(m&&!head){head=`${money(m[1])} per ${m[3]==='Std'?(m[2]&&m[2]!=='1'?m[2]+' h':'ora'):m[2]+' min'}`;continue}
+    if(m){rest.push(`${money(m[1])} per ${m[3]==='Std'?(m[2]&&m[2]!=='1'?m[2]+' h':'ora'):m[2]+' min'}`);continue}
+    if((m=x.match(/^\+\s*je\s*(\d+\.\d{2})\/Std\.?/i))){rest.push(`poi ${money(m[1])} all’ora`);continue}
+    if((m=x.match(/Tagespauschale\s*(\d+\.\d{2})(.*)/i))){rest.push(`forfait giornaliero ${money(m[1])}`);if(/tägl/i.test(m[2]))when.unshift('tutti i giorni');continue}
+    if((m=x.match(/^(\d+)h kostenlos.*?(\d+\.\d{2})\/Std/i))){head=`${m[1]} h gratis, poi ${money(m[2])} all’ora`;continue}
+    if(/^24\s*h/i.test(x)){when.push('24 ore su 24');continue}
+    if(/^tägl\.?$/i.test(x)){when.unshift('tutti i giorni');continue}
+    if((m=x.match(/^(\d{2}\.\d{2})-(\d{2}\.\d{2})$/))){when.push(`dalle ${clock(m[1])} alle ${clock(m[2])}`);continue}
+    if(/\(Minimum\)/.test(x)){rest.push(x.replace(/^(\d+\.\d{2})\/(\d+)min\.?\s*\(Minimum\)/,(q,a,b)=>`almeno ${money(a)} per ${b} min`));continue}
+    rest.push(x);
+  }
+  when=[...new Set(when)];const w=when.join(' ').replace('tutti i giorni 24 ore su 24','tutti i giorni, 24 ore su 24');
+  return {head:head||String(t),sub:[w,...new Set(rest)].filter(Boolean).join(' · ')};
+}
+function ruleOf(p,z){
+  const k=p.k,r=p.regel||'';
+  if(k==='paid'){
+    if(p.gebuehr){const t=tariff(p.gebuehr);const lim=(r.match(/Max\. Parkdauer ([^/]+?)(?: \d+ bis \d+| u\.|$)/)||[])[1];return{head:t.head,sub:[t.sub,lim?'al massimo '+lim.trim():''].filter(Boolean).join(' · ')}}
+    return{head:'Tariffa al parchimetro',sub:[p.maxdauer?'Al massimo '+hrs(p.maxdauer):'',p.numm?'Posteggio numerato: inserisci il numero al parchimetro.':''].filter(Boolean).join(' · ')};
+  }
+  if(k==='blau'){
+    const m=r.match(/(\d+)\s*Min/);
+    if(m){const w=r.replace(/,?\s*\d+\s*Min\.?/,'').replace(/^Mo bis Sa,?\s*/,'Mo bis Sa, ');return{head:hrs(m[1])+' con disco',sub:uhr(clock(w))+(z?` · più a lungo con il contrassegno della zona ${z.name}`:'')}}
+    return{head:'1 ora con disco',sub:C.blueSub||('lun a sab, dalle 8 alle 19'+(z?` · più a lungo con il contrassegno della zona ${z.name}`:''))};
+  }
+  if(r){const m=r.match(/Max\.? Parkdauer (\d+) Std/)||r.match(/(\d+)\s*min/i);const isMin=m&&/min/i.test(m[0]);
+    return{head:m?(isMin?hrs(m[1]):m[1]+' h')+(p.disc?' con disco':''):p.typ,sub:uhr(clock(r.replace(/\s*\/\s*Max\.? Parkdauer.*$/,'').replace(/,?\s*\d+\s*min\b\.?/i,'').replace(/^Tägl\./,'tutti i giorni').trim()))}}
+  if(k==='weiss')return{head:p.typ,sub:'Fa stato la segnaletica sul posto.'};
+  return{head:p.typ,sub:'Durata secondo il cartello sul posto.'};
+}
+function popupHtml(p,lat,lng,addr){
+  const z=zoneAt(lat,lng);
+  const title=addr===undefined?'Ricerca indirizzo …':(addr?addr.street:'Posteggio');
+  const ru=ruleOf(p,z);
+  const n=Number(p.n)||0;
+  const meta=[n?(n===1?'1 posteggio':fmt(n)+' posteggi'):p.len?`striscia di sosta, ${p.len} m`:'',z&&p.k!=='paid'?'Zona '+z.name+(z.sunday?' (anche la domenica)':''):'',p.stand?'stato '+fmtDate(p.stand):''].filter(Boolean).join(' · ');
+  const notes=[p.bem?`<p class="pnote">${esc(p.bem)}</p>`:'',p.ungenau?'<p class="pnote">Posizione sulla mappa approssimativa.</p>':''].join('');
+  const order=!C.order?'':z&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Ordina contrassegno zona ${esc(z.name)} ↗</a>`:(!C.zones&&p.k==='blau'&&C.order.label)?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">${esc(C.order.label)}</a>`:'';
+  const ll=lat.toFixed(6)+','+lng.toFixed(6);
+  return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Percorso in Google Maps</a>${order}</div></div>`;
+}
+const addrCache={};
+async function addressAt(lat,lng){
+  const k=lat.toFixed(5)+','+lng.toFixed(5);if(k in addrCache)return addrCache[k];
+  const d=0.0015,ext=`&sr=4326&imageDisplay=400,400,96&mapExtent=${lng-d},${lat-d},${lng+d},${lat+d}&returnGeometry=true&lang=de`;
+  const base=`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryPoint&geometry=${lng},${lat}`;
+  let out=null;
+  try{
+    for(const tol of [40,120]){
+      const j=await fetch(base+ext+'&tolerance='+tol+'&layers=all:ch.bfs.gebaeude_wohnungs_register').then(r=>r.json());
+      const c=(j.results||[]).filter(x=>x.attributes&&x.attributes.strname&&x.attributes.deinr&&x.geometry).map(x=>({a:x.attributes,dd:(x.geometry.x-lng)**2+(x.geometry.y-lat)**2})).sort((u,v)=>u.dd-v.dd)[0];
+      if(c){const s=Array.isArray(c.a.strname)?c.a.strname[0]:c.a.strname;out={street:`${s} ${c.a.deinr}`,place:`${c.a.dplz4||''} ${c.a.dplzname||''}`.trim()};break}
+    }
+    if(!out){const j=await fetch(base+ext+'&tolerance=40&layers=all:ch.swisstopo.amtliches-strassenverzeichnis').then(r=>r.json());const a=(j.results||[])[0];if(a)out={street:a.attributes.label,place:a.attributes.zip_label||''}}
+  }catch(e){out=null}
+  addrCache[k]=out;return out;
+}
+const popOpts=()=>({autoPanPaddingTopLeft:L.point(16,Math.max(isMobile()?180:110,Math.round($('top').getBoundingClientRect().bottom)+14)),autoPanPaddingBottomRight:L.point(16,isMobile()?150:90)});
+function zonePopupHtml(z){
+  const sub=z.typ||('Città di '+C.name);
+  const sun=z.sunday?'<p class="pnote">Secondo i dati della città la zona vale anche la domenica. Fa stato il pannello complementare sul posto.</p>':'';
+  return `<div class="pop"><h3>Zona di parcheggio ${esc(z.name)}</h3><div class="psub">${esc(sub)}</div><p style="margin:0">Con un contrassegno valido per questa zona puoi sostare più a lungo che con il disco. Condizioni e prezzi li stabilisce la città.</p>${sun}<div class="pbtns"><a class="pbtn" href="${C.order.url}" target="_blank" rel="noopener">Ordina un contrassegno ↗</a></div><p class="pnote">Ordinazione: ${esc(C.order.by)}</p></div>`;
+}
+function openFieldPopup(p,ll){
+  const pop=L.popup(popOpts()).setLatLng(ll).setContent(popupHtml(p,ll.lat,ll.lng)).openOn(map);
+  addressAt(ll.lat,ll.lng).then(a=>{if(map.hasLayer(pop))pop.setContent(popupHtml(p,ll.lat,ll.lng,a))});
+  kafiTip(1800);
+}
+
+/* ---------- Laden ---------- */
+function setStatus(txt,err){$('statusText').textContent=txt;$('status').classList.toggle('err',!!err)}
+async function init(){
+  try{
+    const zp=C.zones?loadLayer(C.zones).catch(()=>[]):Promise.resolve([]);
+    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where,parts:l.parts,filter:l.filter},n=>{loaded+=n;setStatus(`Caricamento … ${fmt(loaded)} superfici`)})));
+    const zf=await zp;
+    zones=zf.map(f=>({geometry:f.geometry,z:ZNORM[C.key](f.properties||{})})).filter(x=>x.z&&x.geometry).sort((u,v)=>(v.z.blue?1:0)-(u.z.blue?1:0));
+    LAYERS.forEach((l,i)=>{
+      const feats=res[i];feats.forEach(f=>{f.properties=NORM[C.key](f.properties||{});f.properties.k=l.key;f.properties.lname=l.name});
+      l.count=feats.reduce((s,f)=>s+(Number(f.properties.n)||0),0);
+      l.len=feats.reduce((s,f)=>s+(Number(f.properties.len)||0),0);
+      const pt=(r,o)=>(f,ll)=>L.circleMarker(ll,{renderer,radius:r,...o});
+      const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false},pointToLayer:pt(5,{interactive:false,stroke:false,fill:true,fillColor:'#fff',fillOpacity:.95})});
+      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},pointToLayer:pt(3.6,{stroke:false,fill:true,fillColor:l.color,fillOpacity:1}),onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;openFieldPopup(f.properties,e.latlng)})});
+      groups[l.key]=L.layerGroup([halo,main]);
+      if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.stand||0));if(C.stand){dataStand=C.stand;updAttr()}if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt-'+C.key);if(st)st.textContent=', ultima modifica il '+dataStand}}
+      if(l.on)groups[l.key].addTo(map);
+    });
+    const zPolys=L.geoJSON(zones.map(z=>({type:'Feature',geometry:z.geometry,properties:{}})),{renderer:zoneRenderer,interactive:false,style:{color:'#2f5bff',weight:2.5,opacity:.95,fillColor:'#4d7bff',fillOpacity:.17}});
+    const zLbls=zones.map(z=>L.marker(labelPoint(z.geometry),{interactive:false,keyboard:false,icon:L.divIcon({className:'zlbl',html:`<span>${esc(z.z.name)}</span>`,iconSize:null})}));
+    groups.zonen=L.layerGroup([zPolys,...zLbls]);
+    buildLayerList();
+    setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} posteggi blu, stato ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} posteggi blu + ${km(LAYERS[0].len)} km di strisce, in diretta`:C.stand?`${fmt(LAYERS[0].count)} posteggi blu, stato ${C.stand}`:`${fmt(LAYERS[0].count)} posteggi blu, in diretta da ${C.name}`);
+    const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
+    if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
+  }catch(e){console.error(e);setStatus(`Non è stato possibile caricare i dati di ${C.name}. Ricarica la pagina.`,true)}
+}
+const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):Math.round(m/1000).toLocaleString('de-CH');
+const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
+function buildLayerList(){
+  const nz=new Set(zones.map(z=>z.z.name)).size;
+  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zone di parcheggio',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 zona':nz+' zone'}]:[])];
+  setTimeout(updSetBtn);
+  $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
+}
+$('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn()});
+
+/* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
+const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard'),city:$('cityCard')};
+let openCard=null;
+function anchorFor(name){return name==='search'?$('searchBox'):name==='disc'?$('discBtn'):name==='kafi'?$('kafiBtn'):name==='city'?$('cityBtn'):$('setBtn')}
+function place(name){
+  const c=cards[name];if(isMobile()){c.style.left='';c.style.top='';return}
+  if(name==='set'||name==='kafi')return;
+  const a=anchorFor(name).getBoundingClientRect(),w=c.offsetWidth,cx=a.left+a.width/2;
+  const left=Math.max(12,Math.min(cx-Math.min(name==='city'?40:170,w/2),innerWidth-w-12));
+  c.style.left=left+'px';c.style.top=($('pill').getBoundingClientRect().bottom+14)+'px';
+  c.style.setProperty('--px',(cx-left-9)+'px');
+}
+function show(name){
+  for(const k in cards)cards[k].classList.toggle('open',k===name);
+  openCard=name;
+  [$('discBtn'),$('discBtnM')].forEach(b=>b.setAttribute('aria-expanded',String(name==='disc')));
+  $('setBtn').setAttribute('aria-expanded',String(name==='set'));
+  $('kafiBtn').setAttribute('aria-expanded',String(name==='kafi'));
+  $('cityBtn').setAttribute('aria-expanded',String(name==='city'));
+  $('status').style.visibility=(name==='search'||name==='disc'||name==='city')&&!isMobile()?'hidden':'';
+  if(name)place(name);
+}
+const toggle=n=>show(openCard===n?null:n);
+$('cityBtn').onclick=()=>toggle('city');$('discBtn').onclick=()=>toggle('disc');$('discBtnM').onclick=()=>toggle('disc');$('setBtn').onclick=()=>toggle('set');$('kafiBtn').onclick=()=>toggle('kafi');
+document.querySelectorAll('.card [data-close]').forEach(b=>b.onclick=()=>show(null));
+{const n=document.querySelector('.cnotice');if(n){const x=document.createElement('button');x.className='nx';x.type='button';x.setAttribute('aria-label','Hinweis schliessen');x.textContent='×';x.onclick=()=>n.remove();n.appendChild(x)}}
+/* ---------- Kafi: kurzer Herzschlag und einmalige Sprechblase ---------- */
+const beat=el=>{el.classList.remove('beat');void el.offsetWidth;el.classList.add('beat');el.addEventListener('animationend',()=>el.classList.remove('beat'),{once:true})};
+let tipDone=false;try{tipDone=localStorage.getItem('bz-kafi-tip')==='1'}catch(e){}
+const tipSeen=()=>{tipDone=true;try{localStorage.setItem('bz-kafi-tip','1')}catch(e){}};
+let tipTimer=null;
+function hideTip(){$('kafiTip').hidden=true;clearTimeout(tipTimer)}
+function kafiTip(delay){
+  if(tipDone)return;
+  setTimeout(()=>{if(tipDone||openCard||scrollY>innerHeight*.4)return;tipSeen();$('kafiTip').hidden=false;beat($('kafiBtn'));tipTimer=setTimeout(hideTip,isMobile()?8000:15000)},delay||0);
+}
+$('kafiTipX').onclick=hideTip;
+$('kafiTipGo').onclick=()=>{hideTip();show('kafi')};
+$('kafiBtn').addEventListener('click',()=>{hideTip();tipSeen()});
+setTimeout(()=>beat($('kafiBtn')),3000);
+{let discWasOpen=false;new MutationObserver(()=>{const o=cards.disc.classList.contains('open');if(discWasOpen&&!o)kafiTip(600);discWasOpen=o}).observe(cards.disc,{attributes:true,attributeFilter:['class']})}
+{const kb=document.querySelector('.kafibox');if(kb&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){beat(kb);io.disconnect()}},{threshold:.6});io.observe(kb)}}
+addEventListener('resize',()=>{if(openCard)place(openCard)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('legalModal').classList.contains('open'))closeLegal();else{show(null);$('sugg').style.display='none'}}});
+map.on('click',e=>{
+  if(openCard==='set'||openCard==='kafi'||openCard==='city')show(null);
+  if(e.originalEvent&&e.originalEvent._field)return;
+  if(groups.zonen&&map.hasLayer(groups.zonen)&&C.order){const z=zoneAt(e.latlng.lat,e.latlng.lng);if(z)L.popup(popOpts()).setLatLng(e.latlng).setContent(zonePopupHtml(z)).openOn(map)}
+});
+const zlZoom=()=>map.getContainer().classList.toggle('hidezl',map.getZoom()<13);map.on('zoomend',zlZoom);zlZoom();
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const sheetOpen=()=>scrollY>innerHeight*.4;
+function sheetTo(open){show(null);scrollTo({top:open?$('info').offsetTop:0,behavior:smooth()})}
+$('sheetHead').onclick=()=>sheetTo(false);$('infoBtn').onclick=()=>sheetTo(true);
+/* Zone aus dem Infoteil auf der Karte zeigen */
+let zHi=null,zPop=null;
+function focusZone(name){
+  const fs=zones.filter(z=>z.z.name===name);if(!fs.length)return;
+  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#layers input[data-k=zonen]');if(cb)cb.checked=true;updSetBtn()}
+  if(zHi)map.removeLayer(zHi);map.closePopup();
+  zHi=L.geoJSON(fs.map(f=>({type:'Feature',geometry:f.geometry,properties:{}})),{renderer:zoneRenderer,interactive:false,style:{color:'#ffcc00',weight:5,opacity:1,fillColor:'#ffdd00',fillOpacity:.28}}).addTo(map);
+  sheetTo(false);
+  setTimeout(()=>{map.fitBounds(zHi.getBounds(),{paddingTopLeft:[40,isMobile()?200:140],paddingBottomRight:[40,isMobile()?180:140],maxZoom:17});
+    map.once('moveend',()=>{zPop=L.popup(popOpts()).setLatLng(labelPoint(fs[0].geometry)).setContent(zonePopupHtml(fs[0].z));zPop.openOn(map)});},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450);
+}
+document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>focusZone(b.dataset.zone));
+map.on('popupclose',e=>{if(zHi&&e.popup===zPop){map.removeLayer(zHi);zHi=null;zPop=null}});
+function sheetLbl(){const o=sheetOpen();$('infoBtn').setAttribute('aria-expanded',String(o))}
+addEventListener('scroll',()=>{sheetLbl();if(openCard&&scrollY>40)show(null)},{passive:true});sheetLbl();
+/* Wischen auf der Blattkante: hoch öffnet, runter schliesst */
+let ty=null;$('sheetHead').addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+$('sheetHead').addEventListener('touchend',e=>{if(ty===null)return;const dy=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(dy)>25)sheetTo(dy<0)},{passive:true});
+$('cities').innerHTML=CITIES.map(c=>c.live?`<li><a href="${LP}/${c.key}/"${c.key===C.key?' aria-current="page"':''}>${esc(c.name)}<small>Live</small></a></li>`:`<li><span class="c">${esc(c.name)}<small>${esc(c.short)}</small></span></li>`).join('');
+
+/* ---------- Suche ---------- */
+let pin=null;
+const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function showPlace(lat,lng,label){
+  if(pin)map.removeLayer(pin);
+  pin=L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:4,fillColor:'#e5383b',fillOpacity:1}).addTo(map);
+  map.setView([lat,lng],17);
+  const z=zones.length?zoneAt(lat,lng):null;
+  const here=dist([lat,lng],C.center),other=CITIES.filter(c=>c.live&&c.key!==C.key).map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
+  const oc=$('otherc');
+  if(other&&other.d<here&&here>8000){oc.hidden=false;oc.innerHTML=`Questo luogo si trova vicino a ${esc(other.c.name)}. <a href="${LP}/${other.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}">Alla mappa di ${esc(other.c.name)}</a>`}
+  else if(here>12000){oc.hidden=false;oc.innerHTML=`Questo luogo è fuori da ${esc(C.name)}. Per altri luoghi non ci sono ancora dati. <a href="${LP}/">Tutte le città</a>`}
+  else oc.hidden=true;
+  $('place').textContent=label;
+  $('zoneinfo').innerHTML=z?`Zona di parcheggio <span class="badge">${esc(z.name)}</span>${z.sunday?' vale anche la domenica':''}`:'Nessuna zona di parcheggio in questo punto.';
+  const near=blue.map(b=>({b,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
+  $('nearLbl').style.display=near.length?'':'none';
+  $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.n;return `<li><button data-i="${i}"><span><b>${k===1?'1 posteggio blu':(k||'?')+' posteggi blu'}</b><span class="s">${n.b.f.properties.ungenau?'Posizione approssimativa':'Posizione esatta'}</span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button></li>`}).join('');
+  $('near').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=near[+b.dataset.i];show(null);map.setView(n.b.c,19,{animate:false});openFieldPopup(n.b.f.properties,L.latLng(n.b.c))};
+  show('search');
+}
+async function geocode(text){
+  const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.qname.toLowerCase())||text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.qname));
+  const j=await fetch(url).then(r=>r.json());
+  return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
+}
+let tmr,last=[];
+$('q').addEventListener('input',()=>{clearTimeout(tmr);const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
+  tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
+$('sugg').addEventListener('click',e=>{e.preventDefault();const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';$('q').blur();showPlace(r.lat,r.lng,r.label)});
+$('q').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(tmr);$('sugg').style.display='none';const v=$('q').value.trim();if(!v)return;
+  try{const r=await geocode(v);if(r[0]){$('q').blur();showPlace(r[0].lat,r[0].lng,r[0].label)}else{setStatus('Nessun indirizzo trovato.',true)}}catch(err){setStatus('La ricerca di indirizzi non è al momento raggiungibile.',true)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#searchBox'))$('sugg').style.display='none'});
+$('loc').onclick=()=>{
+  if(!navigator.geolocation){setStatus('Il tuo browser non condivide la posizione.',true);return}
+  navigator.geolocation.getCurrentPosition(p=>showPlace(p.coords.latitude,p.coords.longitude,'La tua posizione'),()=>setStatus('Posizione non disponibile. Cerca un indirizzo.',true),{enableHighAccuracy:true,timeout:10000});
+};
+
+/* ---------- Parkscheibe (SSV Anhang 3) ---------- */
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function calc(dow,mins){
+  if(dow===0)return{free:true};
+  const mark=Math.floor(mins/30)*30+30;
+  if(mins>=480&&mins<690)return{mark,dep:mark+60,day:''};
+  if(mins>=690&&mins<810)return{mark,dep:870,day:'',lunch:true};
+  if(mins>=810&&mins<1080)return{mark,dep:mark+60,day:''};
+  if(mins<480)return{mark,dep:540,day:'',night:true};
+  return{mark,dep:540,day:dow===6?'Montag':'morgen',night:true};
+}
+function dialSvg(markMin){
+  let t='';for(let i=0;i<24;i++){const a=(i/24)*2*Math.PI-Math.PI/2,r1=42,r2=i%2?38:35;t+=`<line x1="${50+r1*Math.cos(a)}" y1="${50+r1*Math.sin(a)}" x2="${50+r2*Math.cos(a)}" y2="${50+r2*Math.sin(a)}" stroke="#0068e0" stroke-width="${i%2?1:2.2}"/>`}
+  const a=((markMin%720)/720)*2*Math.PI-Math.PI/2;
+  return `<svg class="dial" viewBox="0 0 100 100" role="img" aria-label="Disco orario sulle ${hm(markMin)}"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="45" fill="none" stroke="#0068e0" stroke-width="1.2"/>${t}<line x1="50" y1="50" x2="${50+28*Math.cos(a)}" y2="${50+28*Math.sin(a)}" stroke="#0068e0" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#0068e0"/></svg>`;
+}
+function updateDisc(){
+  const [h,m]=($('t').value||'08:00').split(':').map(Number);const mins=h*60+m;const dow=+$('dow').value;
+  const r=calc(dow,mins);
+  if(r.free){$('answer').innerHTML=`<div><div class="al">Domenica o giorno festivo</div><div class="big">Nessun limite</div><div class="sub">Nessun disco necessario, salvo diversa indicazione su un pannello complementare.</div></div>`;$('steps').innerHTML='';return}
+  const dayTxt=r.day==='Montag'?'lunedì':r.day==='morgen'?'domani':'oggi';
+  let why='Un’ora dalla tacca su cui hai impostato il disco.';
+  if(r.lunch)why='Regola di mezzogiorno: chi arriva tra le 11:30 e le 13:29 può restare fino alle 14:30.';
+  else if(r.night&&mins<480)why='Regola notturna: chi arriva prima delle 8:00 può restare fino alle 9:00.';
+  else if(r.night)why=`Regola notturna: chi arriva dalle 18:00 può restare fino alle 9:00 del giorno feriale successivo${r.day==='Montag'?' (la domenica è libera)':''}.`;
+  if(r.night&&C.night)why+=' '+C.night;
+  $('answer').innerHTML=`<div><div class="al">Puoi sostare fino alle</div><div class="big">${hm(r.dep)}</div><div class="sub">${dayTxt}</div></div>${dialSvg(r.mark)}`;
+  $('steps').innerHTML=`<li><span class="n">1</span><span>Arrivi alle <b>${hm(mins)}</b>.</span></li>
+    <li><span class="n">2</span><span>Imposta il disco orario blu sulle <b>${hm(r.mark)}</b>.<small>Sempre sulla prossima tacca della mezz’ora, non sull’ora esatta.</small></span></li>
+    <li><span class="n">3</span><span>Riparti al più tardi <b>${dayTxt} alle ${hm(r.dep)}</b>.<small>${esc(why)}</small></span></li>`;
+}
+function setNow(){const d=new Date();$('t').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('dow').value=String(d.getDay());updateDisc()}
+$('t').addEventListener('input',updateDisc);$('dow').addEventListener('change',updateDisc);$('now').onclick=setNow;
+setNow();
+
+/* ---------- Rechtliches ---------- */
+let lastFocus=null;
+function openLegal(tab){
+  lastFocus=document.activeElement;$('legalModal').classList.add('open');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===tab));
+  document.querySelector(`[data-tab="${tab}"]`).focus();
+}
+function closeLegal(){$('legalModal').classList.remove('open');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legal));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openLegal(b.dataset.tab));
+$('legalModal').addEventListener('click',e=>{if(e.target===$('legalModal')||e.target.closest('.dialog [data-close]'))closeLegal()});
+if(location.hash==='#impressum'||location.hash==='#datenschutz')openLegal(location.hash.slice(1));
+
+init();
+}
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Bern und Luzern</title>
+<title>Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Schweizer Städte</title>
 <meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Daten der Städte Bern, Luzern, Zürich, St. Gallen und Biel/Bienne, weitere Schweizer Städte folgen.">
 <meta name="theme-color" content="#0068e0">
 <meta property="og:type" content="website">
@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://blauezonen.ch/og.png">
 <meta property="og:url" content="{{URL}}">
 <link rel="canonical" href="{{URL}}">
-<meta property="og:locale" content="de_CH">
+<meta property="og:locale" content="{{OGLOCALE}}">
+{{HREFLANG}}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -41,6 +42,15 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,20,30,.62) 0%,rgba(12,20,30,.5) 45%,rgba(12,20,30,.78) 100%);pointer-events:none}
 .page{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px 24px}
 
+.langsw{position:fixed;top:16px;right:16px;z-index:1100}
+.langsw summary{list-style:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.25);font-weight:700;font-size:15px;color:#17202b;cursor:pointer;user-select:none}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw[open] summary{background:#e6f0ff}
+.langsw ul{position:absolute;right:0;top:52px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);min-width:170px}
+.langsw a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:#17202b;text-decoration:none;font-size:15px}
+.langsw a b{width:24px;color:#0068e0}
+.langsw a:hover{background:#f4f6f9}
+.langsw a[aria-current]{background:#e6f0ff;font-weight:600}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 26px/1 "Barlow Semi Condensed",sans-serif;align-self:flex-start}
 .brand img{display:block;height:38px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 
@@ -140,11 +150,12 @@ a.cc:hover{outline:3px solid var(--blue)}
 <script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+{{LANGSW}}
 <div id="bg" aria-hidden="true"></div>
 <div class="shade" aria-hidden="true"></div>
 
 <div class="page">
-  <a class="brand" href="/" aria-label="Blaue Zone, Startseite"><img src="/assets/logo-weiss.svg" alt="Blaue Zone" width="225" height="38"></a>
+  <a class="brand" href="{{LP}}/" aria-label="Blaue Zone, Startseite"><img src="/assets/logo-weiss.svg" alt="Blaue Zone" width="225" height="38"></a>
 
   <main class="hero">
     <h1>Wo und wie lange darf ich parkieren?</h1>
@@ -219,6 +230,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CITIES={{CITIES_JSON}};
+const LP='{{LP}}';
 const LIVE=CITIES.filter(c=>c.live);
 const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 
@@ -233,17 +245,17 @@ try{
 
 /* Städte */
 $('grid').innerHTML=CITIES.map(c=>c.live
-  ?`<li><a class="cc" href="/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.badge||'Live-Daten')}</span></a></li>`
+  ?`<li><a class="cc" href="${LP}/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.badge||'Live-Daten')}</span></a></li>`
   :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Demnächst verfügbar</span></div></li>`).join('');
-$('rulesCta').innerHTML=LIVE.map(c=>`<a href="/${c.key}/">Karte ${esc(c.name)}</a>`).join('');
-try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`/${c.key}/`;$('recent').innerHTML=`Zuletzt angesehen: ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
+$('rulesCta').innerHTML=LIVE.map(c=>`<a href="${LP}/${c.key}/">Karte ${esc(c.name)}</a>`).join('');
+try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`${LP}/${c.key}/`;$('recent').innerHTML=`Zuletzt angesehen: ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
 
 /* Suche und Weiterleitung zur passenden Stadt */
 function msg(html){$('msg').hidden=!html;$('msg').innerHTML=html||''}
 function go(lat,lng,label){
   const n=LIVE.map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
-  if(n&&n.d<15000){location.href=`/${n.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}`;return}
-  msg(`Für <b>${esc(label)}</b> gibt es noch keine Karte. Verfügbar sind ${LIVE.map(c=>`<a href="/${c.key}/">${esc(c.name)}</a>`).join(' und ')}.`);
+  if(n&&n.d<15000){location.href=`${LP}/${n.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}`;return}
+  msg(`Für <b>${esc(label)}</b> gibt es noch keine Karte. Verfügbar sind ${LIVE.map(c=>`<a href="${LP}/${c.key}/">${esc(c.name)}</a>`).join(' und ')}.`);
 }
 async function geocode(text){
   const j=await fetch('https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text)).then(r=>r.json());
@@ -254,7 +266,7 @@ $('q').addEventListener('input',()=>{clearTimeout(tmr);msg('');const v=$('q').va
   tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';go(r.lat,r.lng,r.label)});
 $('q').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(tmr);$('sugg').style.display='none';const v=$('q').value.trim();if(!v)return;
-  const c=LIVE.find(x=>x.name.toLowerCase()===v.toLowerCase());if(c){location.href=`/${c.key}/`;return}
+  const c=LIVE.find(x=>x.name.toLowerCase()===v.toLowerCase());if(c){location.href=`${LP}/${c.key}/`;return}
   try{const r=await geocode(v);if(r[0])go(r[0].lat,r[0].lng,r[0].label);else msg('Keine Adresse gefunden.')}catch(err){msg('Die Adresssuche ist gerade nicht erreichbar.')}});
 document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('sugg').style.display='none'});
 $('loc').onclick=()=>{

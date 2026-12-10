@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://blauezonen.ch/og.png">
 <meta property="og:url" content="{{URL}}">
 <link rel="canonical" href="{{URL}}">
-<meta property="og:locale" content="de_CH">
+<meta property="og:locale" content="{{OGLOCALE}}">
+{{HREFLANG}}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -91,6 +92,15 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cnotice{margin:0;display:flex;align-items:flex-start;gap:10px;max-width:min(520px,calc(100vw - 28px));background:#fff;border-radius:14px;padding:9px 14px 9px 10px;box-shadow:var(--shadow);font-size:14px;line-height:1.4;color:var(--ink)}
 .cnotice .nx{margin-left:auto;border:0;background:none;font-size:18px;line-height:1;padding:0 0 0 6px;color:var(--mute);cursor:pointer}
 .cnotice .ex{width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
+.langsw{position:fixed;top:16px;right:16px;z-index:1100}
+.langsw summary{list-style:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;user-select:none}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw[open] summary{background:var(--blue-l,#e6f0ff)}
+.langsw ul{position:absolute;right:0;top:52px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:var(--shadow);min-width:170px}
+.langsw a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+.langsw a b{width:24px;color:var(--ink-blue,#0068e0)}
+.langsw a:hover{background:#f4f6f9}
+.langsw a[aria-current]{background:#e6f0ff;font-weight:600}
 .chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
 .chip.err{background:#b3261e}
@@ -98,6 +108,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .sugg button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;min-height:44px}
 .sugg button:hover,.sugg button:focus{background:var(--blue-l)}
 </style>
+{{LANGSW}}
 <header class="top" id="top">
   <div class="pill" id="pill">
     <button class="citybtn" id="cityBtn" aria-expanded="false" aria-controls="cityCard" aria-label="Stadt wechseln, aktuell {{NAME}}">
@@ -125,7 +136,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 </header>
 
 <style>
-.ctrls{position:fixed;top:16px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.ctrls{position:fixed;top:72px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:10px}
 .zoom{display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .zoom button,.locbtn{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
 .zoom hr{margin:0;border:0;height:1px;background:var(--line)}
@@ -172,7 +183,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   <div class="grab" aria-hidden="true"></div>
   <div class="cardhead"><h2>Stadt wählen</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
   <ul class="cities" id="cities"></ul>
-  <a class="allc" href="/">Alle Städte und Startseite</a>
+  <a class="allc" href="{{LP}}/">Alle Städte und Startseite</a>
 </section>
 
 <section class="card" id="searchCard" aria-label="Suchergebnis">
@@ -416,6 +427,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .discbtn.m[aria-expanded="true"]{background:var(--ink-blue)}
   .chip{font-size:13px}
   .ctrls{top:auto;bottom:calc(var(--peek) + 112px);right:12px}
+  .langsw{top:var(--lstop,21px);right:12px}
+  .langsw summary{height:44px;border-radius:999px;padding:0 10px 0 12px;gap:4px}
+  .top .pill{width:calc(100% - 66px)}
   .zoom{display:none}
   .setbtn{left:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
   .sbthumb{width:46px;height:46px}
@@ -454,8 +468,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
+if(isMobile())$('q').placeholder='Adresse suchen';
 const C={{CITY_JSON}};
 const CITIES={{CITIES_JSON}};
+const LP='{{LP}}';
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
@@ -516,7 +532,7 @@ const NORM={
   stgallen:p=>({n:p.anzahl_pp,typ:p.markierungsart||'Parkfeld'}),
   biel:p=>{const m=String(p.stand||'').match(/(\d+)\.(\d+)\.(\d{4})/);return{n:p.n,typ:p.farbe==='blau'?'Blaue Zone':'Weiss markiert',stand:m?Date.UTC(+m[3],m[2]-1,+m[1]):0}},
   zuerich:p=>{const line=p.laenge!==undefined&&p.art===undefined;const t0=p.art||p.typ||'Parkfeld';const t=({'Parkscheibe':'Weiss mit Parkscheibe','Standard':'Gebührenpflichtig'})[t0]||t0;return{n:line?0:1,len:line?Math.round(p.laenge||0):0,typ:t,maxdauer:p.parkdauer||null,bez:p.bezeichnung||'',stand:p.stand?Date.parse(p.stand):0}},
-  luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
+  luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,disc:/Parkscheibe/i.test(t),typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
 };
 const ZNORM={
   bern:p=>p.PKZ_name?{name:p.PKZ_name,sunday:p.Info_beschrieb==='Auch Sonntags',blue:true}:null,
@@ -599,7 +615,7 @@ function ruleOf(p,z){
     return{head:'1 Std. mit Parkscheibe',sub:C.blueSub||('Mo bis Sa, 8 bis 19 Uhr'+(z?` · mit Parkkarte Zone ${z.name} länger`:''))};
   }
   if(r){const m=r.match(/Max\.? Parkdauer (\d+) Std/)||r.match(/(\d+)\s*min/i);const isMin=m&&/min/i.test(m[0]);
-    return{head:m?(isMin?hrs(m[1]):m[1]+' Std.')+(/Parkscheibe/.test(p.typ)?' mit Parkscheibe':''):p.typ,sub:uhr(clock(r.replace(/\s*\/\s*Max\.? Parkdauer.*$/,'').replace(/,?\s*\d+\s*min\b\.?/i,'').replace(/^Tägl\./,'täglich').trim()))}}
+    return{head:m?(isMin?hrs(m[1]):m[1]+' Std.')+(p.disc?' mit Parkscheibe':''):p.typ,sub:uhr(clock(r.replace(/\s*\/\s*Max\.? Parkdauer.*$/,'').replace(/,?\s*\d+\s*min\b\.?/i,'').replace(/^Tägl\./,'täglich').trim()))}}
   if(k==='weiss')return{head:p.typ,sub:'Massgebend ist die Signalisation vor Ort.'};
   return{head:p.typ,sub:'Dauer gemäss Tafel vor Ort.'};
 }
@@ -752,7 +768,7 @@ addEventListener('scroll',()=>{sheetLbl();if(openCard&&scrollY>40)show(null)},{p
 /* Wischen auf der Blattkante: hoch öffnet, runter schliesst */
 let ty=null;$('sheetHead').addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
 $('sheetHead').addEventListener('touchend',e=>{if(ty===null)return;const dy=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(dy)>25)sheetTo(dy<0)},{passive:true});
-$('cities').innerHTML=CITIES.map(c=>c.live?`<li><a href="/${c.key}/"${c.key===C.key?' aria-current="page"':''}>${esc(c.name)}<small>Live</small></a></li>`:`<li><span class="c">${esc(c.name)}<small>${esc(c.short)}</small></span></li>`).join('');
+$('cities').innerHTML=CITIES.map(c=>c.live?`<li><a href="${LP}/${c.key}/"${c.key===C.key?' aria-current="page"':''}>${esc(c.name)}<small>Live</small></a></li>`:`<li><span class="c">${esc(c.name)}<small>${esc(c.short)}</small></span></li>`).join('');
 
 /* ---------- Suche ---------- */
 let pin=null;
@@ -764,8 +780,8 @@ function showPlace(lat,lng,label){
   const z=zones.length?zoneAt(lat,lng):null;
   const here=dist([lat,lng],C.center),other=CITIES.filter(c=>c.live&&c.key!==C.key).map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
   const oc=$('otherc');
-  if(other&&other.d<here&&here>8000){oc.hidden=false;oc.innerHTML=`Dieser Ort liegt bei ${esc(other.c.name)}. <a href="/${other.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}">Zur Karte ${esc(other.c.name)}</a>`}
-  else if(here>12000){oc.hidden=false;oc.innerHTML=`Dieser Ort liegt ausserhalb von ${esc(C.name)}. Für andere Orte gibt es noch keine Daten. <a href="/">Alle Städte</a>`}
+  if(other&&other.d<here&&here>8000){oc.hidden=false;oc.innerHTML=`Dieser Ort liegt bei ${esc(other.c.name)}. <a href="${LP}/${other.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}">Zur Karte ${esc(other.c.name)}</a>`}
+  else if(here>12000){oc.hidden=false;oc.innerHTML=`Dieser Ort liegt ausserhalb von ${esc(C.name)}. Für andere Orte gibt es noch keine Daten. <a href="${LP}/">Alle Städte</a>`}
   else oc.hidden=true;
   $('place').textContent=label;
   $('zoneinfo').innerHTML=z?`Parkkartenzone <span class="badge">${esc(z.name)}</span>${z.sunday?' gilt auch sonntags':''}`:'Keine Parkkartenzone an diesem Punkt.';
@@ -776,7 +792,7 @@ function showPlace(lat,lng,label){
   show('search');
 }
 async function geocode(text){
-  const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.name));
+  const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.qname.toLowerCase())||text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.qname));
   const j=await fetch(url).then(r=>r.json());
   return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
 }
