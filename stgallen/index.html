@@ -435,7 +435,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 </div>
 
 <h2>Weitere Städte</h2>
-<ul class="links"><li><a href="/bern/">Blaue Zone Bern</a></li><li><a href="/luzern/">Blaue Zone Luzern</a></li><li><a class="alt" href="/">Alle Städte</a></li></ul>
+<ul class="links"><li><a href="/bern/">Blaue Zone Bern</a></li><li><a href="/luzern/">Blaue Zone Luzern</a></li><li><a href="/zuerich/">Blaue Zone Zürich</a></li><li><a class="alt" href="/">Alle Städte</a></li></ul>
 
 <p class="srcnote">Quellen: Daten Stadt St.Gallen (live abgefragt), Signalisationsverordnung (SSV) Art. 48 und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt St. Gallen.</p>
 <div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>Hat dir die Karte geholfen?</h2><p>Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a></div></div></div>
@@ -457,7 +457,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
     <div class="tabpane" data-pane="impressum">
       <h2>Impressum</h2>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
-      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
+      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern, Zürich und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
@@ -537,7 +537,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 const C={"key": "stgallen", "name": "St. Gallen", "center": [47.4245, 9.3767], "zoom": 15, "source": "Daten Stadt St.Gallen", "src": {"type": "ods", "url": "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/ppv-parkflaeche"}, "zones": null, "order": {"url": "https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkzonen.html", "by": "Stadt St.Gallen", "label": "EBZ-Bewilligung ↗"}, "stand": "5.7.2023", "blueSub": "Mo bis Sa, 8 bis 19 Uhr · über Nacht ohne Bewilligung nur 1× pro Woche", "night": "In der Erweiterten Blauen Zone von St. Gallen darfst du ohne Bewilligung nur einmal pro Kalenderwoche über Nacht (19 bis 8 Uhr) parkieren.", "layers": [{"key": "blau", "name": "Erweiterte Blaue Zone", "color": "#0a7cff", "on": true, "where": "markierungsart=\"Erweiterte Blaue Zone\""}, {"key": "weiss", "name": "Weisse Zone", "color": "#8a97a6", "on": false, "where": "markierungsart=\"Weisse Zone (nicht bewirtschaftet)\""}, {"key": "paid", "name": "Weiss mit Parkuhr", "color": "#e07a1f", "on": false, "where": "markierungsart=\"Weiss (bewirtschaftet)\""}]};
-const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]}, {"key": "zuerich", "name": "Zürich", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]}];
+const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zürich", "live": true, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]}];
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */

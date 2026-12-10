@@ -12,8 +12,8 @@ BASE_URL = "https://blauezonen.ch"
 CITIES = [
     {"key": "bern", "name": "Bern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]},
     {"key": "luzern", "name": "Luzern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]},
+    {"key": "zuerich", "name": "Zürich", "live": True, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417]},
     {"key": "stgallen", "name": "St. Gallen", "live": True, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]},
-    {"key": "zuerich", "name": "Zürich", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]},
     {"key": "biel", "name": "Biel/Bienne", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]},
 ]
 
@@ -76,9 +76,7 @@ CITY_CONF["stgallen"] = {
 
 CITY_CONF["zuerich"] = {
     "key": "zuerich", "name": "Zürich", "center": [47.3769, 8.5417], "zoom": 15,
-    "hidden": True,  # erst sichtbar schalten, wenn alles geprüft ist
     "source": "Geodaten Stadt Zürich",
-    "notice": "Zürich ist neu und noch im Test. Einzeln markierte Felder erscheinen als Punkt, lange blaue Parkstreifen als Linie.",
     "order": {"url": "https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkbewilligungen/anwohnerparkkarte.html", "by": "Stadt Zürich, Dienstabteilung Verkehr", "label": "Anwohnerparkkarte ↗"},
     "blueSub": "Mo bis Sa, 8 bis 19 Uhr · mit Anwohnerparkkarte des Postleitzahlkreises länger",
     "src": {"type": "wfs", "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/oeffentlich_zugaengliche_Parkplaetze_DAV"},
@@ -111,7 +109,7 @@ LEGAL = """<div class="modal" id="legalModal">
     <div class="tabpane" data-pane="impressum">
       <h2>Impressum</h2>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
-      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
+      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern, Zürich und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">

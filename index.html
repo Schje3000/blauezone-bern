@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Bern und Luzern</title>
-<meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Daten der Städte Bern, Luzern und St. Gallen, weitere Schweizer Städte folgen.">
+<meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Daten der Städte Bern, Luzern, Zürich und St. Gallen, weitere Schweizer Städte folgen.">
 <meta name="theme-color" content="#0068e0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blaue Zone: Wo und wie lange darf ich parkieren?">
@@ -224,7 +224,7 @@ a.cc:hover{outline:3px solid var(--blue)}
     <div class="tabpane" data-pane="impressum">
       <h2>Impressum</h2>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
-      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
+      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern, Zürich und St. Gallen und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
@@ -254,7 +254,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]}, {"key": "zuerich", "name": "Zürich", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]}];
+const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zürich", "live": true, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]}];
 const LIVE=CITIES.filter(c=>c.live);
 const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 
