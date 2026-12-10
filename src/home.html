@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Bern und Luzern</title>
+<meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Live-Daten der Städte Bern und Luzern, weitere Schweizer Städte folgen.">
+<meta name="theme-color" content="#0068e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blaue Zone: Wo und wie lange darf ich parkieren?">
+<meta property="og:description" content="Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit Live-Daten der Städte.">
+<meta property="og:image" content="https://blauezone-bern.netlify.app/og.png">
+<meta property="og:url" content="{{URL}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/leaflet.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Blaue Zone","url":"{{URL}}","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-CH","description":"Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner für Schweizer Städte.","offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"}}</script>
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+:root{--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:#fff;background:#141b24}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bg{position:fixed;inset:0;z-index:0;background:#2a3328}
+#bg .leaflet-pane,#bg .leaflet-control-container{pointer-events:none}
+.shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,20,30,.62) 0%,rgba(12,20,30,.5) 45%,rgba(12,20,30,.78) 100%);pointer-events:none}
+.page{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px 24px}
+
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 26px/1 "Barlow Semi Condensed",sans-serif;align-self:flex-start}
+.brand .logo{width:44px;height:44px;border-radius:12px;background:var(--ink-blue);display:grid;place-items:center}
+
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 40px}
+h1{font:700 clamp(36px,5.2vw,60px)/1.05 "Barlow Semi Condensed",sans-serif;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.lead{font-size:clamp(16px,1.6vw,19px);max-width:560px;margin:0 0 26px;color:#eef3f9}
+.searchwrap{position:relative;width:min(620px,100%)}
+.spill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);color:var(--ink)}
+.spill input{flex:1;border:0;outline:0;background:transparent;font-size:17px;height:46px}
+.locb{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;white-space:nowrap;flex:none}
+.locb:hover{background:#0058c0}
+.sugg{position:absolute;top:66px;left:0;right:0;background:#fff;color:var(--ink);border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:5;text-align:left}
+.sugg button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;min-height:44px}
+.sugg button:hover,.sugg button:focus{background:var(--blue-l)}
+.msg{margin:14px auto 0;max-width:520px;background:#fff7d6;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:15px}
+.msg a{color:var(--ink-blue);font-weight:600}
+.recent{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
+.recent:hover{background:rgba(255,255,255,.26)}
+
+.citiesec{width:100%;max-width:1240px;margin:0 auto 18px}
+.citiesec h2{font:600 16px/1 "Barlow",sans-serif;margin:0 0 10px;color:#fff}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.cc{display:flex;flex-direction:column;justify-content:space-between;gap:14px;height:142px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.82);color:var(--ink);text-decoration:none}
+.cc b{font:700 22px/1.1 "Barlow Semi Condensed",sans-serif}
+.cc .n{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:4px}
+.cc .st{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:#e7ebf0;color:var(--mute)}
+a.cc{background:#fff;box-shadow:var(--shadow)}
+a.cc .st{background:var(--ink-blue);color:#fff}
+a.cc:hover{outline:3px solid var(--blue)}
+.cc.off{opacity:.88}
+
+.foot{display:flex;justify-content:center}
+.legal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;font-size:13px;color:#3d4856}
+.legal button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+
+.coffee{position:fixed;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border:0;border-radius:50%;background:var(--yellow);box-shadow:var(--shadow);display:grid;place-items:center}
+.coffee:hover{background:#f5cf00}
+.card{position:fixed;z-index:6;right:16px;bottom:84px;width:360px;max-width:calc(100vw - 24px);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.3);padding:18px 20px;display:none}
+.card.open{display:block}
+.card .tip{position:absolute;bottom:-8px;right:20px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f8;font-size:20px;line-height:1;flex:none;display:grid;place-items:center;color:var(--ink)}
+.kafitxt{margin:10px 0 14px;font-size:15px;color:var(--mute)}
+.paybtn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;margin-top:8px}
+.paybtn.twint{background:#000;color:#fff}
+.paybtn.card2{background:var(--yellow);color:var(--ink)}
+.fine{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
+.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
+.tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
+.tabpane.on{display:block}
+.tabpane h2,.rules h2{font-size:24px;margin-bottom:8px}
+.tabpane p{margin:0 0 10px}
+.tabpane a{color:var(--ink-blue)}
+.rules{font-size:15px;line-height:1.55}
+.rules p,.rules ul{margin:0 0 12px}
+.rules ul{padding-left:20px;display:grid;gap:6px}
+.rules table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:15px}
+.rules th,.rules td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.rules th{font-size:13px;color:var(--mute);font-weight:600}
+.rules .cta{display:flex;flex-wrap:wrap;gap:8px}
+.rules .cta a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;text-decoration:none}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .page{padding:14px 14px 96px}
+  .brand{font-size:22px}.brand .logo{width:40px;height:40px}
+  .hero{justify-content:flex-start;padding:48px 0 32px}
+  .spill{flex-wrap:wrap;border-radius:24px;padding:6px}
+  .spill input{padding:0 12px;min-width:100%}
+  .spill .ico{display:none}
+  .locb{width:100%;justify-content:center}
+  .sugg{top:122px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cc{height:124px}
+  .legal{border-radius:14px}
+  .coffee{right:12px;bottom:12px}
+  .card{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card .tip{display:none}
+  .modal{padding:0;place-items:end stretch}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:88vh;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+  .tabs{flex:1}
+  .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
+  .hidem{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+
+<div class="page">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M24 48V16h10.5c6.6 0 10.5 3.6 10.5 9.6S41.1 35.2 34.5 35.2H30.6V48Z M30.6 29.8h3.4c3 0 4.6-1.5 4.6-4.2s-1.6-4.2-4.6-4.2h-3.4Z" fill="#fff" fill-rule="evenodd"/></svg></span>Blaue Zone</a>
+
+  <main class="hero">
+    <h1>Wo und wie lange darf ich parkieren?</h1>
+    <p class="lead">Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit Live-Daten der Städte.</p>
+    <div class="searchwrap">
+      <div class="spill">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Stadt oder Adresse, z. B. Länggassstrasse Bern" aria-label="Stadt oder Adresse suchen" autocomplete="off" enterkeyhint="search">
+        <button class="locb" id="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Mein Standort</button>
+      </div>
+      <ul class="sugg" id="sugg" role="listbox"></ul>
+    </div>
+    <div class="msg" id="msg" role="status" hidden></div>
+    <a class="recent" id="recent" href="/" hidden></a>
+  </main>
+
+  <section class="citiesec" aria-labelledby="cth">
+    <h2 id="cth">Städte</h2>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <footer class="foot">
+    <div class="legal">
+      <button data-rules>So funktioniert die blaue Zone</button>
+      <button data-legal="impressum">Impressum</button>
+      <button data-legal="datenschutz">Datenschutz</button>
+    </div>
+  </footer>
+</div>
+
+<button class="coffee" id="kafiBtn" aria-expanded="false" aria-controls="kafiCard" aria-label="Zausch mer es Kafi?">
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg>
+</button>
+<section class="card" id="kafiCard" aria-label="Zausch mer es Kafi?">
+  <div class="tip" aria-hidden="true"></div>
+  <div class="cardhead"><h2>Zausch mer es Kafi? :)</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <p class="kafitxt">Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p>
+  <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a>
+  <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a>
+  <p class="fine">TWINT öffnet auf dem Handy direkt die App, am Computer einen QR-Code. Karte über Buy Me a Coffee.</p>
+</section>
+
+<div class="modal" id="rulesModal">
+  <div class="dialog rules" role="dialog" aria-modal="true" aria-labelledby="rh">
+    <div class="cardhead"><h2 id="rh">So funktioniert die blaue Zone</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+    <p>In der blauen Zone brauchst du an Werktagen, also Montag bis Samstag, von 8.00 bis 19.00 Uhr eine Parkscheibe. Du stellst sie nicht auf die genaue Ankunftszeit, sondern auf den nächsten Halbstunden-Strich. Ab dort darfst du eine Stunde bleiben.</p>
+    <table>
+      <thead><tr><th>Ankunft</th><th>Scheibe auf</th><th>Wegfahren bis</th></tr></thead>
+      <tbody>
+        <tr><td>9.05 Uhr</td><td>9.30 Uhr</td><td>10.30 Uhr</td></tr>
+        <tr><td>11.40 Uhr</td><td>12.00 Uhr</td><td>14.30 Uhr (Mittagsregel)</td></tr>
+        <tr><td>17.45 Uhr</td><td>18.00 Uhr</td><td>19.00 Uhr</td></tr>
+        <tr><td>18.15 Uhr</td><td>18.30 Uhr</td><td>9.00 Uhr am nächsten Werktag</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>Mittag:</b> Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben.</li>
+      <li><b>Abend und Nacht:</b> Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr bleiben. Zwischen 19.00 und 7.59 Uhr brauchst du keine Scheibe, wenn du vor 8.00 Uhr wegfährst.</li>
+      <li><b>Sonntage und Feiertage:</b> keine Beschränkung, ausser eine Zusatztafel sagt etwas anderes.</li>
+      <li><b>Parkkarte:</b> Mit einer gültigen Anwohner- oder Besucherparkkarte darfst du in deiner Zone länger bleiben.</li>
+    </ul>
+    <p class="fine">Quelle: Signalisationsverordnung (SSV), Art. 48 und Anhang 3. Massgebend ist immer die Signalisation vor Ort.</p>
+    <div class="cta" id="rulesCta"></div>
+  </div>
+</div>
+
+{{LEGAL}}
+
+<script src="/assets/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CITIES={{CITIES_JSON}};
+const LIVE=CITIES.filter(c=>c.live);
+const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+
+/* Hintergrund: Luftbild mit echten blauen Feldern */
+try{
+  const map=L.map('bg',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,preferCanvas:true}).setView([46.9545,7.4318],16);
+  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:19}).addTo(map);
+  const b=map.getBounds();
+  fetch(`https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12/query?where=1%3D1&geometry=${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Objectid&returnGeometry=true&outSR=4326&geometryPrecision=6&f=geojson`)
+    .then(r=>r.json()).then(j=>L.geoJSON(j,{interactive:false,style:{color:'#0a7cff',weight:4,fillColor:'#0a7cff',fillOpacity:.85,opacity:.9}}).addTo(map)).catch(()=>{});
+}catch(e){}
+
+/* Städte */
+$('grid').innerHTML=CITIES.map(c=>c.live
+  ?`<li><a class="cc" href="/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Live-Daten</span></a></li>`
+  :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.short==='Bald'?'Bald verfügbar':c.short)}</span></div></li>`).join('');
+$('rulesCta').innerHTML=LIVE.map(c=>`<a href="/${c.key}/">Karte ${esc(c.name)}</a>`).join('');
+try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`/${c.key}/`;$('recent').innerHTML=`Zuletzt angesehen: ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
+
+/* Suche und Weiterleitung zur passenden Stadt */
+function msg(html){$('msg').hidden=!html;$('msg').innerHTML=html||''}
+function go(lat,lng,label){
+  const n=LIVE.map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
+  if(n&&n.d<15000){location.href=`/${n.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}`;return}
+  msg(`Für <b>${esc(label)}</b> gibt es noch keine Karte. Verfügbar sind ${LIVE.map(c=>`<a href="/${c.key}/">${esc(c.name)}</a>`).join(' und ')}.`);
+}
+async function geocode(text){
+  const j=await fetch('https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text)).then(r=>r.json());
+  return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
+}
+let tmr,last=[];
+$('q').addEventListener('input',()=>{clearTimeout(tmr);msg('');const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
+  tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';go(r.lat,r.lng,r.label)});
+$('q').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(tmr);$('sugg').style.display='none';const v=$('q').value.trim();if(!v)return;
+  const c=LIVE.find(x=>x.name.toLowerCase()===v.toLowerCase());if(c){location.href=`/${c.key}/`;return}
+  try{const r=await geocode(v);if(r[0])go(r[0].lat,r[0].lng,r[0].label);else msg('Keine Adresse gefunden.')}catch(err){msg('Die Adresssuche ist gerade nicht erreichbar.')}});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('sugg').style.display='none'});
+$('loc').onclick=()=>{
+  if(!navigator.geolocation){msg('Dein Browser gibt keinen Standort frei.');return}
+  msg('Standort wird gesucht …');
+  navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude,p.coords.longitude,'Dein Standort'),()=>msg('Standort nicht verfügbar. Suche nach einer Adresse.'),{enableHighAccuracy:true,timeout:10000});
+};
+
+/* Kafi */
+const kc=$('kafiCard');
+$('kafiBtn').onclick=()=>{const o=!kc.classList.contains('open');kc.classList.toggle('open',o);$('kafiBtn').setAttribute('aria-expanded',String(o))};
+kc.querySelector('[data-close]').onclick=()=>{kc.classList.remove('open');$('kafiBtn').setAttribute('aria-expanded','false')};
+
+/* Regeln und Rechtliches */
+let lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function openLegal(tab){
+  openModal('legalModal');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===tab));
+  document.querySelector(`[data-tab="${tab}"]`).focus();
+}
+document.querySelector('[data-rules]').onclick=()=>{openModal('rulesModal');$('rulesModal').querySelector('.x').focus()};
+document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legal));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openLegal(b.dataset.tab));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModals()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModals();kc.classList.remove('open');$('sugg').style.display='none'}});
+if(location.hash==='#impressum'||location.hash==='#datenschutz')openLegal(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

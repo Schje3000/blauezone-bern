@@ -1,14 +1,23 @@
 {
-  "name": "Blaue Zone Bern",
+  "name": "Blaue Zone",
   "short_name": "Blaue Zone",
-  "description": "Karte der blauen Parkfelder in Bern mit Parkscheiben-Rechner",
+  "description": "Karte der blauen Parkfelder mit Parkscheiben-Rechner für Schweizer Städte",
   "lang": "de-CH",
-  "start_url": "./",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0b5cad",
+  "theme_color": "#0068e0",
   "icons": [
-    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

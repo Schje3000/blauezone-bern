@@ -3,267 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blaue Zone Bern</title>
-<meta name="description" content="Interaktive Karte aller blauen Parkfelder in der Stadt Bern, mit Parkkartenzonen, Adresssuche und Parkscheiben-Rechner. Live-Daten der Stadt Bern.">
+<title>Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Bern und Luzern</title>
+<meta name="description" content="Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Live-Daten der Städte Bern und Luzern, weitere Schweizer Städte folgen.">
 <meta name="theme-color" content="#0068e0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Blaue Zone Bern">
-<meta property="og:description" content="Wo darf ich in Bern mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Parkscheiben-Rechner.">
+<meta property="og:title" content="Blaue Zone: Wo und wie lange darf ich parkieren?">
+<meta property="og:description" content="Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit Live-Daten der Städte.">
 <meta property="og:image" content="https://blauezone-bern.netlify.app/og.png">
 <meta property="og:url" content="https://blauezone-bern.netlify.app/">
 <link rel="canonical" href="https://blauezone-bern.netlify.app/">
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/leaflet.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Blaue Zone","url":"https://blauezone-bern.netlify.app/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-CH","description":"Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner für Schweizer Städte.","offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"}}</script>
 <style>
-@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
-/* VOICE: sachlich wie ein Strassensignal. IDEA: die blaue Parkscheibe. PICTURE: die Karte selbst, vollflächig.
-   COLOUR and TYPE: Blau C, Weiss, Gelb für den Kafi; Barlow. LAYOUT: schwebende Pillen über der Karte, Karten mit Sprechblasen-Spitze. */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
 :root{--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a3328;overflow:hidden}
-button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:#fff;background:#141b24}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
-#map{position:fixed;inset:0;background:#2a3328}
-.leaflet-container{font:inherit}
-.leaflet-popup-content{font:15px/1.45 "Barlow",system-ui,sans-serif;margin:12px 14px}
-.pop{min-width:250px}
-.pop h3{margin:0 0 2px;padding-right:18px;font:700 24px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--ink-blue)}
-.pop .psub{color:var(--mute);font-size:14px;margin:0 0 8px}
-.pop table{border-collapse:collapse}
-.pop td{padding:1px 0;vertical-align:top}
-.pop td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
-.pop .pnote{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.pop .pbtns{margin-top:12px}
-.pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--ink-blue);color:#fff!important;font-weight:600;text-decoration:none}
-</style>
-<main id="map" aria-label="Karte der blauen Zonen in Bern"></main>
+#bg{position:fixed;inset:0;z-index:0;background:#2a3328}
+#bg .leaflet-pane,#bg .leaflet-control-container{pointer-events:none}
+.shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,20,30,.62) 0%,rgba(12,20,30,.5) 45%,rgba(12,20,30,.78) 100%);pointer-events:none}
+.page{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px 24px}
 
-<style>
-.top{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px)}
-.pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--shadow)}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--ink-blue);display:grid;place-items:center;flex:none}
-.search{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;width:340px;position:relative}
-.search:focus-within{background:#eef3f9}
-.search input{border:0;outline:0;background:transparent;font-size:17px;width:100%}
-.divider{width:1px;height:28px;background:var(--line);flex:none}
-.discbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-size:17px;font-weight:600;white-space:nowrap}
-.discbtn[aria-expanded="true"]{background:var(--ink-blue);color:#fff}
-.discbtn.m{display:none}
-.chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
-.chip.err{background:#b3261e}
-.sugg{position:absolute;top:58px;left:0;width:100%;min-width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 26px/1 "Barlow Semi Condensed",sans-serif;align-self:flex-start}
+.brand .logo{width:44px;height:44px;border-radius:12px;background:var(--ink-blue);display:grid;place-items:center}
+
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 40px}
+h1{font:700 clamp(36px,5.2vw,60px)/1.05 "Barlow Semi Condensed",sans-serif;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.lead{font-size:clamp(16px,1.6vw,19px);max-width:560px;margin:0 0 26px;color:#eef3f9}
+.searchwrap{position:relative;width:min(620px,100%)}
+.spill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);color:var(--ink)}
+.spill input{flex:1;border:0;outline:0;background:transparent;font-size:17px;height:46px}
+.locb{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;white-space:nowrap;flex:none}
+.locb:hover{background:#0058c0}
+.sugg{position:absolute;top:66px;left:0;right:0;background:#fff;color:var(--ink);border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:5;text-align:left}
 .sugg button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;min-height:44px}
 .sugg button:hover,.sugg button:focus{background:var(--blue-l)}
-</style>
-<header class="top" id="top">
-  <div class="pill" id="pill">
-    <div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M24 48V16h10.5c6.6 0 10.5 3.6 10.5 9.6S41.1 35.2 34.5 35.2H30.6V48Z M30.6 29.8h3.4c3 0 4.6-1.5 4.6-4.2s-1.6-4.2-4.6-4.2h-3.4Z" fill="#fff" fill-rule="evenodd"/></svg></div>
-    <label class="search" id="searchBox">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Wo willst du parkieren?" aria-label="Wo willst du parkieren?" autocomplete="off" enterkeyhint="search">
-      <ul class="sugg" id="sugg" role="listbox"></ul>
-    </label>
-    <div class="divider" aria-hidden="true"></div>
-    <button class="discbtn d" id="discBtn" aria-expanded="false" aria-controls="discCard">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Wie lange darf ich parkieren?
-    </button>
-  </div>
-  <button class="discbtn m" id="discBtnM" aria-expanded="false" aria-controls="discCard">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-    Wie lange darf ich parkieren?
-  </button>
-  <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Lade Parkfelder der Stadt Bern …</span></div>
-</header>
+.msg{margin:14px auto 0;max-width:520px;background:#fff7d6;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:15px}
+.msg a{color:var(--ink-blue);font-weight:600}
+.recent{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
+.recent:hover{background:rgba(255,255,255,.26)}
 
-<style>
-.ctrls{position:fixed;top:16px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:10px}
-.zoom{display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-.zoom button,.locbtn{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
-.zoom hr{margin:0;border:0;height:1px;background:var(--line)}
-.locbtn{border-radius:14px;box-shadow:var(--shadow)}
-</style>
-<div class="ctrls">
-  <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><hr><button id="zout" aria-label="Herauszoomen">−</button></div>
-  <button class="locbtn" id="loc" aria-label="Mein Standort"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-</div>
+.citiesec{width:100%;max-width:1240px;margin:0 auto 18px}
+.citiesec h2{font:600 16px/1 "Barlow",sans-serif;margin:0 0 10px;color:#fff}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.cc{display:flex;flex-direction:column;justify-content:space-between;gap:14px;height:142px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.82);color:var(--ink);text-decoration:none}
+.cc b{font:700 22px/1.1 "Barlow Semi Condensed",sans-serif}
+.cc .n{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:4px}
+.cc .st{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:#e7ebf0;color:var(--mute)}
+a.cc{background:#fff;box-shadow:var(--shadow)}
+a.cc .st{background:var(--ink-blue);color:#fff}
+a.cc:hover{outline:3px solid var(--blue)}
+.cc.off{opacity:.88}
 
-<style>
-.card{position:fixed;z-index:1001;background:#fff;border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.3);padding:18px 20px;width:420px;max-width:calc(100vw - 24px);display:none}
-.card.open{display:block}
-.card .tip{position:absolute;top:-8px;left:var(--px,40px);width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0}
-.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.x{width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f8;font-size:20px;line-height:1;flex:none;display:grid;place-items:center}
-.grab{display:none}
-#searchCard{width:520px}
-.place{font-weight:600;font-size:18px;line-height:1.3}
-.zoneinfo{font-size:15px;color:var(--mute);margin-top:4px}
-.badge{display:inline-block;background:var(--ink-blue);color:#fff;font-weight:600;border-radius:5px;padding:0 7px;margin:0 2px}
-.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 8px}
-.near{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:42vh;overflow:auto}
-.near button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid #e3e8ee;border-radius:12px;padding:9px 14px;text-align:left;min-height:48px}
-.near button:hover{border-color:var(--blue)}
-.near .d{font-weight:600;white-space:nowrap}
-.near .s{color:var(--mute);font-size:14px;display:block}
-</style>
-<section class="card" id="searchCard" aria-label="Suchergebnis">
-  <div class="tip" aria-hidden="true"></div>
-  <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead">
-    <div><div class="place" id="place"></div><div class="zoneinfo" id="zoneinfo"></div></div>
-    <button class="x" data-close aria-label="Schliessen">×</button>
-  </div>
-  <div class="lbl" id="nearLbl">Nächste blaue Felder</div>
-  <ul class="near" id="near"></ul>
-</section>
+.foot{display:flex;justify-content:center}
+.legal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;font-size:13px;color:#3d4856}
+.legal button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 
-<style>
-.inputs{display:flex;gap:8px;margin:14px 0;align-items:flex-end}
-.inputs label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
-.inputs input,.inputs select,.nowbtn{height:48px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:#fff}
-.inputs input{width:120px}
-.inputs .grow{flex:1}
-.inputs select{width:100%}
-.nowbtn{background:var(--card);font-weight:600;padding:0 16px}
-.answer{background:var(--ink-blue);color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.answer .al{font-size:14px;opacity:.92}
-.answer .big{font:700 44px/1.05 "Barlow Semi Condensed",sans-serif}
-.answer .sub{font-size:15px}
-.dial{width:80px;height:80px;flex:none}
-.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
-.steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--ink-blue);font-weight:700;display:grid;place-items:center;font-size:14px}
-.steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.how{margin-top:10px;font-size:14px}
-.how summary{cursor:pointer;font-weight:600;color:var(--ink-blue);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none;font-size:15px}
-.how summary::-webkit-details-marker{display:none}
-.how summary svg{transition:transform .2s}
-.how[open] summary svg{transform:rotate(180deg)}
-.how ul{margin:4px 0 0;padding-left:18px;display:grid;gap:6px}
-.fine{font-size:12px;color:var(--mute);margin:10px 0 0}
-</style>
-<section class="card" id="discCard" aria-label="Wie lange darf ich parkieren?">
-  <div class="tip" aria-hidden="true"></div>
-  <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Wie lange darf ich parkieren?</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
-  <div class="inputs">
-    <label>Ankunft<input id="t" type="time" step="60"></label>
-    <label class="grow">Wochentag<select id="dow">
-      <option value="1">Montag</option><option value="2">Dienstag</option><option value="3">Mittwoch</option>
-      <option value="4">Donnerstag</option><option value="5">Freitag</option><option value="6">Samstag</option><option value="0">Sonntag / Feiertag</option>
-    </select></label>
-    <button class="nowbtn" id="now">Jetzt</button>
-  </div>
-  <div class="answer" id="answer"></div>
-  <ol class="steps" id="steps"></ol>
-  <details class="how">
-    <summary>Ausnahmen: Mittag, Abend, Sonntag und Parkkarte <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <ul>
-      <li>Grundregel: Montag bis Samstag, 8.00 bis 18.00 Uhr, eine Stunde ab dem eingestellten Strich. Die Striche sind alle 30 Minuten, so hast du je nach Ankunft 61 bis 90 Minuten.</li>
-      <li>Mittag: Ankunft zwischen 11.30 und 13.29 Uhr, Parkieren bis 14.30 Uhr.</li>
-      <li>Abend und Nacht: Ankunft zwischen 18.00 und 7.59 Uhr, Parkieren bis 9.00 Uhr am nächsten Werktag. Zwischen 19.00 und 7.59 Uhr brauchst du keine Scheibe, wenn du vor 8.00 Uhr wegfährst.</li>
-      <li>Sonntage und Feiertage: keine Beschränkung, ausser eine Zusatztafel sagt etwas anderes.</li>
-      <li>Mit einer gültigen Anwohner- oder Besucherparkkarte darfst du länger bleiben.</li>
-    </ul>
-  </details>
-  <p class="fine">Regeln nach Signalisationsverordnung (SSV, Anhang 3). Massgebend ist die Signalisation vor Ort.</p>
-</section>
-
-<style>
-.setbtn{position:fixed;left:16px;bottom:24px;z-index:1000;height:56px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
-.setbtn[aria-expanded="true"]{background:var(--blue-l)}
-#setCard{width:360px;bottom:92px;left:16px}
-#setCard .tip{top:auto;bottom:-8px;left:30px;border-radius:0 0 3px 0}
-.bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
-.bases button{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:12px;line-height:1.2;text-align:center}
-.bases img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#e9ecef}
-.bases button[aria-pressed="true"] img{outline:3px solid var(--ink-blue);outline-offset:1px}
-.bases button[aria-pressed="true"]{font-weight:600}
-.layers label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:15px;cursor:pointer}
-.layers input{width:20px;height:20px;accent-color:var(--ink-blue)}
-.sw{width:22px;height:12px;border-radius:3px;flex:none}
-.cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
-</style>
-<button class="setbtn" id="setBtn" aria-expanded="false" aria-controls="setCard">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
-  <span class="lbltxt">Karte und Ebenen</span>
-</button>
-<section class="card" id="setCard" aria-label="Karte und Ebenen">
-  <div class="tip" aria-hidden="true"></div>
-  <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Hintergrundkarte</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
-  <div class="bases" id="bases"></div>
-  <h2>Ebenen</h2>
-  <div class="layers" id="layers" style="margin-top:6px"></div>
-</section>
-
-<style>
-.coffee{position:fixed;right:16px;bottom:24px;z-index:1000;height:56px;padding:0 20px 0 8px;border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;text-decoration:none}
-.coffee .h{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.coffee{border:0}
+.coffee{position:fixed;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border:0;border-radius:50%;background:var(--yellow);box-shadow:var(--shadow);display:grid;place-items:center}
 .coffee:hover{background:#f5cf00}
-#kafiCard{width:360px;right:16px;bottom:92px}
-#kafiCard .tip{top:auto;bottom:-8px;left:auto;right:40px;border-radius:0 0 3px 0}
+.card{position:fixed;z-index:6;right:16px;bottom:84px;width:360px;max-width:calc(100vw - 24px);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.3);padding:18px 20px;display:none}
+.card.open{display:block}
+.card .tip{position:absolute;bottom:-8px;right:20px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f8;font-size:20px;line-height:1;flex:none;display:grid;place-items:center;color:var(--ink)}
 .kafitxt{margin:10px 0 14px;font-size:15px;color:var(--mute)}
 .paybtn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;margin-top:8px}
 .paybtn.twint{background:#000;color:#fff}
 .paybtn.card2{background:var(--yellow);color:var(--ink)}
-.legal{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:999;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;font-size:13px;color:#3d4856;white-space:nowrap;display:flex;gap:14px;align-items:center}
-.legal button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.fine{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
+.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
+.tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
+.tabpane.on{display:block}
+.tabpane h2,.rules h2{font-size:24px;margin-bottom:8px}
+.tabpane p{margin:0 0 10px}
+.tabpane a{color:var(--ink-blue)}
+.rules{font-size:15px;line-height:1.55}
+.rules p,.rules ul{margin:0 0 12px}
+.rules ul{padding-left:20px;display:grid;gap:6px}
+.rules table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:15px}
+.rules th,.rules td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.rules th{font-size:13px;color:var(--mute);font-weight:600}
+.rules .cta{display:flex;flex-wrap:wrap;gap:8px}
+.rules .cta a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;text-decoration:none}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .page{padding:14px 14px 96px}
+  .brand{font-size:22px}.brand .logo{width:40px;height:40px}
+  .hero{justify-content:flex-start;padding:48px 0 32px}
+  .spill{flex-wrap:wrap;border-radius:24px;padding:6px}
+  .spill input{padding:0 12px;min-width:100%}
+  .spill .ico{display:none}
+  .locb{width:100%;justify-content:center}
+  .sugg{top:122px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cc{height:124px}
+  .legal{border-radius:14px}
+  .coffee{right:12px;bottom:12px}
+  .card{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card .tip{display:none}
+  .modal{padding:0;place-items:end stretch}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:88vh;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+  .tabs{flex:1}
+  .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
+  .hidem{display:none}
+}
 </style>
-<button class="coffee" id="kafiBtn" aria-expanded="false" aria-controls="kafiCard">
-  <span class="h"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span>
-  <span class="lbltxt">Zausch mer es Kafi? :)</span>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+
+<div class="page">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M24 48V16h10.5c6.6 0 10.5 3.6 10.5 9.6S41.1 35.2 34.5 35.2H30.6V48Z M30.6 29.8h3.4c3 0 4.6-1.5 4.6-4.2s-1.6-4.2-4.6-4.2h-3.4Z" fill="#fff" fill-rule="evenodd"/></svg></span>Blaue Zone</a>
+
+  <main class="hero">
+    <h1>Wo und wie lange darf ich parkieren?</h1>
+    <p class="lead">Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit Live-Daten der Städte.</p>
+    <div class="searchwrap">
+      <div class="spill">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Stadt oder Adresse, z. B. Länggassstrasse Bern" aria-label="Stadt oder Adresse suchen" autocomplete="off" enterkeyhint="search">
+        <button class="locb" id="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Mein Standort</button>
+      </div>
+      <ul class="sugg" id="sugg" role="listbox"></ul>
+    </div>
+    <div class="msg" id="msg" role="status" hidden></div>
+    <a class="recent" id="recent" href="/" hidden></a>
+  </main>
+
+  <section class="citiesec" aria-labelledby="cth">
+    <h2 id="cth">Städte</h2>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <footer class="foot">
+    <div class="legal">
+      <button data-rules>So funktioniert die blaue Zone</button>
+      <button data-legal="impressum">Impressum</button>
+      <button data-legal="datenschutz">Datenschutz</button>
+    </div>
+  </footer>
+</div>
+
+<button class="coffee" id="kafiBtn" aria-expanded="false" aria-controls="kafiCard" aria-label="Zausch mer es Kafi?">
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg>
 </button>
 <section class="card" id="kafiCard" aria-label="Zausch mer es Kafi?">
   <div class="tip" aria-hidden="true"></div>
-  <div class="grab" aria-hidden="true"></div>
   <div class="cardhead"><h2>Zausch mer es Kafi? :)</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
   <p class="kafitxt">Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a>
   <p class="fine">TWINT öffnet auf dem Handy direkt die App, am Computer einen QR-Code. Karte über Buy Me a Coffee.</p>
 </section>
-<div class="legal">
-  <span id="attr"><span class="amore">Karte </span>© swisstopo · Geodaten Stadt Bern</span>
-  <button data-legal="impressum">Impressum</button>
-  <button data-legal="datenschutz">Datenschutz</button>
-  <span class="hidem">Kein Angebot der Stadt Bern</span>
+
+<div class="modal" id="rulesModal">
+  <div class="dialog rules" role="dialog" aria-modal="true" aria-labelledby="rh">
+    <div class="cardhead"><h2 id="rh">So funktioniert die blaue Zone</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+    <p>In der blauen Zone brauchst du an Werktagen, also Montag bis Samstag, von 8.00 bis 19.00 Uhr eine Parkscheibe. Du stellst sie nicht auf die genaue Ankunftszeit, sondern auf den nächsten Halbstunden-Strich. Ab dort darfst du eine Stunde bleiben.</p>
+    <table>
+      <thead><tr><th>Ankunft</th><th>Scheibe auf</th><th>Wegfahren bis</th></tr></thead>
+      <tbody>
+        <tr><td>9.05 Uhr</td><td>9.30 Uhr</td><td>10.30 Uhr</td></tr>
+        <tr><td>11.40 Uhr</td><td>12.00 Uhr</td><td>14.30 Uhr (Mittagsregel)</td></tr>
+        <tr><td>17.45 Uhr</td><td>18.00 Uhr</td><td>19.00 Uhr</td></tr>
+        <tr><td>18.15 Uhr</td><td>18.30 Uhr</td><td>9.00 Uhr am nächsten Werktag</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>Mittag:</b> Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben.</li>
+      <li><b>Abend und Nacht:</b> Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr bleiben. Zwischen 19.00 und 7.59 Uhr brauchst du keine Scheibe, wenn du vor 8.00 Uhr wegfährst.</li>
+      <li><b>Sonntage und Feiertage:</b> keine Beschränkung, ausser eine Zusatztafel sagt etwas anderes.</li>
+      <li><b>Parkkarte:</b> Mit einer gültigen Anwohner- oder Besucherparkkarte darfst du in deiner Zone länger bleiben.</li>
+    </ul>
+    <p class="fine">Quelle: Signalisationsverordnung (SSV), Art. 48 und Anhang 3. Massgebend ist immer die Signalisation vor Ort.</p>
+    <div class="cta" id="rulesCta"></div>
+  </div>
 </div>
 
-<style>
-.modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
-.modal.open{display:grid}
-.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
-.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;white-space:nowrap}
-.tabs button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
-.tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
-.tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
-.tabpane.on{display:block}
-.tabpane h2{font-size:24px;margin-bottom:8px}
-.tabpane p{margin:0 0 10px}
-.tabpane a{color:var(--ink-blue)}
-</style>
 <div class="modal" id="legalModal">
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Impressum und Datenschutz">
     <div class="cardhead" style="align-items:center">
@@ -277,296 +219,99 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
     <div class="tabpane" data-pane="impressum">
       <h2>Impressum</h2>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
-      <p>Blaue Zone Bern ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Stadt Bern und steht in keiner Verbindung zu ihr.</p>
+      <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern und Luzern und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
       <h2>Datenschutz</h2>
-      <p>Diese Seite setzt keine Cookies, hat kein Tracking und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte bleibt in deinem Browser gespeichert (localStorage).</p>
+      <p>Diese Seite setzt keine Cookies, hat kein Tracking und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
       <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
-      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der Stadt Bern (map.bern.ch) ab und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
+      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch oder map.stadtluzern.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
       <p><b>Weiterleitungen:</b> Erst wenn du darauf tippst, öffnet sich Google Maps (Route) oder die Spendenseite von TWINT oder Buy Me a Coffee. Dort gelten deren Datenschutzbestimmungen.</p>
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
       <h2>Haftung und Quellen</h2>
       <p>Alle Angaben ohne Gewähr. Massgebend ist immer die Signalisation vor Ort. Für Bussen wird keine Haftung übernommen.</p>
-      <p><b>Daten:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden. Adressen: Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Anhang 3.</p>
+      <p><b>Bern:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt-bern"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden.</p>
+      <p><b>Luzern:</b> Geodaten Stadt Luzern, Geoinformationszentrum (Öffentlicher Parkplatz, Parkkartenzonen), bei jedem Aufruf live abgefragt.</p>
+      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
   </div>
 </div>
 
-<style>
-@media (max-width:1279px){.legal .hidem,.amore{display:none}}
-@media (min-width:761px) and (max-width:1060px){.legal{flex-wrap:wrap;justify-content:center;row-gap:0;border-radius:16px;max-width:calc(100% - 520px)} #attr{flex-basis:100%;text-align:center}}
-@media (max-width:360px){.legal button{font-size:12px}}
-@media (max-width:760px){
-  .top{left:12px;right:12px;transform:none;width:auto;max-width:none;align-items:flex-start;gap:8px}
-  .pill{width:100%;padding:5px}
-  .logo{width:40px;height:40px}
-  .search{width:auto;flex:1;height:44px;padding:0 10px}
-  .search input{font-size:16px}
-  .divider,.discbtn.d{display:none}
-  .discbtn.m{display:flex;height:44px;font-size:16px;padding:0 16px;box-shadow:var(--shadow);background:#fff}
-  .discbtn.m[aria-expanded="true"]{background:var(--ink-blue)}
-  .chip{font-size:13px}
-  .ctrls{top:auto;bottom:96px;right:12px}
-  .zoom{display:none}
-  .setbtn{left:14px;width:56px;padding:0;justify-content:center;border-radius:50%}
-  .coffee{right:14px;width:56px;padding:0;justify-content:center;border-radius:50%}
-  .coffee .h{background:none}
-  .lbltxt,.hidem{display:none}
-  .legal{bottom:30px;padding:5px 10px;flex-wrap:wrap;justify-content:center;row-gap:0;column-gap:10px;border-radius:14px;max-width:calc(100% - 140px)}
-  #attr{flex-basis:100%;text-align:center;font-size:10.5px;line-height:1.25;white-space:normal;color:#56616e}
-  .amore{display:none}
-  .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
-  .card .tip{display:none}
-  .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
-  .answer .big{font-size:40px}
-  .dial{width:72px;height:72px}
-  .inputs input{width:104px}
-  .near{max-height:none}
-  .modal{padding:0;place-items:end stretch}
-  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:88vh;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
-  .dialog .cardhead{gap:8px}
-  .tabs{flex:1}
-  .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
-  .tabpane{font-size:15px;margin-top:14px}
-  .tabpane h2{font-size:21px}
-  .tabpane a{overflow-wrap:anywhere}
-}
-</style>
-
-<script src="assets/leaflet.js"></script>
+<script src="/assets/leaflet.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(n).toLocaleString('de-CH');
-const isMobile=()=>matchMedia('(max-width:760px)').matches;
-
-/* ---------- Karte und Hintergründe ---------- */
-const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView([46.948,7.447],15);
-const renderer=L.canvas({padding:.3});
-const ST='https://wmts.geo.admin.ch/1.0.0/';
-const BASES=[
-  {key:'luft',name:'Luftbild',url:ST+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19}},
-  {key:'lk',name:'Landeskarte',url:ST+'ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18}},
-  {key:'grau',name:'Grau',url:ST+'ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',o:{maxZoom:19,maxNativeZoom:18}}
-];
-let baseLayer=null,baseKey='luft',dataStand='';
-function updAttr(){$('attr').innerHTML=`<span class="amore">Karte </span>© swisstopo · Geodaten Stadt Bern${dataStand?`<span class="amore">, Stand ${esc(dataStand)}</span>`:''}`}
-function setBase(key){
-  const b=BASES.find(x=>x.key===key)||BASES[0];baseKey=b.key;
-  if(baseLayer)map.removeLayer(baseLayer);
-  baseLayer=L.tileLayer(b.url,b.o).addTo(map);baseLayer.bringToBack();
-  updAttr();
-  document.querySelectorAll('#bases button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===b.key)));
-}
-try{baseKey=localStorage.getItem('bz-karte')||'luft'}catch(e){}
-/* Vorschaubild je Karte: eine echte Kachel aus der Berner Innenstadt */
-const TZ=15,TX=17061,TY=11532;
-$('bases').innerHTML=BASES.map(b=>`<button data-k="${b.key}" aria-pressed="false"><img alt="" loading="lazy" src="${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}">${esc(b.name)}</button>`).join('');
-$('bases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setBase(b.dataset.k);try{localStorage.setItem('bz-karte',b.dataset.k)}catch(err){}});
-setBase(baseKey);
-$('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();
-
-/* ---------- Daten der Stadt Bern ---------- */
-const API='https://map.bern.ch/arcgis/rest/services/Geoportal/';
-const LAYERS=[
-  {key:'blau',id:12,name:'Blaue Zone',color:'#0a7cff',on:true},
-  {key:'weiss',id:13,name:'Weiss mit Anwohnerkarte',color:'#8a97a6',on:false},
-  {key:'kurz',id:14,name:'Weiss Kurzzeit',color:'#7a5bc7',on:false},
-  {key:'paid',id:11,name:'Gebührenpflichtig',color:'#e07a1f',on:false}
-];
-const FIELDS='Objectid,Art_beschrieb,Anzahl_parkfelder,Lage_beschrieb,Bemerkung,Letzte_Aenderung';
-async function loadLayer(svc,id,fields,onPage){
-  const all=[];let offset=0;
-  for(let g=0;g<30;g++){
-    const r=await fetch(`${API}${svc}/MapServer/${id}/query?where=1%3D1&outFields=${fields}&returnGeometry=true&outSR=4326&geometryPrecision=6&orderByFields=Objectid&resultOffset=${offset}&resultRecordCount=1000&f=geojson`);
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();const f=j.features||[];all.push(...f);onPage&&onPage(f.length);
-    if(f.length<1000&&!j.exceededTransferLimit)break;offset+=f.length;if(!f.length)break;
-  }
-  return all;
-}
-let zones=[],blue=[],groups={},loaded=0;
-const centroid=g=>{const r=g.type==='Polygon'?g.coordinates[0]:g.coordinates[0][0];let x=0,y=0;for(const p of r){x+=p[0];y+=p[1]}return[y/r.length,x/r.length]};
-function inRing(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))ins=!ins}return ins}
-const inGeom=(pt,g)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(p=>inRing(pt,p[0])&&!p.slice(1).some(h=>inRing(pt,h)));
-const zoneAt=(lat,lng)=>{const z=zones.find(f=>f.properties.PKZ_name&&inGeom([lng,lat],f.geometry));return z?z.properties:null};
-const fmtDate=ms=>ms?new Date(ms).toLocaleDateString('de-CH'):'';
-
-/* ---------- Popup mit Adresse ---------- */
-const TYPES={'P blau (APK)':'Blaue Zone mit Anwohnerparkkarte','P weiss (APK)':'Weisse Zone mit Anwohnerparkkarte'};
-const typeName=p=>TYPES[p.Art_beschrieb]||p.Art_beschrieb||'Parkfeld';
-function popupHtml(p,lat,lng,addr){
-  const z=zoneAt(lat,lng);
-  const title=addr===undefined?'Adresse wird gesucht …':(addr?addr.street:'Parkfeld');
-  const rows=[['Typ',typeName(p)],['Parkfelder',p.Anzahl_parkfelder],['Parkkartenzone',z?z.PKZ_name+(z.Info_beschrieb==='Auch Sonntags'?' (auch sonntags)':''):'nicht ermittelt'],['Bemerkung',p.Bemerkung],['Stand',fmtDate(p.Letzte_Aenderung)]].filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!=='');
-  const inexact=/ungenau/i.test(p.Lage_beschrieb||'')?'<p class="pnote">Lage auf der Karte ungefähr.</p>':'';
-  const ll=lat.toFixed(6)+','+lng.toFixed(6);
-  return `<div class="pop"><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<table>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>${inexact}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a></div></div>`;
-}
-const addrCache={};
-async function addressAt(lat,lng){
-  const k=lat.toFixed(5)+','+lng.toFixed(5);if(k in addrCache)return addrCache[k];
-  const d=0.0015,ext=`&sr=4326&imageDisplay=400,400,96&mapExtent=${lng-d},${lat-d},${lng+d},${lat+d}&returnGeometry=true&lang=de`;
-  const base=`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryPoint&geometry=${lng},${lat}`;
-  let out=null;
-  try{
-    for(const tol of [40,120]){
-      const j=await fetch(base+ext+'&tolerance='+tol+'&layers=all:ch.bfs.gebaeude_wohnungs_register').then(r=>r.json());
-      const c=(j.results||[]).filter(x=>x.attributes&&x.attributes.strname&&x.attributes.deinr&&x.geometry).map(x=>({a:x.attributes,dd:(x.geometry.x-lng)**2+(x.geometry.y-lat)**2})).sort((u,v)=>u.dd-v.dd)[0];
-      if(c){const s=Array.isArray(c.a.strname)?c.a.strname[0]:c.a.strname;out={street:`${s} ${c.a.deinr}`,place:`${c.a.dplz4||''} ${c.a.dplzname||''}`.trim()};break}
-    }
-    if(!out){const j=await fetch(base+ext+'&tolerance=40&layers=all:ch.swisstopo.amtliches-strassenverzeichnis').then(r=>r.json());const a=(j.results||[])[0];if(a)out={street:a.attributes.label,place:a.attributes.zip_label||''}}
-  }catch(e){out=null}
-  addrCache[k]=out;return out;
-}
-function openFieldPopup(p,ll){
-  const pop=L.popup().setLatLng(ll).setContent(popupHtml(p,ll.lat,ll.lng)).openOn(map);
-  addressAt(ll.lat,ll.lng).then(a=>{if(map.hasLayer(pop))pop.setContent(popupHtml(p,ll.lat,ll.lng,a))});
-}
-
-/* ---------- Laden ---------- */
-function setStatus(txt,err){$('statusText').textContent=txt;$('status').classList.toggle('err',!!err)}
-async function init(){
-  try{
-    const zp=loadLayer('Parkkartenzonen',1,'Objectid,PKZ_name,Info_beschrieb').catch(()=>[]);
-    const res=await Promise.all(LAYERS.map(l=>loadLayer('Parkplaetze_oeffentlich',l.id,FIELDS,n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`)})));
-    zones=await zp;
-    LAYERS.forEach((l,i)=>{
-      const feats=res[i];l.count=feats.reduce((s,f)=>s+(f.properties.Anzahl_parkfelder||0),0);
-      const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
-      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},onEachFeature:(f,lay)=>lay.on('click',e=>openFieldPopup(f.properties,e.latlng))});
-      groups[l.key]=L.layerGroup([halo,main]);
-      if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.Letzte_Aenderung||0));if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt');if(st)st.textContent=', letzte Änderung am '+dataStand}}
-      if(l.on)groups[l.key].addTo(map);
-    });
-    groups.zonen=L.geoJSON(zones.filter(z=>z.properties.PKZ_name),{style:{color:'#0a7cff',weight:2,dashArray:'6 6',fill:false,interactive:false}});
-    buildLayerList();
-    setStatus(`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt Bern`);
-  }catch(e){setStatus('Die Daten der Stadt Bern konnten nicht geladen werden. Bitte Seite neu laden.',true)}
-}
-function buildLayerList(){
-  const nz=zones.filter(z=>z.properties.PKZ_name).length;
-  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:fmt(l.count)})),{key:'zonen',name:'Parkkartenzonen',sw:'border:2px dashed #0a7cff',on:false,count:nz+' Zonen'}];
-  $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
-}
-$('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
-
-/* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
-const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard')};
-let openCard=null;
-function anchorFor(name){return name==='search'?$('searchBox'):name==='disc'?$('discBtn'):name==='kafi'?$('kafiBtn'):$('setBtn')}
-function place(name){
-  const c=cards[name];if(isMobile()){c.style.left='';c.style.top='';return}
-  if(name==='set'||name==='kafi')return;
-  const a=anchorFor(name).getBoundingClientRect(),w=c.offsetWidth,cx=a.left+a.width/2;
-  const left=Math.max(12,Math.min(cx-Math.min(170,w/2),innerWidth-w-12));
-  c.style.left=left+'px';c.style.top=($('pill').getBoundingClientRect().bottom+14)+'px';
-  c.style.setProperty('--px',(cx-left-9)+'px');
-}
-function show(name){
-  for(const k in cards)cards[k].classList.toggle('open',k===name);
-  openCard=name;
-  [$('discBtn'),$('discBtnM')].forEach(b=>b.setAttribute('aria-expanded',String(name==='disc')));
-  $('setBtn').setAttribute('aria-expanded',String(name==='set'));
-  $('kafiBtn').setAttribute('aria-expanded',String(name==='kafi'));
-  $('status').style.visibility=(name==='search'||name==='disc')&&!isMobile()?'hidden':'';
-  if(name)place(name);
-}
-const toggle=n=>show(openCard===n?null:n);
-$('discBtn').onclick=()=>toggle('disc');$('discBtnM').onclick=()=>toggle('disc');$('setBtn').onclick=()=>toggle('set');$('kafiBtn').onclick=()=>toggle('kafi');
-document.querySelectorAll('.card [data-close]').forEach(b=>b.onclick=()=>show(null));
-addEventListener('resize',()=>{if(openCard)place(openCard)});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('legalModal').classList.contains('open'))closeLegal();else{show(null);$('sugg').style.display='none'}}});
-map.on('click',()=>{if(openCard==='set'||openCard==='kafi')show(null)});
-
-/* ---------- Suche ---------- */
-let pin=null;
+const CITIES=[{"key": "zuerich", "name": "Zürich", "live": false, "short": "Bald", "note": "Daten werden geprüft", "center": [47.3769, 8.5417]}, {"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "basel", "name": "Basel", "live": false, "short": "Keine Lagedaten", "note": "Noch keine offenen Lagedaten", "center": [47.5596, 7.5886]}, {"key": "stgallen", "name": "St. Gallen", "live": false, "short": "Bald", "note": "Daten werden geprüft", "center": [47.4245, 9.3767]}, {"key": "winterthur", "name": "Winterthur", "live": false, "short": "Keine Felddaten", "note": "Noch keine offenen Felddaten", "center": [47.4988, 8.7237]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Bald", "note": "Daten werden geprüft", "center": [47.1368, 7.2468]}];
+const LIVE=CITIES.filter(c=>c.live);
 const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-function showPlace(lat,lng,label){
-  if(pin)map.removeLayer(pin);
-  pin=L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:4,fillColor:'#e5383b',fillOpacity:1}).addTo(map);
-  map.setView([lat,lng],17);
-  const z=zones.length?zoneAt(lat,lng):null;
-  $('place').textContent=label;
-  $('zoneinfo').innerHTML=z?`Parkkartenzone <span class="badge">${esc(z.PKZ_name)}</span>${z.Info_beschrieb==='Auch Sonntags'?' gilt auch sonntags':''}`:'Keine Parkkartenzone an diesem Punkt.';
-  const near=blue.map(b=>({b,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
-  $('nearLbl').style.display=near.length?'':'none';
-  $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.Anzahl_parkfelder;return `<li><button data-i="${i}"><span><b>${k===1?'1 blaues Feld':(k||'?')+' blaue Felder'}</b><span class="s">${/ungenau/i.test(n.b.f.properties.Lage_beschrieb||'')?'Lage ungefähr':'Lage genau'}</span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button></li>`}).join('');
-  $('near').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=near[+b.dataset.i];show(null);map.setView(n.b.c,19);openFieldPopup(n.b.f.properties,L.latLng(n.b.c))};
-  show('search');
+
+/* Hintergrund: Luftbild mit echten blauen Feldern */
+try{
+  const map=L.map('bg',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,preferCanvas:true}).setView([46.9545,7.4318],16);
+  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:19}).addTo(map);
+  const b=map.getBounds();
+  fetch(`https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12/query?where=1%3D1&geometry=${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Objectid&returnGeometry=true&outSR=4326&geometryPrecision=6&f=geojson`)
+    .then(r=>r.json()).then(j=>L.geoJSON(j,{interactive:false,style:{color:'#0a7cff',weight:4,fillColor:'#0a7cff',fillOpacity:.85,opacity:.9}}).addTo(map)).catch(()=>{});
+}catch(e){}
+
+/* Städte */
+$('grid').innerHTML=CITIES.map(c=>c.live
+  ?`<li><a class="cc" href="/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Live-Daten</span></a></li>`
+  :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.short==='Bald'?'Bald verfügbar':c.short)}</span></div></li>`).join('');
+$('rulesCta').innerHTML=LIVE.map(c=>`<a href="/${c.key}/">Karte ${esc(c.name)}</a>`).join('');
+try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`/${c.key}/`;$('recent').innerHTML=`Zuletzt angesehen: ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
+
+/* Suche und Weiterleitung zur passenden Stadt */
+function msg(html){$('msg').hidden=!html;$('msg').innerHTML=html||''}
+function go(lat,lng,label){
+  const n=LIVE.map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
+  if(n&&n.d<15000){location.href=`/${n.c.key}/#@${lat.toFixed(6)},${lng.toFixed(6)},${encodeURIComponent(label)}`;return}
+  msg(`Für <b>${esc(label)}</b> gibt es noch keine Karte. Verfügbar sind ${LIVE.map(c=>`<a href="/${c.key}/">${esc(c.name)}</a>`).join(' und ')}.`);
 }
 async function geocode(text){
-  const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(/bern/i.test(text)?'':' Bern'));
-  const j=await fetch(url).then(r=>r.json());
+  const j=await fetch('https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text)).then(r=>r.json());
   return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
 }
 let tmr,last=[];
-$('q').addEventListener('input',()=>{clearTimeout(tmr);const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
+$('q').addEventListener('input',()=>{clearTimeout(tmr);msg('');const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
   tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
-$('sugg').addEventListener('click',e=>{e.preventDefault();const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';$('q').blur();showPlace(r.lat,r.lng,r.label)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';go(r.lat,r.lng,r.label)});
 $('q').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(tmr);$('sugg').style.display='none';const v=$('q').value.trim();if(!v)return;
-  try{const r=await geocode(v);if(r[0]){$('q').blur();showPlace(r[0].lat,r[0].lng,r[0].label)}else{setStatus('Keine Adresse gefunden.',true)}}catch(err){setStatus('Die Adresssuche ist gerade nicht erreichbar.',true)}});
-document.addEventListener('click',e=>{if(!e.target.closest('#searchBox'))$('sugg').style.display='none'});
+  const c=LIVE.find(x=>x.name.toLowerCase()===v.toLowerCase());if(c){location.href=`/${c.key}/`;return}
+  try{const r=await geocode(v);if(r[0])go(r[0].lat,r[0].lng,r[0].label);else msg('Keine Adresse gefunden.')}catch(err){msg('Die Adresssuche ist gerade nicht erreichbar.')}});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('sugg').style.display='none'});
 $('loc').onclick=()=>{
-  if(!navigator.geolocation){setStatus('Dein Browser gibt keinen Standort frei.',true);return}
-  navigator.geolocation.getCurrentPosition(p=>showPlace(p.coords.latitude,p.coords.longitude,'Dein Standort'),()=>setStatus('Standort nicht verfügbar. Suche nach einer Adresse.',true),{enableHighAccuracy:true,timeout:10000});
+  if(!navigator.geolocation){msg('Dein Browser gibt keinen Standort frei.');return}
+  msg('Standort wird gesucht …');
+  navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude,p.coords.longitude,'Dein Standort'),()=>msg('Standort nicht verfügbar. Suche nach einer Adresse.'),{enableHighAccuracy:true,timeout:10000});
 };
 
-/* ---------- Parkscheibe (SSV Anhang 3) ---------- */
-const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-function calc(dow,mins){
-  if(dow===0)return{free:true};
-  const mark=Math.floor(mins/30)*30+30;
-  if(mins>=480&&mins<690)return{mark,dep:mark+60,day:''};
-  if(mins>=690&&mins<810)return{mark,dep:870,day:'',lunch:true};
-  if(mins>=810&&mins<1080)return{mark,dep:mark+60,day:''};
-  if(mins<480)return{mark,dep:540,day:'',night:true};
-  return{mark,dep:540,day:dow===6?'Montag':'morgen',night:true};
-}
-function dialSvg(markMin){
-  let t='';for(let i=0;i<24;i++){const a=(i/24)*2*Math.PI-Math.PI/2,r1=42,r2=i%2?38:35;t+=`<line x1="${50+r1*Math.cos(a)}" y1="${50+r1*Math.sin(a)}" x2="${50+r2*Math.cos(a)}" y2="${50+r2*Math.sin(a)}" stroke="#0068e0" stroke-width="${i%2?1:2.2}"/>`}
-  const a=((markMin%720)/720)*2*Math.PI-Math.PI/2;
-  return `<svg class="dial" viewBox="0 0 100 100" role="img" aria-label="Parkscheibe auf ${hm(markMin)} Uhr"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="45" fill="none" stroke="#0068e0" stroke-width="1.2"/>${t}<line x1="50" y1="50" x2="${50+28*Math.cos(a)}" y2="${50+28*Math.sin(a)}" stroke="#0068e0" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#0068e0"/></svg>`;
-}
-function updateDisc(){
-  const [h,m]=($('t').value||'08:00').split(':').map(Number);const mins=h*60+m;const dow=+$('dow').value;
-  const r=calc(dow,mins);
-  if(r.free){$('answer').innerHTML=`<div><div class="al">Sonntag oder Feiertag</div><div class="big">Keine Limite</div><div class="sub">Keine Parkscheibe nötig, ausser eine Zusatztafel zeigt etwas anderes.</div></div>`;$('steps').innerHTML='';return}
-  const dayTxt=r.day==='Montag'?'am Montag':r.day==='morgen'?'morgen':'heute';
-  let why='Eine Stunde ab dem Strich, auf den du die Scheibe gestellt hast.';
-  if(r.lunch)why='Mittagsregel: Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben.';
-  else if(r.night&&mins<480)why='Nachtregel: Wer vor 8.00 Uhr ankommt, darf bis 9.00 Uhr bleiben.';
-  else if(r.night)why=`Nachtregel: Wer ab 18.00 Uhr ankommt, darf bis 9.00 Uhr am nächsten Werktag bleiben${r.day==='Montag'?' (der Sonntag ist frei)':''}.`;
-  $('answer').innerHTML=`<div><div class="al">Du darfst parkieren bis</div><div class="big">${hm(r.dep)} Uhr</div><div class="sub">${dayTxt}</div></div>${dialSvg(r.mark)}`;
-  $('steps').innerHTML=`<li><span class="n">1</span><span>Du kommst um <b>${hm(mins)} Uhr</b> an.</span></li>
-    <li><span class="n">2</span><span>Stelle die blaue Parkscheibe auf <b>${hm(r.mark)} Uhr</b>.<small>Immer auf den nächsten Halbstunden-Strich, nicht auf die genaue Uhrzeit.</small></span></li>
-    <li><span class="n">3</span><span>Fahre spätestens <b>${dayTxt} um ${hm(r.dep)} Uhr</b> weg.<small>${esc(why)}</small></span></li>`;
-}
-function setNow(){const d=new Date();$('t').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('dow').value=String(d.getDay());updateDisc()}
-$('t').addEventListener('input',updateDisc);$('dow').addEventListener('change',updateDisc);$('now').onclick=setNow;
-setNow();
+/* Kafi */
+const kc=$('kafiCard');
+$('kafiBtn').onclick=()=>{const o=!kc.classList.contains('open');kc.classList.toggle('open',o);$('kafiBtn').setAttribute('aria-expanded',String(o))};
+kc.querySelector('[data-close]').onclick=()=>{kc.classList.remove('open');$('kafiBtn').setAttribute('aria-expanded','false')};
 
-/* ---------- Rechtliches ---------- */
+/* Regeln und Rechtliches */
 let lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));lastFocus&&lastFocus.focus&&lastFocus.focus()}
 function openLegal(tab){
-  lastFocus=document.activeElement;$('legalModal').classList.add('open');
+  openModal('legalModal');
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===tab));
   document.querySelector(`[data-tab="${tab}"]`).focus();
 }
-function closeLegal(){$('legalModal').classList.remove('open');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+document.querySelector('[data-rules]').onclick=()=>{openModal('rulesModal');$('rulesModal').querySelector('.x').focus()};
 document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legal));
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openLegal(b.dataset.tab));
-$('legalModal').addEventListener('click',e=>{if(e.target===$('legalModal')||e.target.closest('.dialog [data-close]'))closeLegal()});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModals()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModals();kc.classList.remove('open');$('sugg').style.display='none'}});
 if(location.hash==='#impressum'||location.hash==='#datenschutz')openLegal(location.hash.slice(1));
-
-init();
 }
 </script>
 </body>
