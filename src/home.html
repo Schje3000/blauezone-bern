@@ -42,7 +42,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .page{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px 24px}
 
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 26px/1 "Barlow Semi Condensed",sans-serif;align-self:flex-start}
-.brand .logo{width:44px;height:44px;border-radius:12px;background:var(--ink-blue);display:grid;place-items:center}
+.brand img{display:block;height:38px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 40px}
 h1{font:700 clamp(36px,5.2vw,60px)/1.05 "Barlow Semi Condensed",sans-serif;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
@@ -62,7 +62,7 @@ h1{font:700 clamp(36px,5.2vw,60px)/1.05 "Barlow Semi Condensed",sans-serif;margi
 
 .citiesec{width:100%;max-width:1240px;margin:0 auto 18px}
 .citiesec h2{font:600 16px/1 "Barlow",sans-serif;margin:0 0 10px;color:#fff}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .cc{display:flex;flex-direction:column;justify-content:space-between;gap:14px;height:142px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.82);color:var(--ink);text-decoration:none}
 .cc b{font:700 22px/1.1 "Barlow Semi Condensed",sans-serif}
 .cc .n{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:4px}
@@ -70,7 +70,9 @@ h1{font:700 clamp(36px,5.2vw,60px)/1.05 "Barlow Semi Condensed",sans-serif;margi
 a.cc{background:#fff;box-shadow:var(--shadow)}
 a.cc .st{background:var(--ink-blue);color:#fff}
 a.cc:hover{outline:3px solid var(--blue)}
-.cc.off{opacity:.88}
+.cc.off{background:rgba(235,239,244,.72);color:#5b6878}
+.cc.off b{color:#46525f}
+.cc.off .st{background:var(--yellow);color:var(--ink)}
 
 .foot{display:flex;justify-content:center}
 .legal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;font-size:13px;color:#3d4856}
@@ -91,7 +93,8 @@ a.cc:hover{outline:3px solid var(--blue)}
 
 .modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
 .modal.open{display:grid}
-.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:0 26px 22px}
+.dialog>.cardhead{position:sticky;top:0;z-index:3;background:#fff;padding:22px 0 10px}
 .tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;white-space:nowrap;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
@@ -110,10 +113,10 @@ a.cc:hover{outline:3px solid var(--blue)}
 .rules .cta{display:flex;flex-wrap:wrap;gap:8px}
 .rules .cta a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;text-decoration:none}
 
-@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
   .page{padding:14px 14px 96px}
-  .brand{font-size:22px}.brand .logo{width:40px;height:40px}
+  .brand img{height:32px}
   .hero{justify-content:flex-start;padding:48px 0 32px}
   .spill{flex-wrap:wrap;border-radius:24px;padding:6px}
   .spill input{padding:0 12px;min-width:100%}
@@ -127,7 +130,8 @@ a.cc:hover{outline:3px solid var(--blue)}
   .card{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
   .card .tip{display:none}
   .modal{padding:0;place-items:end stretch}
-  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:88vh;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog>.cardhead{padding:14px 0 8px}
   .tabs{flex:1}
   .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
   .hidem{display:none}
@@ -139,7 +143,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 <div class="shade" aria-hidden="true"></div>
 
 <div class="page">
-  <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M24 48V16h10.5c6.6 0 10.5 3.6 10.5 9.6S41.1 35.2 34.5 35.2H30.6V48Z M30.6 29.8h3.4c3 0 4.6-1.5 4.6-4.2s-1.6-4.2-4.6-4.2h-3.4Z" fill="#fff" fill-rule="evenodd"/></svg></span>Blaue Zone</a>
+  <a class="brand" href="/" aria-label="Blaue Zone, Startseite"><img src="/assets/logo-weiss.svg" alt="Blaue Zone" width="225" height="38"></a>
 
   <main class="hero">
     <h1>Wo und wie lange darf ich parkieren?</h1>
@@ -148,7 +152,7 @@ a.cc:hover{outline:3px solid var(--blue)}
       <div class="spill">
         <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6878" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Stadt oder Adresse, z. B. Länggassstrasse Bern" aria-label="Stadt oder Adresse suchen" autocomplete="off" enterkeyhint="search">
-        <button class="locb" id="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Mein Standort</button>
+        <button class="locb" id="loc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Mein Standort</button>
       </div>
       <ul class="sugg" id="sugg" role="listbox"></ul>
     </div>
@@ -229,7 +233,7 @@ try{
 /* Städte */
 $('grid').innerHTML=CITIES.map(c=>c.live
   ?`<li><a class="cc" href="/${c.key}/"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Live-Daten</span></a></li>`
-  :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">${esc(c.short==='Bald'?'Bald verfügbar':c.short)}</span></div></li>`).join('');
+  :`<li><div class="cc off" aria-disabled="true"><span><b>${esc(c.name)}</b><span class="n">${esc(c.note)}</span></span><span class="st">Demnächst verfügbar</span></div></li>`).join('');
 $('rulesCta').innerHTML=LIVE.map(c=>`<a href="/${c.key}/">Karte ${esc(c.name)}</a>`).join('');
 try{const k=localStorage.getItem('bz-stadt');const c=LIVE.find(x=>x.key===k);if(c){$('recent').hidden=false;$('recent').href=`/${c.key}/`;$('recent').innerHTML=`Zuletzt angesehen: ${esc(c.name)} <span aria-hidden="true">›</span>`}}catch(e){}
 

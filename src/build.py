@@ -7,14 +7,14 @@ SRC = ROOT / "src"
 BASE_URL = "https://blauezone-bern.netlify.app"
 
 # Reihenfolge nach Suchvolumen (Seobility, google.ch)
+# Live-Städte zuerst, danach Städte mit offenen Felddaten in Vorbereitung.
+# Städte ohne offene Felddaten (Basel, Winterthur) bleiben weg, bis es Daten gibt.
 CITIES = [
-    {"key": "zuerich", "name": "Zürich", "live": False, "short": "Bald", "note": "Daten werden geprüft", "center": [47.3769, 8.5417]},
     {"key": "bern", "name": "Bern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]},
-    {"key": "basel", "name": "Basel", "live": False, "short": "Keine Lagedaten", "note": "Noch keine offenen Lagedaten", "center": [47.5596, 7.5886]},
-    {"key": "stgallen", "name": "St. Gallen", "live": False, "short": "Bald", "note": "Daten werden geprüft", "center": [47.4245, 9.3767]},
-    {"key": "winterthur", "name": "Winterthur", "live": False, "short": "Keine Felddaten", "note": "Noch keine offenen Felddaten", "center": [47.4988, 8.7237]},
     {"key": "luzern", "name": "Luzern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]},
-    {"key": "biel", "name": "Biel/Bienne", "live": False, "short": "Bald", "note": "Daten werden geprüft", "center": [47.1368, 7.2468]},
+    {"key": "zuerich", "name": "Zürich", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]},
+    {"key": "stgallen", "name": "St. Gallen", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.4245, 9.3767]},
+    {"key": "biel", "name": "Biel/Bienne", "live": False, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]},
 ]
 
 CITY_CONF = {
@@ -89,6 +89,96 @@ LEGAL = """<div class="modal" id="legalModal">
 </div>"""
 
 
+INFO = {
+    "bern": {
+        "felder": "rund 11 100", "zonen": "31", "zonen_txt": "Parkkartenzonen",
+        "zones": ["3000", "3003", "3004", "3004/1", "3004/2", "3004/3", "3005", "3006", "3006/1", "3006/2", "3006/3", "3006/4", "3006/5", "3006/6", "3007/1", "3007/2", "3007/3", "3007/4", "3008/1", "3008/2", "3008/3", "3011", "3012", "3013", "3014", "3014/1", "3018", "3018/11", "3027", "3027/2", "3027/3"],
+        "zone_intro": "Die Berner Parkkartenzonen sind nach Postleitzahl benannt. In den Geodaten der Stadt gibt es diese Zonen:",
+        "sunday": "In den Daten der Stadt Bern tragen einzelne Parkkartenzonen den Vermerk „auch sonntags“. Die Karte zeigt ihn im Popup an. Was genau gilt, steht auf der Zusatztafel vor Ort.",
+        "karten": '<p>Wer in einer Berner Parkkartenzone wohnt, kann bei der Stadt eine Parkkarte für Anwohnende beantragen. Für Besuch gibt die Stadt Parkkarten für Besucherinnen und Besucher ab. Mit einer gültigen Karte darfst du in der entsprechenden Zone länger als eine Stunde parkieren. Bedingungen und Preise legt die Stadt fest:</p>\n<ul><li><a href="https://www.bern.ch/themen/mobilitat-und-verkehr/motorrad-und-auto/parkieren/parkkartenzonen" target="_blank" rel="noopener">Parkkarten Quartiere (Stadt Bern)</a></li><li><a href="https://www.bern.ch/themen/mobilitat-und-verkehr/motorrad-und-auto/parkieren/parkkarten-fuer-besucherinnen-und-besucher" target="_blank" rel="noopener">Parkkarten für Besucherinnen und Besucher (Stadt Bern)</a></li></ul>',
+        "laenger": "Mit einer Parkkarte der Stadt Bern, die für deine Zone gilt, zum Beispiel als Anwohnerin oder Anwohner oder mit einer Parkkarte für Besucherinnen und Besucher. Ohne Karte bleiben weiss markierte, gebührenpflichtige Felder oder ein Parkhaus.",
+    },
+    "luzern": {
+        "felder": "rund 1 600", "zonen": "15", "zonen_txt": "Parkkartenzonen (A bis U und Z)",
+        "zones": ["A", "B", "C", "D", "E", "F", "H", "K", "M", "N", "R", "S", "T", "U", "Z"],
+        "zone_intro": "Die Stadt Luzern teilt den Parkraum in Zonen mit Buchstaben ein. In den Geodaten der Stadt gibt es diese Zonen:",
+        "sunday": "",
+        "karten": '<p>Laut Stadt Luzern darfst du in den meisten Zonen A bis U auf blau markierten Feldern eine Stunde mit der Parkscheibe parkieren. Parkkarten für Anwohnende und ansässige Geschäftsbetriebe gelten nur auf blauen Feldern, ausser in den Zonen A und D. In der Zone Z, weiter vom Zentrum entfernt, parkierst du auf weiss markierten Feldern in der Regel drei oder fünf Stunden mit der Parkscheibe. Dauerparkkarten gibt es digital über die Parkingpay-App.</p>\n<ul><li><a href="https://www.stadtluzern.ch/dienstleistungeninformation/42" target="_blank" rel="noopener">Öffentliche Parkplätze (Stadt Luzern)</a></li><li><a href="https://www.stadtluzern.ch/dienstleistungeninformation/27083" target="_blank" rel="noopener">Parkbewilligung (Stadt Luzern)</a></li></ul>',
+        "laenger": "Mit einer Parkkarte der Stadt Luzern, die für deine Zone gilt. In der Zone Z sind auf weiss markierten Feldern mit Parkscheibe meist drei oder fünf Stunden erlaubt. Sonst bleiben Felder mit Parkuhr oder ein Parkhaus.",
+    },
+}
+
+
+def faq(key):
+    n = CITY_CONF[key]["name"]; i = INFO[key]
+    so = "An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung der blauen Zone nicht, ausser eine Zusatztafel sagt etwas anderes."
+    if i["sunday"]:
+        so += " " + i["sunday"]
+    return [
+        (f"Wie lange darf ich in der blauen Zone in {n} parkieren?", "An Werktagen von 8.00 bis 19.00 Uhr eine Stunde. Du stellst die Parkscheibe auf den nächsten Halbstunden-Strich nach deiner Ankunft, ab dort zählt die Stunde. Je nach Ankunft sind das 61 bis 90 Minuten."),
+        ("Brauche ich am Samstag eine Parkscheibe?", "Ja. Der Samstag gilt als Werktag. Die Parkscheibe ist also auch samstags von 8.00 bis 19.00 Uhr nötig."),
+        ("Und am Sonntag und an Feiertagen?", so),
+        ("Was gilt über Mittag?", "Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben."),
+        ("Was gilt am Abend und in der Nacht?", "Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr am Morgen des nächsten Werktags bleiben. Zwischen 19.00 und 8.00 Uhr brauchst du keine Parkscheibe, wenn du vor 8.00 Uhr wegfährst."),
+        ("Wie kann ich länger als eine Stunde parkieren?", i["laenger"]),
+    ]
+
+
+def info_html(key):
+    import html as H
+    c = CITY_CONF[key]; n = c["name"]; i = INFO[key]
+    qa = faq(key)
+    others = "".join(f'<li><a href="/{x["key"]}/">Blaue Zone {H.escape(x["name"])}</a></li>' for x in CITIES if x["live"] and x["key"] != key)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+    return f"""<section class="info" id="info" aria-labelledby="infoH1">
+<div class="in">
+<button class="tomap" id="toMap" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Zur Karte</button>
+<h1 id="infoH1">Blaue Zone {n}: Karte aller blauen Parkfelder</h1>
+<p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt {n}, live aus den Geodaten der Stadt. Tippe auf ein Feld für Adresse, Parkkartenzone und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
+<div class="stats">
+<div><b>{i["felder"]}</b><span>blaue Parkfelder</span></div>
+<div><b>{i["zonen"]}</b><span>{i["zonen_txt"]}</span></div>
+<div><b>1 Std.</b><span>mit Parkscheibe, werktags</span></div>
+</div>
+<p class="srcnote" style="margin-top:4px!important">Zahlen: {c["source"]}, Stand Dezember 2026.</p>
+
+<h2>Die Regeln der blauen Zone</h2>
+<p>An Werktagen, also Montag bis Samstag, brauchst du von 8.00 bis 19.00 Uhr eine Parkscheibe. Du stellst sie nicht auf die genaue Ankunftszeit, sondern auf den nächsten Halbstunden-Strich. Ab dort darfst du eine Stunde bleiben.</p>
+<table class="rtab">
+<thead><tr><th>Ankunft</th><th>Scheibe auf</th><th>Wegfahren bis</th></tr></thead>
+<tbody>
+<tr><td>9.05 Uhr</td><td>9.30 Uhr</td><td>10.30 Uhr</td></tr>
+<tr><td>11.40 Uhr</td><td>12.00 Uhr</td><td>14.30 Uhr (Mittagsregel)</td></tr>
+<tr><td>17.45 Uhr</td><td>18.00 Uhr</td><td>19.00 Uhr</td></tr>
+<tr><td>18.15 Uhr</td><td>18.30 Uhr</td><td>9.00 Uhr am nächsten Werktag</td></tr>
+</tbody>
+</table>
+
+<h2>Samstag, Sonntag und Feiertage</h2>
+<p>Der Samstag ist ein Werktag, die Parkscheibe gilt also auch dann. An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung nicht, ausser eine Zusatztafel sagt etwas anderes.{(" " + i["sunday"]) if i["sunday"] else ""}</p>
+
+<h2>Parkkarten in {n}</h2>
+{i["karten"]}
+
+<h2>Parkkartenzonen in {n}</h2>
+<p>{i["zone_intro"]}</p>
+<ul class="zchips">{"".join(f"<li>{H.escape(z)}</li>" for z in i["zones"])}</ul>
+<p>Auf der Karte blendest du die Zonen unter „Karte und Ebenen“ ein. Bei einer Adresssuche zeigt die Karte, in welcher Zone der Ort liegt.</p>
+
+<h2>Häufige Fragen</h2>
+<div class="faq">
+{"".join(f"<details><summary>{H.escape(q)}</summary><p>{H.escape(a)}</p></details>" for q, a in qa)}
+</div>
+
+<h2>Weitere Städte</h2>
+<ul class="links">{others}<li><a class="alt" href="/">Alle Städte</a></li></ul>
+
+<p class="srcnote">Quellen: {c["source"]} (live abgefragt), Signalisationsverordnung (SSV) Art. 48 und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt {n}.</p>
+</div>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</section>"""
+
+
 def city_page(key):
     c = CITY_CONF[key]
     conf = {k: c[k] for k in ("key", "name", "center", "zoom", "source", "src", "zones")}
@@ -107,7 +197,7 @@ def city_page(key):
     url = f"{BASE_URL}/{key}/"
     rep = {
         "{{TITLE}}": c["title"], "{{DESC}}": c["desc"], "{{OGDESC}}": c["ogdesc"], "{{URL}}": url,
-        "{{NAME}}": c["name"], "{{SOURCE}}": c["source"], "{{LEGAL}}": LEGAL,
+        "{{INFO}}": info_html(key), "{{NAME}}": c["name"], "{{SOURCE}}": c["source"], "{{LEGAL}}": LEGAL,
         "{{CITY_JSON}}": json.dumps(conf, ensure_ascii=False),
         "{{CITIES_JSON}}": json.dumps(CITIES, ensure_ascii=False),
     }

@@ -29,8 +29,9 @@
 :root{--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0}
-body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a3328;overflow:hidden}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a3328;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -59,7 +60,8 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .top{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px)}
 .pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--shadow)}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--ink-blue);display:grid;place-items:center;flex:none}
+.logo{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.logo svg{width:100%;height:100%}
 .citybtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px 0 2px;border:0;border-radius:999px;background:transparent;font-size:17px;font-weight:600;color:var(--ink-blue);flex:none}
 .citybtn:hover,.citybtn[aria-expanded="true"]{background:var(--blue-l)}
 .citybtn .caret{transition:transform .2s}
@@ -81,7 +83,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <header class="top" id="top">
   <div class="pill" id="pill">
     <button class="citybtn" id="cityBtn" aria-expanded="false" aria-controls="cityCard" aria-label="Stadt wechseln, aktuell Bern">
-      <span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M24 48V16h10.5c6.6 0 10.5 3.6 10.5 9.6S41.1 35.2 34.5 35.2H30.6V48Z M30.6 29.8h3.4c3 0 4.6-1.5 4.6-4.2s-1.6-4.2-4.6-4.2h-3.4Z" fill="#fff" fill-rule="evenodd"/></svg></span>
+      <span class="logo" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0068e0"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M22 49V27" stroke-width="7"/><circle cx="33" cy="27" r="11" stroke-width="7"/><path d="M33 27v-4.6M33 27l3.6 2.2" stroke-width="2.8"/></g></svg></span>
       <span class="cname">Bern</span>
       <svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
@@ -112,7 +114,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 </style>
 <div class="ctrls">
   <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><hr><button id="zout" aria-label="Herauszoomen">−</button></div>
-  <button class="locbtn" id="loc" aria-label="Mein Standort"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button class="locbtn" id="loc" aria-label="Mein Standort"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg></button>
 </div>
 
 <style>
@@ -140,7 +142,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cities a:hover{background:var(--blue-l)}
 .cities a[aria-current="page"]{background:var(--blue-l);color:var(--ink-blue)}
 .cities span.c{color:#8a95a3;font-weight:500}
-.cities small{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:#eef1f5;color:var(--mute);white-space:nowrap}
+.cities small{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--yellow);color:var(--ink);white-space:nowrap}
 .cities a small{background:var(--ink-blue);color:#fff}
 .allc{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink-blue)}
 .otherc{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7d6;font-size:15px}
@@ -283,7 +285,8 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
 .modal.open{display:grid}
-.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:0 26px 22px}
+.dialog>.cardhead{position:sticky;top:0;z-index:3;background:#fff;padding:22px 0 10px}
 .tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;white-space:nowrap}
@@ -295,6 +298,101 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .tabpane p{margin:0 0 10px}
 .tabpane a{color:var(--ink-blue)}
 </style>
+<button class="infobtn" id="infoBtn" aria-controls="info">Infos zur blauen Zone<span class="hidem"> in Bern</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+
+<style>
+.infobtn{position:fixed;left:50%;bottom:54px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap}
+.infobtn:hover{background:#0058c0}
+.info{position:relative;z-index:1500;margin-top:100vh;margin-top:100dvh;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:20px 24px 72px}
+.info .in{max-width:860px;margin:0 auto}
+.tomap{display:flex;align-items:center;gap:8px;margin:0 auto 26px;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-weight:600;font-size:15px}
+.info h1{font:700 clamp(32px,4.4vw,46px)/1.08 "Barlow Semi Condensed",sans-serif;margin:0 0 14px}
+.info h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}
+.info h3{font:600 18px/1.3 "Barlow",sans-serif;margin:0 0 6px}
+.info p,.info li,.info td{font-size:17px;line-height:1.6}
+.info p{margin:0 0 14px;max-width:70ch}
+.info a{color:var(--ink-blue);font-weight:600}
+.lead2{font-size:19px!important;color:#3d4856}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 8px}
+.stats div{background:var(--card);border-radius:18px;padding:16px 18px}
+.stats b{display:block;font:700 34px/1.05 "Barlow Semi Condensed",sans-serif;color:var(--ink-blue)}
+.stats span{font-size:15px;color:var(--mute)}
+.rtab{border-collapse:collapse;width:100%;margin:8px 0 16px}
+.rtab th,.rtab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rtab th{font-size:14px;color:var(--mute);font-weight:600}
+.info ul{padding-left:22px;margin:0 0 14px}
+.info li{margin-bottom:6px}
+.zchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important}
+.zchips li{margin:0;padding:4px 12px;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-weight:600;font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--ink-blue);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0!important}
+.links a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--ink-blue);color:#fff;text-decoration:none}
+.links a.alt{background:var(--blue-l);color:var(--ink-blue)}
+.srcnote{font-size:14px!important;color:var(--mute);margin-top:30px!important}
+@media (max-width:760px){
+  .infobtn{bottom:86px;height:38px;font-size:14px;padding:0 14px}
+  .info{padding:16px 18px 64px;border-radius:24px 24px 0 0}
+  .stats{grid-template-columns:1fr;gap:8px}
+  .stats div{display:flex;align-items:baseline;gap:10px;padding:12px 16px}
+  .stats b{font-size:28px}
+  .info p,.info li,.info td{font-size:16px}
+  .rtab th,.rtab td{padding:8px 6px;font-size:15px}
+}
+</style>
+<section class="info" id="info" aria-labelledby="infoH1">
+<div class="in">
+<button class="tomap" id="toMap" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Zur Karte</button>
+<h1 id="infoH1">Blaue Zone Bern: Karte aller blauen Parkfelder</h1>
+<p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt Bern, live aus den Geodaten der Stadt. Tippe auf ein Feld für Adresse, Parkkartenzone und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
+<div class="stats">
+<div><b>rund 11 100</b><span>blaue Parkfelder</span></div>
+<div><b>31</b><span>Parkkartenzonen</span></div>
+<div><b>1 Std.</b><span>mit Parkscheibe, werktags</span></div>
+</div>
+<p class="srcnote" style="margin-top:4px!important">Zahlen: Geodaten Stadt Bern, Stand Dezember 2026.</p>
+
+<h2>Die Regeln der blauen Zone</h2>
+<p>An Werktagen, also Montag bis Samstag, brauchst du von 8.00 bis 19.00 Uhr eine Parkscheibe. Du stellst sie nicht auf die genaue Ankunftszeit, sondern auf den nächsten Halbstunden-Strich. Ab dort darfst du eine Stunde bleiben.</p>
+<table class="rtab">
+<thead><tr><th>Ankunft</th><th>Scheibe auf</th><th>Wegfahren bis</th></tr></thead>
+<tbody>
+<tr><td>9.05 Uhr</td><td>9.30 Uhr</td><td>10.30 Uhr</td></tr>
+<tr><td>11.40 Uhr</td><td>12.00 Uhr</td><td>14.30 Uhr (Mittagsregel)</td></tr>
+<tr><td>17.45 Uhr</td><td>18.00 Uhr</td><td>19.00 Uhr</td></tr>
+<tr><td>18.15 Uhr</td><td>18.30 Uhr</td><td>9.00 Uhr am nächsten Werktag</td></tr>
+</tbody>
+</table>
+
+<h2>Samstag, Sonntag und Feiertage</h2>
+<p>Der Samstag ist ein Werktag, die Parkscheibe gilt also auch dann. An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung nicht, ausser eine Zusatztafel sagt etwas anderes. In den Daten der Stadt Bern tragen einzelne Parkkartenzonen den Vermerk „auch sonntags“. Die Karte zeigt ihn im Popup an. Was genau gilt, steht auf der Zusatztafel vor Ort.</p>
+
+<h2>Parkkarten in Bern</h2>
+<p>Wer in einer Berner Parkkartenzone wohnt, kann bei der Stadt eine Parkkarte für Anwohnende beantragen. Für Besuch gibt die Stadt Parkkarten für Besucherinnen und Besucher ab. Mit einer gültigen Karte darfst du in der entsprechenden Zone länger als eine Stunde parkieren. Bedingungen und Preise legt die Stadt fest:</p>
+<ul><li><a href="https://www.bern.ch/themen/mobilitat-und-verkehr/motorrad-und-auto/parkieren/parkkartenzonen" target="_blank" rel="noopener">Parkkarten Quartiere (Stadt Bern)</a></li><li><a href="https://www.bern.ch/themen/mobilitat-und-verkehr/motorrad-und-auto/parkieren/parkkarten-fuer-besucherinnen-und-besucher" target="_blank" rel="noopener">Parkkarten für Besucherinnen und Besucher (Stadt Bern)</a></li></ul>
+
+<h2>Parkkartenzonen in Bern</h2>
+<p>Die Berner Parkkartenzonen sind nach Postleitzahl benannt. In den Geodaten der Stadt gibt es diese Zonen:</p>
+<ul class="zchips"><li>3000</li><li>3003</li><li>3004</li><li>3004/1</li><li>3004/2</li><li>3004/3</li><li>3005</li><li>3006</li><li>3006/1</li><li>3006/2</li><li>3006/3</li><li>3006/4</li><li>3006/5</li><li>3006/6</li><li>3007/1</li><li>3007/2</li><li>3007/3</li><li>3007/4</li><li>3008/1</li><li>3008/2</li><li>3008/3</li><li>3011</li><li>3012</li><li>3013</li><li>3014</li><li>3014/1</li><li>3018</li><li>3018/11</li><li>3027</li><li>3027/2</li><li>3027/3</li></ul>
+<p>Auf der Karte blendest du die Zonen unter „Karte und Ebenen“ ein. Bei einer Adresssuche zeigt die Karte, in welcher Zone der Ort liegt.</p>
+
+<h2>Häufige Fragen</h2>
+<div class="faq">
+<details><summary>Wie lange darf ich in der blauen Zone in Bern parkieren?</summary><p>An Werktagen von 8.00 bis 19.00 Uhr eine Stunde. Du stellst die Parkscheibe auf den nächsten Halbstunden-Strich nach deiner Ankunft, ab dort zählt die Stunde. Je nach Ankunft sind das 61 bis 90 Minuten.</p></details><details><summary>Brauche ich am Samstag eine Parkscheibe?</summary><p>Ja. Der Samstag gilt als Werktag. Die Parkscheibe ist also auch samstags von 8.00 bis 19.00 Uhr nötig.</p></details><details><summary>Und am Sonntag und an Feiertagen?</summary><p>An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung der blauen Zone nicht, ausser eine Zusatztafel sagt etwas anderes. In den Daten der Stadt Bern tragen einzelne Parkkartenzonen den Vermerk „auch sonntags“. Die Karte zeigt ihn im Popup an. Was genau gilt, steht auf der Zusatztafel vor Ort.</p></details><details><summary>Was gilt über Mittag?</summary><p>Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben.</p></details><details><summary>Was gilt am Abend und in der Nacht?</summary><p>Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr am Morgen des nächsten Werktags bleiben. Zwischen 19.00 und 8.00 Uhr brauchst du keine Parkscheibe, wenn du vor 8.00 Uhr wegfährst.</p></details><details><summary>Wie kann ich länger als eine Stunde parkieren?</summary><p>Mit einer Parkkarte der Stadt Bern, die für deine Zone gilt, zum Beispiel als Anwohnerin oder Anwohner oder mit einer Parkkarte für Besucherinnen und Besucher. Ohne Karte bleiben weiss markierte, gebührenpflichtige Felder oder ein Parkhaus.</p></details>
+</div>
+
+<h2>Weitere Städte</h2>
+<ul class="links"><li><a href="/luzern/">Blaue Zone Luzern</a></li><li><a class="alt" href="/">Alle Städte</a></li></ul>
+
+<p class="srcnote">Quellen: Geodaten Stadt Bern (live abgefragt), Signalisationsverordnung (SSV) Art. 48 und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt Bern.</p>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie lange darf ich in der blauen Zone in Bern parkieren?", "acceptedAnswer": {"@type": "Answer", "text": "An Werktagen von 8.00 bis 19.00 Uhr eine Stunde. Du stellst die Parkscheibe auf den nächsten Halbstunden-Strich nach deiner Ankunft, ab dort zählt die Stunde. Je nach Ankunft sind das 61 bis 90 Minuten."}}, {"@type": "Question", "name": "Brauche ich am Samstag eine Parkscheibe?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Der Samstag gilt als Werktag. Die Parkscheibe ist also auch samstags von 8.00 bis 19.00 Uhr nötig."}}, {"@type": "Question", "name": "Und am Sonntag und an Feiertagen?", "acceptedAnswer": {"@type": "Answer", "text": "An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung der blauen Zone nicht, ausser eine Zusatztafel sagt etwas anderes. In den Daten der Stadt Bern tragen einzelne Parkkartenzonen den Vermerk „auch sonntags“. Die Karte zeigt ihn im Popup an. Was genau gilt, steht auf der Zusatztafel vor Ort."}}, {"@type": "Question", "name": "Was gilt über Mittag?", "acceptedAnswer": {"@type": "Answer", "text": "Wer zwischen 11.30 und 13.29 Uhr ankommt, darf bis 14.30 Uhr bleiben."}}, {"@type": "Question", "name": "Was gilt am Abend und in der Nacht?", "acceptedAnswer": {"@type": "Answer", "text": "Wer zwischen 18.00 und 7.59 Uhr ankommt, darf bis 9.00 Uhr am Morgen des nächsten Werktags bleiben. Zwischen 19.00 und 8.00 Uhr brauchst du keine Parkscheibe, wenn du vor 8.00 Uhr wegfährst."}}, {"@type": "Question", "name": "Wie kann ich länger als eine Stunde parkieren?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer Parkkarte der Stadt Bern, die für deine Zone gilt, zum Beispiel als Anwohnerin oder Anwohner oder mit einer Parkkarte für Besucherinnen und Besucher. Ohne Karte bleiben weiss markierte, gebührenpflichtige Felder oder ein Parkhaus."}}]}</script>
+</section>
+
 <div class="modal" id="legalModal">
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Impressum und Datenschutz">
     <div class="cardhead" style="align-items:center">
@@ -354,7 +452,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .legal{bottom:30px;padding:5px 10px;flex-wrap:wrap;justify-content:center;row-gap:0;column-gap:10px;border-radius:14px;max-width:calc(100% - 140px)}
   #attr{flex-basis:100%;text-align:center;font-size:10.5px;line-height:1.25;white-space:normal;color:#56616e}
   .amore{display:none}
-  .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
   .card .tip{display:none}
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
   .answer .big{font-size:40px}
@@ -362,7 +460,8 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .inputs input{width:104px}
   .near{max-height:none}
   .modal{padding:0;place-items:end stretch}
-  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:88vh;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog>.cardhead{padding:14px 0 8px}
   .dialog .cardhead{gap:8px}
   .tabs{flex:1}
   .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
@@ -380,7 +479,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 const C={"key": "bern", "name": "Bern", "center": [46.948, 7.447], "zoom": 15, "source": "Geodaten Stadt Bern", "src": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer", "fields": "Objectid,Art_beschrieb,Anzahl_parkfelder,Lage_beschrieb,Bemerkung,Letzte_Aenderung", "oid": "Objectid"}, "zones": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkkartenzonen/MapServer/1", "fields": "Objectid,PKZ_name,Info_beschrieb", "oid": "Objectid"}, "layers": [{"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": true, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12"}, {"key": "weiss", "name": "Weiss mit Anwohnerkarte", "color": "#8a97a6", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/13"}, {"key": "kurz", "name": "Weiss Kurzzeit", "color": "#7a5bc7", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/14"}, {"key": "paid", "name": "Gebührenpflichtig", "color": "#e07a1f", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/11"}]};
-const CITIES=[{"key": "zuerich", "name": "Zürich", "live": false, "short": "Bald", "note": "Daten werden geprüft", "center": [47.3769, 8.5417]}, {"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "basel", "name": "Basel", "live": false, "short": "Keine Lagedaten", "note": "Noch keine offenen Lagedaten", "center": [47.5596, 7.5886]}, {"key": "stgallen", "name": "St. Gallen", "live": false, "short": "Bald", "note": "Daten werden geprüft", "center": [47.4245, 9.3767]}, {"key": "winterthur", "name": "Winterthur", "live": false, "short": "Keine Felddaten", "note": "Noch keine offenen Felddaten", "center": [47.4988, 8.7237]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Bald", "note": "Daten werden geprüft", "center": [47.1368, 7.2468]}];
+const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zürich", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "St. Gallen", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Biel/Bienne", "live": false, "short": "Demnächst", "note": "In Vorbereitung", "center": [47.1368, 7.2468]}];
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
@@ -528,6 +627,8 @@ document.querySelectorAll('.card [data-close]').forEach(b=>b.onclick=()=>show(nu
 addEventListener('resize',()=>{if(openCard)place(openCard)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('legalModal').classList.contains('open'))closeLegal();else{show(null);$('sugg').style.display='none'}}});
 map.on('click',()=>{if(openCard==='set'||openCard==='kafi'||openCard==='city')show(null)});
+$('infoBtn').onclick=()=>{show(null);$('info').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('toMap').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('cities').innerHTML=CITIES.map(c=>c.live?`<li><a href="/${c.key}/"${c.key===C.key?' aria-current="page"':''}>${esc(c.name)}<small>Live</small></a></li>`:`<li><span class="c">${esc(c.name)}<small>${esc(c.short)}</small></span></li>`).join('');
 
 /* ---------- Suche ---------- */
