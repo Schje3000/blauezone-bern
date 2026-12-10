@@ -252,8 +252,10 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
 .modal.open{display:grid}
-.dialog{width:680px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
-.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;flex-wrap:wrap}
+.dialog{width:min(680px,100%);max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 26px}
+.tabs{display:flex;gap:4px;background:#f1f4f8;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap}
 .tabs button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:15px}
 .tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
 .tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
@@ -268,7 +270,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <div class="tabs" role="tablist">
         <button role="tab" data-tab="impressum">Impressum</button>
         <button role="tab" data-tab="datenschutz">Datenschutz</button>
-        <button role="tab" data-tab="haftung">Haftung und Quellen</button>
+        <button role="tab" data-tab="haftung">Haftung<span class="hidem"> und Quellen</span></button>
       </div>
       <button class="x" data-close aria-label="Schliessen" style="width:40px;height:40px">×</button>
     </div>
@@ -318,6 +320,14 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .dial{width:72px;height:72px}
   .inputs input{width:104px}
   .near{max-height:none}
+  .modal{padding:0;place-items:end stretch}
+  .dialog{width:100%;border-radius:24px 24px 0 0;max-height:88vh;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+  .dialog .cardhead{gap:8px}
+  .tabs{flex:1}
+  .tabs button{height:38px;padding:0 8px;font-size:14px;flex:1 1 auto}
+  .tabpane{font-size:15px;margin-top:14px}
+  .tabpane h2{font-size:21px}
+  .tabpane a{overflow-wrap:anywhere}
 }
 </style>
 
