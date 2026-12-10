@@ -74,6 +74,30 @@ CITY_CONF["stgallen"] = {
     "ogdesc": "Wo darf ich in St. Gallen mit Parkscheibe parkieren und wie lange? Karte der Erweiterten Blauen Zone mit Parkscheiben-Rechner.",
 }
 
+CITY_CONF["zuerich"] = {
+    "key": "zuerich", "name": "Zürich", "center": [47.3769, 8.5417], "zoom": 15,
+    "hidden": True,  # erst sichtbar schalten, wenn alles geprüft ist
+    "source": "Geodaten Stadt Zürich",
+    "notice": "Zürich ist neu und noch im Test. Einzeln markierte Felder erscheinen als Punkt, lange blaue Parkstreifen als Linie.",
+    "order": {"url": "https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkbewilligungen/anwohnerparkkarte.html", "by": "Stadt Zürich, Dienstabteilung Verkehr", "label": "Anwohnerparkkarte ↗"},
+    "blueSub": "Mo bis Sa, 8 bis 19 Uhr · mit Anwohnerparkkarte des Postleitzahlkreises länger",
+    "src": {"type": "wfs", "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/oeffentlich_zugaengliche_Parkplaetze_DAV"},
+    "zones": None,
+    "layers": [
+        {"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": True, "parts": [
+            {"typename": "oeff_strassenparkierung_dav_p", "prop": "art", "vals": ["Blaue Zone"]},
+            {"typename": "oeff_strassenparkierung_dav_l", "prop": "typ", "vals": ["Blaue Zone"]}]},
+        {"key": "weiss", "name": "Weiss mit Parkscheibe", "color": "#8a97a6", "on": False, "parts": [
+            {"typename": "oeff_strassenparkierung_dav_p", "prop": "art", "vals": ["Parkscheibe"]},
+            {"typename": "oeff_strassenparkierung_dav_l", "prop": "typ", "vals": ["Parkscheibe"]}]},
+        {"key": "paid", "name": "Gebührenpflichtig", "color": "#e07a1f", "on": False, "parts": [
+            {"typename": "oeff_strassenparkierung_dav_p", "prop": "art", "vals": ["Standard"], "where": {"gebpflicht": "1"}}]},
+    ],
+    "title": "Blaue Zone Zürich: Karte aller blauen Parkfelder",
+    "desc": "Interaktive Karte der blauen Zone in der Stadt Zürich, mit blauen Feldern und Parkstreifen, Adresssuche und Parkscheiben-Rechner. Live-Daten der Stadt Zürich.",
+    "ogdesc": "Wo darf ich in Zürich mit Parkscheibe parkieren und wie lange? Karte der blauen Zone mit Parkscheiben-Rechner.",
+}
+
 LEGAL = """<div class="modal" id="legalModal">
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Impressum und Datenschutz">
     <div class="cardhead" style="align-items:center">
@@ -95,7 +119,7 @@ LEGAL = """<div class="modal" id="legalModal">
       <p>Diese Seite setzt keine Cookies und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
       <p><b>Besucherstatistik:</b> Für eine grobe Statistik der Seitenaufrufe nutzen wir GoatCounter (goatcounter.com). GoatCounter setzt keine Cookies und speichert laut Anbieter keine Personendaten dauerhaft. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmgrösse und das Land, ohne Bezug zu einer Person.</p>
       <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
-      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch, map.stadtluzern.ch oder daten.stadt.sg.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
+      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch oder ogd.stadt-zuerich.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
       <p><b>Weiterleitungen:</b> Erst wenn du darauf tippst, öffnet sich Google Maps (Route) oder die Spendenseite von TWINT oder Buy Me a Coffee. Dort gelten deren Datenschutzbestimmungen.</p>
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
@@ -105,6 +129,7 @@ LEGAL = """<div class="modal" id="legalModal">
       <p><b>Bern:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt-bern"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden.</p>
       <p><b>Luzern:</b> Geodaten Stadt Luzern, Geoinformationszentrum (Öffentlicher Parkplatz, Parkkartenzonen), bei jedem Aufruf live abgefragt.</p>
       <p><b>St. Gallen:</b> Stadt St.Gallen, Open Data (Parkplätze und Parkflächen der Stadt St.Gallen), Datenstand 5.7.2023, bei jedem Aufruf abgefragt. Freie Nutzung mit Quellenangabe.</p>
+      <p><b>Zürich:</b> Geodaten Stadt Zürich, Dienstabteilung Verkehr (öffentlich zugängliche Parkplätze DAV), bei jedem Aufruf live abgefragt. Freie Nutzung.</p>
       <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
@@ -139,6 +164,15 @@ INFO["stgallen"] = {
     "extra": '<h2>Erweiterte Blaue Zone in St. Gallen</h2>\n<p>In St. Gallen heissen die blauen Felder Erweiterte Blaue Zone (EBZ). Mit der Parkscheibe gilt tagsüber die Regel der blauen Zone. Länger parkieren darfst du nur mit einer Bewilligung der Stadt, zum Beispiel als Anwohnerin oder Anwohner in deinem Sektor, als Pendlerin oder Pendler oder mit einer Tagesbewilligung. Über Nacht darfst du ohne Bewilligung nur einmal pro Kalenderwoche parkieren. Bewilligungen gibt es bei der Stadtpolizei und über Parkingpay. Preise und Bedingungen legt die Stadt fest:</p>\n<ul><li><a href="https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkzonen.html" target="_blank" rel="noopener">Erweiterte Blaue Zone, Stadt St.Gallen</a></li></ul>\n<p>Die offenen Daten der Stadt St.Gallen zu den Parkfeldern stammen vom Juli 2023. Neuere Änderungen fehlen auf der Karte. Massgebend ist die Signalisation vor Ort.</p>',
     "karten": "",
     "laenger": "Mit einer Bewilligung für die Erweiterte Blaue Zone der Stadt St.Gallen, etwa für Anwohnende, Pendelnde oder als Tagesbewilligung. Sonst bleiben Felder mit Parkuhr oder ein Parkhaus.",
+}
+
+INFO["zuerich"] = {
+    "felder": "rund 32 000", "zonen": "PLZ", "zonen_txt": "Anwohnerparkkarte gilt im eigenen Postleitzahlkreis",
+    "zones": [], "zone_intro": "", "sunday": "",
+    "live_txt": "live aus den Geodaten der Stadt",
+    "extra": '<h2>Anwohnerparkkarten in Zürich</h2>\n<p>Mit einer Anwohnerparkkarte der Stadt Zürich darfst du in der blauen Zone deines Postleitzahlkreises unbeschränkt parkieren. Eine Karte gibt keinen Anspruch auf einen Parkplatz. Ab Januar 2027 gelten neue Preise und Regeln. Bedingungen und Preise legt die Stadt fest:</p>\n<ul><li><a href="https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkbewilligungen/anwohnerparkkarte.html" target="_blank" rel="noopener">Anwohnerparkkarte, Stadt Zürich</a></li></ul>\n<p>Die Karte zeigt einzeln markierte Felder als Punkt und lange blaue Parkstreifen als Linie, weil die Stadt sie so erfasst. Massgebend ist die Signalisation vor Ort.</p>',
+    "karten": "",
+    "laenger": "Mit einer Anwohnerparkkarte der Stadt Zürich für deinen Postleitzahlkreis oder mit einer Tagesbewilligung der Stadt. Sonst bleiben gebührenpflichtige Felder oder ein Parkhaus.",
 }
 
 
@@ -230,6 +264,8 @@ def city_page(key):
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}
         d["where"] = l.get("where", "1=1")
+        if "parts" in l:
+            d["parts"] = l["parts"]
         layers.append(d)
     conf["layers"] = layers
     if key == "bern":  # Bern hat je Art einen eigenen Layer
@@ -243,11 +279,14 @@ def city_page(key):
         "{{TITLE}}": c["title"], "{{DESC}}": c["desc"], "{{OGDESC}}": c["ogdesc"], "{{URL}}": url,
         "{{INFO}}": info_html(key), "{{NAME}}": c["name"], "{{SOURCE}}": c["source"], "{{LEGAL}}": LEGAL,
         "{{CITY_JSON}}": json.dumps(conf, ensure_ascii=False),
+        "{{NOTICE}}": (f'<p class="cnotice" role="note"><span class="ex" aria-hidden="true">!</span><span>{c["notice"]}</span></p>' if c.get("notice") else ""),
         "{{CITIES_JSON}}": json.dumps(CITIES, ensure_ascii=False),
     }
     for a, b in rep.items():
         t = t.replace(a, b)
     assert "{{" not in t, "Platzhalter übrig"
+    if c.get("hidden"):
+        t = t.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     out = ROOT / key / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(t, encoding="utf-8")
@@ -269,6 +308,7 @@ def seo(urls):
 
 if __name__ == "__main__":
     urls = [city_page(k) for k in CITY_CONF]
+    urls = [u for u, k in zip(urls, CITY_CONF) if not CITY_CONF[k].get("hidden")]
     home()
     seo(urls)
     print("gebaut:", ", ".join(["/"] + [u.replace(BASE_URL, "") for u in urls]))

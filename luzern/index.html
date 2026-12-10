@@ -88,6 +88,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .discbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-size:17px;font-weight:600;white-space:nowrap}
 .discbtn[aria-expanded="true"]{background:var(--ink-blue);color:#fff}
 .discbtn.m{display:none}
+.cnotice{margin:0;display:flex;align-items:flex-start;gap:10px;max-width:min(520px,calc(100vw - 28px));background:#fff;border-radius:14px;padding:9px 14px 9px 10px;box-shadow:var(--shadow);font-size:14px;line-height:1.4;color:var(--ink)}
+.cnotice .nx{margin-left:auto;border:0;background:none;font-size:18px;line-height:1;padding:0 0 0 6px;color:var(--mute);cursor:pointer}
+.cnotice .ex{width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
 .chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
 .chip.err{background:#b3261e}
@@ -117,6 +120,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     Wie lange darf ich parkieren?
   </button>
+  
   <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Lade Parkfelder der Stadt Luzern …</span></div>
 </header>
 
@@ -465,7 +469,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>Diese Seite setzt keine Cookies und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
       <p><b>Besucherstatistik:</b> Für eine grobe Statistik der Seitenaufrufe nutzen wir GoatCounter (goatcounter.com). GoatCounter setzt keine Cookies und speichert laut Anbieter keine Personendaten dauerhaft. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmgrösse und das Land, ohne Bezug zu einer Person.</p>
       <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
-      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch, map.stadtluzern.ch oder daten.stadt.sg.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
+      <p><b>Karten und Daten:</b> Beim Laden ruft dein Browser die Parkfelder direkt bei der jeweiligen Stadt ab (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch oder ogd.stadt-zuerich.ch) und die Hintergrundkarten bei swisstopo (wmts.geo.admin.ch). Für die Adresssuche und die Adresse im Popup geht deine Eingabe beziehungsweise der angeklickte Punkt an geo.admin.ch, die Geodateninfrastruktur des Bundes. Diese Stellen in der Schweiz sehen dabei deine IP-Adresse.</p>
       <p><b>Weiterleitungen:</b> Erst wenn du darauf tippst, öffnet sich Google Maps (Route) oder die Spendenseite von TWINT oder Buy Me a Coffee. Dort gelten deren Datenschutzbestimmungen.</p>
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
@@ -475,6 +479,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Bern:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt-bern"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden.</p>
       <p><b>Luzern:</b> Geodaten Stadt Luzern, Geoinformationszentrum (Öffentlicher Parkplatz, Parkkartenzonen), bei jedem Aufruf live abgefragt.</p>
       <p><b>St. Gallen:</b> Stadt St.Gallen, Open Data (Parkplätze und Parkflächen der Stadt St.Gallen), Datenstand 5.7.2023, bei jedem Aufruf abgefragt. Freie Nutzung mit Quellenangabe.</p>
+      <p><b>Zürich:</b> Geodaten Stadt Zürich, Dienstabteilung Verkehr (öffentlich zugängliche Parkplätze DAV), bei jedem Aufruf live abgefragt. Freie Nutzung.</p>
       <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
@@ -595,13 +600,23 @@ const tidy=t=>t?String(t).replace(/(\d{2}):(\d{2})/g,'$1.$2').replace(/\s*-\s*/g
 const NORM={
   bern:p=>({n:p.Anzahl_parkfelder,typ:({'P blau (APK)':'Blaue Zone mit Anwohnerparkkarte','P weiss (APK)':'Weisse Zone mit Anwohnerparkkarte'})[p.Art_beschrieb]||p.Art_beschrieb||'Parkfeld',bem:p.Bemerkung,stand:p.Letzte_Aenderung,numm:p.Art_beschrieb==='nummeriert',ungenau:/ungenau/i.test(p.Lage_beschrieb||'')}),
   stgallen:p=>({n:p.anzahl_pp,typ:p.markierungsart||'Parkfeld'}),
+  zuerich:p=>{const line=p.laenge!==undefined&&p.art===undefined;const t0=p.art||p.typ||'Parkfeld';const t=({'Parkscheibe':'Weiss mit Parkscheibe','Standard':'Gebührenpflichtig'})[t0]||t0;return{n:line?0:1,len:line?Math.round(p.laenge||0):0,typ:t,maxdauer:p.parkdauer||null,bez:p.bezeichnung||'',stand:p.stand?Date.parse(p.stand):0}},
   luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
 };
 const ZNORM={
   bern:p=>p.PKZ_name?{name:p.PKZ_name,sunday:p.Info_beschrieb==='Auch Sonntags',blue:true}:null,
   luzern:p=>p.NAME?{name:String(p.NAME).replace(/^Zone\s+/,''),typ:p.PP_TYP_TEXT,blue:/blau/i.test(p.PP_TYP_TEXT||'')}:null
 };
+const wfsCache={};
 async function loadLayer(src,onPage){
+  if(src.type==='wfs'){
+    const parts=await Promise.all(src.parts.map(async pt=>{
+      wfsCache[pt.typename]=wfsCache[pt.typename]||fetch(`${src.url}?service=WFS&version=1.1.0&request=GetFeature&outputFormat=application/vnd.geo%2Bjson&srsName=EPSG:4326&typename=${pt.typename}`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>j.features||[]);
+      const all=await wfsCache[pt.typename];
+      return all.filter(f=>pt.vals.includes((f.properties||{})[pt.prop])&&(!pt.where||Object.entries(pt.where).every(([k,v])=>String(f.properties[k])===String(v))));
+    }));
+    const f=parts.flat();onPage&&onPage(f.length);return f;
+  }
   if(src.type==='ods'){
     const r=await fetch(`${src.url}/exports/geojson?where=${encodeURIComponent(src.where)}`);
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -618,7 +633,8 @@ async function loadLayer(src,onPage){
   return all;
 }
 let zones=[],blue=[],groups={},loaded=0;
-const centroid=g=>{const r=g.type==='Polygon'?g.coordinates[0]:g.coordinates[0][0];let x=0,y=0;for(const p of r){x+=p[0];y+=p[1]}return[y/r.length,x/r.length]};
+const flatPts=c=>typeof c[0]==='number'?[c]:c.flatMap(flatPts);
+const centroid=g=>{const r=g.type==='Polygon'?g.coordinates[0]:g.type==='MultiPolygon'?g.coordinates[0][0]:flatPts(g.coordinates);let x=0,y=0;for(const p of r){x+=p[0];y+=p[1]}return[y/r.length,x/r.length]};
 function inRing(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))ins=!ins}return ins}
 const inGeom=(pt,g)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(p=>inRing(pt,p[0])&&!p.slice(1).some(h=>inRing(pt,h)));
 const zoneAt=(lat,lng)=>{const z=zones.find(f=>inGeom([lng,lat],f.geometry));return z?z.z:null};
@@ -655,7 +671,7 @@ function ruleOf(p,z){
   const k=p.k,r=p.regel||'';
   if(k==='paid'){
     if(p.gebuehr){const t=tariff(p.gebuehr);const lim=(r.match(/Max\. Parkdauer ([^/]+?)(?: \d+ bis \d+| u\.|$)/)||[])[1];return{head:t.head,sub:[t.sub,lim?'höchstens '+lim.trim():''].filter(Boolean).join(' · ')}}
-    return{head:'Tarif am Automaten',sub:p.numm?'Parkfeld nummeriert: Feldnummer am Automaten eingeben.':''};
+    return{head:'Tarif an der Parkuhr',sub:[p.maxdauer?'Höchstens '+hrs(p.maxdauer):'',p.numm?'Parkfeld nummeriert: Feldnummer am Automaten eingeben.':''].filter(Boolean).join(' · ')};
   }
   if(k==='blau'){
     const m=r.match(/(\d+)\s*Min/);
@@ -672,7 +688,7 @@ function popupHtml(p,lat,lng,addr){
   const title=addr===undefined?'Adresse wird gesucht …':(addr?addr.street:'Parkfeld');
   const ru=ruleOf(p,z);
   const n=Number(p.n)||0;
-  const meta=[n?(n===1?'1 Parkfeld':fmt(n)+' Parkfelder'):'',z&&p.k!=='paid'?'Zone '+z.name+(z.sunday?' (auch sonntags)':''):'',p.stand?'Stand '+fmtDate(p.stand):''].filter(Boolean).join(' · ');
+  const meta=[n?(n===1?'1 Parkfeld':fmt(n)+' Parkfelder'):p.len?`Parkstreifen, ${p.len} m`:'',z&&p.k!=='paid'?'Zone '+z.name+(z.sunday?' (auch sonntags)':''):'',p.stand?'Stand '+fmtDate(p.stand):''].filter(Boolean).join(' · ');
   const notes=[p.bem?`<p class="pnote">${esc(p.bem)}</p>`:'',p.ungenau?'<p class="pnote">Lage auf der Karte ungefähr.</p>':''].join('');
   const order=!C.order?'':z&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Parkkarte Zone ${esc(z.name)} bestellen ↗</a>`:(!C.zones&&p.k==='blau'&&C.order.label)?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">${esc(C.order.label)}</a>`:'';
   const ll=lat.toFixed(6)+','+lng.toFixed(6);
@@ -694,7 +710,7 @@ async function addressAt(lat,lng){
   }catch(e){out=null}
   addrCache[k]=out;return out;
 }
-const popOpts=()=>({autoPanPaddingTopLeft:L.point(16,isMobile()?180:110),autoPanPaddingBottomRight:L.point(16,isMobile()?150:90)});
+const popOpts=()=>({autoPanPaddingTopLeft:L.point(16,Math.max(isMobile()?180:110,Math.round($('top').getBoundingClientRect().bottom)+14)),autoPanPaddingBottomRight:L.point(16,isMobile()?150:90)});
 function zonePopupHtml(z){
   const sub=z.typ||('Stadt '+C.name);
   const sun=z.sunday?'<p class="pnote">Laut Daten der Stadt gilt die Zone auch sonntags. Massgebend ist die Zusatztafel vor Ort.</p>':'';
@@ -711,14 +727,16 @@ function setStatus(txt,err){$('statusText').textContent=txt;$('status').classLis
 async function init(){
   try{
     const zp=C.zones?loadLayer(C.zones).catch(()=>[]):Promise.resolve([]);
-    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where},n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`)})));
+    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where,parts:l.parts},n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`)})));
     const zf=await zp;
     zones=zf.map(f=>({geometry:f.geometry,z:ZNORM[C.key](f.properties||{})})).filter(x=>x.z&&x.geometry).sort((u,v)=>(v.z.blue?1:0)-(u.z.blue?1:0));
     LAYERS.forEach((l,i)=>{
       const feats=res[i];feats.forEach(f=>{f.properties=NORM[C.key](f.properties||{});f.properties.k=l.key;f.properties.lname=l.name});
       l.count=feats.reduce((s,f)=>s+(Number(f.properties.n)||0),0);
-      const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false}});
-      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;openFieldPopup(f.properties,e.latlng)})});
+      l.len=feats.reduce((s,f)=>s+(Number(f.properties.len)||0),0);
+      const pt=(r,o)=>(f,ll)=>L.circleMarker(ll,{renderer,radius:r,...o});
+      const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false},pointToLayer:pt(5,{interactive:false,stroke:false,fill:true,fillColor:'#fff',fillOpacity:.95})});
+      const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},pointToLayer:pt(3.6,{stroke:false,fill:true,fillColor:l.color,fillOpacity:1}),onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;openFieldPopup(f.properties,e.latlng)})});
       groups[l.key]=L.layerGroup([halo,main]);
       if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.stand||0));if(C.stand){dataStand=C.stand;updAttr()}if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt-'+C.key);if(st)st.textContent=', letzte Änderung am '+dataStand}}
       if(l.on)groups[l.key].addTo(map);
@@ -727,14 +745,16 @@ async function init(){
     const zLbls=zones.map(z=>L.marker(labelPoint(z.geometry),{interactive:false,keyboard:false,icon:L.divIcon({className:'zlbl',html:`<span>${esc(z.z.name)}</span>`,iconSize:null})}));
     groups.zonen=L.layerGroup([zPolys,...zLbls]);
     buildLayerList();
-    setStatus(C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
+    setStatus(LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
-  }catch(e){setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true)}
+  }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true)}
 }
+const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):Math.round(m/1000).toLocaleString('de-CH');
+const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
-  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:fmt(l.count)})),...(nz?[{key:'zonen',name:'Parkkartenzonen',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 Zone':nz+' Zonen'}]:[])];
+  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Parkkartenzonen',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 Zone':nz+' Zonen'}]:[])];
   setTimeout(updSetBtn);
   $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
 }
@@ -765,6 +785,7 @@ function show(name){
 const toggle=n=>show(openCard===n?null:n);
 $('cityBtn').onclick=()=>toggle('city');$('discBtn').onclick=()=>toggle('disc');$('discBtnM').onclick=()=>toggle('disc');$('setBtn').onclick=()=>toggle('set');$('kafiBtn').onclick=()=>toggle('kafi');
 document.querySelectorAll('.card [data-close]').forEach(b=>b.onclick=()=>show(null));
+{const n=document.querySelector('.cnotice');if(n){const x=document.createElement('button');x.className='nx';x.type='button';x.setAttribute('aria-label','Hinweis schliessen');x.textContent='×';x.onclick=()=>n.remove();n.appendChild(x)}}
 /* ---------- Kafi: kurzer Herzschlag und einmalige Sprechblase ---------- */
 const beat=el=>{el.classList.remove('beat');void el.offsetWidth;el.classList.add('beat');el.addEventListener('animationend',()=>el.classList.remove('beat'),{once:true})};
 let tipDone=false;try{tipDone=localStorage.getItem('bz-kafi-tip')==='1'}catch(e){}
@@ -773,7 +794,7 @@ let tipTimer=null;
 function hideTip(){$('kafiTip').hidden=true;clearTimeout(tipTimer)}
 function kafiTip(delay){
   if(tipDone)return;
-  setTimeout(()=>{if(tipDone||openCard||scrollY>innerHeight*.4)return;tipSeen();$('kafiTip').hidden=false;beat($('kafiBtn'));tipTimer=setTimeout(hideTip,15000)},delay||0);
+  setTimeout(()=>{if(tipDone||openCard||scrollY>innerHeight*.4)return;tipSeen();$('kafiTip').hidden=false;beat($('kafiBtn'));tipTimer=setTimeout(hideTip,isMobile()?8000:15000)},delay||0);
 }
 $('kafiTipX').onclick=hideTip;
 $('kafiTipGo').onclick=()=>{hideTip();show('kafi')};
