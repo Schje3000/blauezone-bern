@@ -216,6 +216,7 @@ def info_html(key):
 <ul class="links">{others}<li><a class="alt" href="/">Alle Städte</a></li></ul>
 
 <p class="srcnote">Quellen: {c["source"]} (live abgefragt), Signalisationsverordnung (SSV) Art. 48 und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt {n}.</p>
+<div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>Hat dir die Karte geholfen?</h2><p>Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a></div></div></div>
 <div class="sheetfoot"><button type="button" data-legal="impressum">Impressum</button><button type="button" data-legal="datenschutz">Datenschutz</button><button type="button" data-legal="haftung">Haftung und Quellen</button><span>Kein Angebot der Stadt {n}</span></div>
 </div>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
