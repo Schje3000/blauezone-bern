@@ -514,6 +514,7 @@ const tidy=t=>t?String(t).replace(/(\d{2}):(\d{2})/g,'$1.$2').replace(/\s*-\s*/g
 const NORM={
   bern:p=>({n:p.Anzahl_parkfelder,typ:({'P blau (APK)':'Blaue Zone mit Anwohnerparkkarte','P weiss (APK)':'Weisse Zone mit Anwohnerparkkarte'})[p.Art_beschrieb]||p.Art_beschrieb||'Parkfeld',bem:p.Bemerkung,stand:p.Letzte_Aenderung,numm:p.Art_beschrieb==='nummeriert',ungenau:/ungenau/i.test(p.Lage_beschrieb||'')}),
   stgallen:p=>({n:p.anzahl_pp,typ:p.markierungsart||'Parkfeld'}),
+  biel:p=>{const m=String(p.stand||'').match(/(\d+)\.(\d+)\.(\d{4})/);return{n:p.n,typ:p.farbe==='blau'?'Blaue Zone':'Weiss markiert',stand:m?Date.UTC(+m[3],m[2]-1,+m[1]):0}},
   zuerich:p=>{const line=p.laenge!==undefined&&p.art===undefined;const t0=p.art||p.typ||'Parkfeld';const t=({'Parkscheibe':'Weiss mit Parkscheibe','Standard':'Gebührenpflichtig'})[t0]||t0;return{n:line?0:1,len:line?Math.round(p.laenge||0):0,typ:t,maxdauer:p.parkdauer||null,bez:p.bezeichnung||'',stand:p.stand?Date.parse(p.stand):0}},
   luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
 };
@@ -523,6 +524,11 @@ const ZNORM={
 };
 const wfsCache={};
 async function loadLayer(src,onPage){
+  if(src.type==='geojson'){
+    wfsCache[src.url]=wfsCache[src.url]||fetch(src.url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>j.features||[]);
+    const f=(await wfsCache[src.url]).filter(x=>!src.filter||src.filter.vals.includes((x.properties||{})[src.filter.prop]));
+    onPage&&onPage(f.length);return f;
+  }
   if(src.type==='wfs'){
     const parts=await Promise.all(src.parts.map(async pt=>{
       wfsCache[pt.typename]=wfsCache[pt.typename]||fetch(`${src.url}?service=WFS&version=1.1.0&request=GetFeature&outputFormat=application/vnd.geo%2Bjson&srsName=EPSG:4326&typename=${pt.typename}`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>j.features||[]);
@@ -641,7 +647,7 @@ function setStatus(txt,err){$('statusText').textContent=txt;$('status').classLis
 async function init(){
   try{
     const zp=C.zones?loadLayer(C.zones).catch(()=>[]):Promise.resolve([]);
-    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where,parts:l.parts},n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`)})));
+    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where,parts:l.parts,filter:l.filter},n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`)})));
     const zf=await zp;
     zones=zf.map(f=>({geometry:f.geometry,z:ZNORM[C.key](f.properties||{})})).filter(x=>x.z&&x.geometry).sort((u,v)=>(v.z.blue?1:0)-(u.z.blue?1:0));
     LAYERS.forEach((l,i)=>{
@@ -659,7 +665,7 @@ async function init(){
     const zLbls=zones.map(z=>L.marker(labelPoint(z.geometry),{interactive:false,keyboard:false,icon:L.divIcon({className:'zlbl',html:`<span>${esc(z.z.name)}</span>`,iconSize:null})}));
     groups.zonen=L.layerGroup([zPolys,...zLbls]);
     buildLayerList();
-    setStatus(LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
+    setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true)}

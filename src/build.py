@@ -96,6 +96,22 @@ CITY_CONF["zuerich"] = {
     "ogdesc": "Wo darf ich in Zürich mit Parkscheibe parkieren und wie lange? Karte der blauen Zone mit Parkscheiben-Rechner.",
 }
 
+CITY_CONF["biel"] = {
+    "key": "biel", "name": "Biel/Bienne", "center": [47.1368, 7.2468], "zoom": 15,
+    "hidden": True,  # erst sichtbar schalten, wenn die erste Datenkopie geprüft ist
+    "source": "Geodaten Stadt Biel",
+    "blueSub": "Mo bis Sa, 8 bis 19 Uhr · mit Sektorkarte der Stadt länger",
+    "src": {"type": "geojson", "url": "/data/biel.geojson"},
+    "zones": None,
+    "layers": [
+        {"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": True, "filter": {"prop": "farbe", "vals": ["blau"]}},
+        {"key": "weiss", "name": "Weiss markiert", "color": "#8a97a6", "on": False, "filter": {"prop": "farbe", "vals": ["weiss"]}},
+    ],
+    "title": "Blaue Zone Biel/Bienne: Karte aller blauen Parkfelder",
+    "desc": "Interaktive Karte aller blauen Parkfelder in Biel/Bienne, mit Adresssuche und Parkscheiben-Rechner. Daten der Stadt Biel, monatlich aktualisiert.",
+    "ogdesc": "Wo darf ich in Biel/Bienne mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Parkscheiben-Rechner.",
+}
+
 LEGAL = """<div class="modal" id="legalModal">
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Impressum und Datenschutz">
     <div class="cardhead" style="align-items:center">
@@ -171,6 +187,15 @@ INFO["zuerich"] = {
     "extra": '<h2>Anwohnerparkkarten in Zürich</h2>\n<p>Mit einer Anwohnerparkkarte der Stadt Zürich darfst du in der blauen Zone deines Postleitzahlkreises unbeschränkt parkieren. Eine Karte gibt keinen Anspruch auf einen Parkplatz. Ab Januar 2027 gelten neue Preise und Regeln. Bedingungen und Preise legt die Stadt fest:</p>\n<ul><li><a href="https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkbewilligungen/anwohnerparkkarte.html" target="_blank" rel="noopener">Anwohnerparkkarte, Stadt Zürich</a></li></ul>\n<p>Die Karte zeigt einzeln markierte Felder als Punkt und lange blaue Parkstreifen als Linie, weil die Stadt sie so erfasst. Massgebend ist die Signalisation vor Ort.</p>',
     "karten": "",
     "laenger": "Mit einer Anwohnerparkkarte der Stadt Zürich für deinen Postleitzahlkreis oder mit einer Tagesbewilligung der Stadt. Sonst bleiben gebührenpflichtige Felder oder ein Parkhaus.",
+}
+
+INFO["biel"] = {
+    "felder": "rund 1 600", "zonen": "Mo bis Sa", "zonen_txt": "8 bis 19 Uhr gilt die blaue Zone",
+    "zones": [], "zone_intro": "", "sunday": "",
+    "live_txt": "aus den Geodaten der Stadt, monatlich aktualisiert",
+    "extra": '<h2>Sektorkarten in Biel/Bienne</h2>\n<p>Die blaue Zone in Biel/Bienne gilt laut Parkierungsverordnung der Stadt von Montag bis Samstag, 8 bis 19 Uhr. Wer im Quartier wohnt, kann mit der Sektorkarte der Stadt länger parkieren. Bedingungen und Preise legt die Stadt fest.</p>\n<p>Die Karte übernimmt die Daten der Stadt einmal pro Monat. Neuere Änderungen fehlen bis zur nächsten Aktualisierung. Massgebend ist die Signalisation vor Ort.</p>',
+    "karten": "",
+    "laenger": "Mit einer Sektorkarte der Stadt Biel für dein Quartier. Sonst bleiben gebührenpflichtige Felder oder ein Parkhaus.",
 }
 
 
@@ -262,6 +287,8 @@ def city_page(key):
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}
         d["where"] = l.get("where", "1=1")
+        if "filter" in l:
+            d["filter"] = l["filter"]
         if "parts" in l:
             d["parts"] = l["parts"]
         layers.append(d)
