@@ -134,7 +134,7 @@ def info_html(key):
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     return f"""<section class="info" id="info" aria-labelledby="infoH1">
 <div class="in">
-<button class="sheethead" id="sheetHead" type="button" aria-controls="info" aria-expanded="false"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt" data-closed="Infos zur blauen Zone in {n}">Infos zur blauen Zone in {n}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button>
+<button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Zurück zur Karte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
 <h1 id="infoH1">Blaue Zone {n}: Karte aller blauen Parkfelder</h1>
 <p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt {n}, live aus den Geodaten der Stadt. Tippe auf ein Feld für Adresse, Parkkartenzone und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
 <div class="stats">

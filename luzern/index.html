@@ -26,7 +26,7 @@
 @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
 /* VOICE: sachlich wie ein Strassensignal. IDEA: die blaue Parkscheibe. PICTURE: die Karte selbst, vollflächig.
    COLOUR and TYPE: Blau C, Weiss, Gelb für den Kafi; Barlow. LAYOUT: schwebende Pillen über der Karte, Karten mit Sprechblasen-Spitze. */
-:root{--peek:72px;--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
+:root{--peek:0px;--blue:#0a7cff;--ink-blue:#0068e0;--blue-l:#e6f0ff;--ink:#17202b;--mute:#5b6878;--line:#dde3ea;--card:#f4f6f9;--shadow:0 8px 28px rgba(0,0,0,.25);--yellow:#ffdd00;--red:#e5383b}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -292,6 +292,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <div class="legal">
   <span id="attr"><span class="amore">Karte </span>© swisstopo · Geodaten Stadt Luzern</span>
 </div>
+<button class="infobtn" id="infoBtn" type="button" aria-controls="info"><span>Infos zur blauen Zone<span class="hidem"> in Luzern</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <style>
 .modal{position:fixed;inset:0;z-index:2000;background:rgba(10,18,28,.55);display:none;place-items:center;padding:16px}
@@ -311,12 +312,13 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 </style>
 
 <style>
-.info{position:relative;z-index:1500;width:min(980px,calc(100% - 32px));margin:calc(100vh - var(--peek)) auto 0;margin-top:calc(100dvh - var(--peek));background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);padding:0 24px 40px}
-.sheethead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--peek);margin:0 0 18px;padding:0;border:0;background:none;color:var(--ink-blue);font-weight:600;font-size:17px;cursor:grab;touch-action:pan-y}
+.info{position:relative;z-index:1500;width:min(980px,calc(100% - 32px));margin:100vh auto 0;margin-top:100dvh;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);padding:0 24px 40px}
+.sheethead{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:72px;margin:0 0 18px;padding:0;border:0;background:none;color:var(--ink-blue);font-weight:600;font-size:17px;cursor:grab;touch-action:pan-y}
 .sheethead .bar{width:48px;height:5px;border-radius:3px;background:#c8d0da}
 .sheethead .lbl{display:flex;align-items:center;gap:8px}
 .sheethead svg{transition:transform .25s}
-.sheethead.up svg{transform:rotate(180deg)}
+.infobtn{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
+.infobtn:hover{background:#0058c0}
 .sheethead:hover .bar{background:var(--ink-blue)}
 .sheetfoot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 .sheetfoot button{border:0;background:none;padding:6px 0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
@@ -355,6 +357,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 @media (max-width:760px){
   .info{width:100%;padding:0 18px 40px;border-radius:24px 24px 0 0}
   .sheethead{font-size:16px;margin-bottom:12px}
+  .infobtn{bottom:calc(var(--peek) + 86px);height:40px;font-size:14px;padding:0 15px}
   .stats{grid-template-columns:1fr;gap:8px}
   .stats div{display:flex;align-items:baseline;gap:10px;padding:12px 16px}
   .stats b{font-size:28px}
@@ -364,7 +367,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 </style>
 <section class="info" id="info" aria-labelledby="infoH1">
 <div class="in">
-<button class="sheethead" id="sheetHead" type="button" aria-controls="info" aria-expanded="false"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt" data-closed="Infos zur blauen Zone in Luzern">Infos zur blauen Zone in Luzern</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button>
+<button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Zurück zur Karte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
 <h1 id="infoH1">Blaue Zone Luzern: Karte aller blauen Parkfelder</h1>
 <p class="lead2">Die Karte oben zeigt alle blau markierten Parkfelder der Stadt Luzern, live aus den Geodaten der Stadt. Tippe auf ein Feld für Adresse, Parkkartenzone und Route. Mit „Wie lange darf ich parkieren?“ rechnest du aus, bis wann deine Parkscheibe gilt.</p>
 <div class="stats">
@@ -692,7 +695,7 @@ const zlZoom=()=>map.getContainer().classList.toggle('hidezl',map.getZoom()<13);
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const sheetOpen=()=>scrollY>innerHeight*.4;
 function sheetTo(open){show(null);scrollTo({top:open?$('info').offsetTop:0,behavior:smooth()})}
-$('sheetHead').onclick=()=>sheetTo(!sheetOpen());
+$('sheetHead').onclick=()=>sheetTo(false);$('infoBtn').onclick=()=>sheetTo(true);
 /* Zone aus dem Infoteil auf der Karte zeigen */
 let zHi=null,zPop=null;
 function focusZone(name){
@@ -706,7 +709,7 @@ function focusZone(name){
 }
 document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>focusZone(b.dataset.zone));
 map.on('popupclose',e=>{if(zHi&&e.popup===zPop){map.removeLayer(zHi);zHi=null;zPop=null}});
-function sheetLbl(){const o=sheetOpen();$('sheetHead').classList.toggle('up',o);$('shTxt').textContent=o?'Zurück zur Karte':$('shTxt').dataset.closed;$('sheetHead').setAttribute('aria-expanded',String(o))}
+function sheetLbl(){const o=sheetOpen();$('infoBtn').setAttribute('aria-expanded',String(o))}
 addEventListener('scroll',sheetLbl,{passive:true});sheetLbl();
 /* Wischen auf der Blattkante: hoch öffnet, runter schliesst */
 let ty=null;$('sheetHead').addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
