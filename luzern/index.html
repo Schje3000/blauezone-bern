@@ -363,7 +363,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .sheethead .bar{display:none}
 .sheethead .lbl{display:flex;align-items:center;gap:8px}
 .sheethead svg{transition:transform .25s}
-.infobtn{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
+.infobtn{position:fixed;left:50%;bottom:calc(var(--peek) + 51px);transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
 .infobtn:hover{background:#0058c0}
 .sheethead:hover .bar{background:var(--ink-blue)}
 .sheetfoot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
@@ -404,7 +404,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 @media (max-width:760px){
   .info{padding:0 18px 40px}
   .sheethead{font-size:16px;margin-bottom:12px}
-  .infobtn{bottom:calc(var(--peek) + 86px);height:40px;font-size:14px;padding:0 15px}
+  .infobtn{bottom:calc(var(--peek) + 48px);height:40px;font-size:14px;padding:0 15px}
   .stats{grid-template-columns:1fr;gap:8px}
   .stats div{display:flex;align-items:baseline;gap:10px;padding:12px 16px}
   .stats b{font-size:28px}
@@ -530,7 +530,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .legal{right:14px;bottom:10px;padding:2px 10px;font-size:11px;max-width:calc(100% - 100px)}
   #attr{flex-basis:100%;text-align:center;font-size:10.5px;line-height:1.25;white-space:normal;color:#56616e}
   .amore{display:none}
-  .card,#searchCard,#setCard,#kafiCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
+  .card,#searchCard,#setCard,#kafiCard,#cityCard,#discCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
   .card .tip{display:none}
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
   .answer .big{font-size:40px}
@@ -564,7 +564,7 @@ try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
 const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView(C.center,C.zoom);
-const renderer=L.canvas({padding:.3});
+const renderer=L.canvas({padding:.3,tolerance:isMobile()?14:3}); /* grössere Trefferfläche auf dem Handy */
 map.createPane('zonen').style.zIndex=350;
 const zoneRenderer=L.canvas({pane:'zonen',padding:.3});
 /* Beschriftungspunkt einer Zone: Mitte der grössten Fläche, sonst ein Punkt im Innern */
