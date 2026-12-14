@@ -5,6 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from i18n import LANGS, PREFIX, HTMLLANG, OGLOCALE, LANGNAME, CITYNAME, APP, HOME, U
 from i18n_cities import CONF_TR, CITY_NOTE, CITY_BADGE, INFO_TR
 from i18n_legal import legal
+from garages import garages_conf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -357,6 +358,7 @@ def city_page(key, lang):
             d["parts"] = l["parts"]
         layers.append(d)
     conf["layers"] = layers
+    conf["garages"] = garages_conf(key, lang)
     if key == "bern":  # Bern hat je Art einen eigenen Layer
         conf["src"] = dict(c["src"])
         conf["src"]["url"] = conf["src"]["url"].rsplit("/", 1)[0]

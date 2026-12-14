@@ -90,6 +90,8 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .search:focus-within{background:#eef3f9}
 .search input{border:0;outline:0;background:transparent;font-size:17px;width:100%}
 .divider{width:1px;height:28px;background:var(--line);flex:none}
+.locin{width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;flex:none;margin-left:-4px;cursor:pointer}
+.locin:hover{background:var(--blue-l)}
 .discbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-size:17px;font-weight:600;white-space:nowrap}
 .discbtn[aria-expanded="true"]{background:var(--ink-blue);color:#fff}
 .discbtn.m{display:none}
@@ -125,6 +127,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <input id="q" type="search" placeholder="Dove vuoi parcheggiare?" aria-label="Cerca un indirizzo a San Gallo" autocomplete="off" enterkeyhint="search">
       <ul class="sugg" id="sugg" role="listbox"></ul>
     </label>
+    <button class="locin" id="loc" type="button" aria-label="La mia posizione" title="La mia posizione"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg></button>
     <div class="divider" aria-hidden="true"></div>
     <button class="discbtn d" id="discBtn" aria-expanded="false" aria-controls="discCard">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -142,13 +145,11 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .ctrls{position:fixed;top:72px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:10px}
 .zoom{display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-.zoom button,.locbtn{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
+.zoom button{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
 .zoom hr{margin:0;border:0;height:1px;background:var(--line)}
-.locbtn{border-radius:14px;box-shadow:var(--shadow)}
 </style>
 <div class="ctrls">
   <div class="zoom"><button id="zin" aria-label="Ingrandisci">+</button><hr><button id="zout" aria-label="Riduci">−</button></div>
-  <button class="locbtn" id="loc" aria-label="La mia posizione"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg></button>
 </div>
 
 <style>
@@ -258,8 +259,18 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .setbtn{position:fixed;left:16px;bottom:calc(var(--peek) + 44px);z-index:1000;height:56px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
 .setbtn[aria-expanded="true"]{background:var(--blue-l)}
 .setbtn{padding:0 18px 0 8px}
-.sbthumb{position:relative;width:40px;height:40px;border-radius:50%;flex:none;background:#c9d1da center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.sbthumb svg{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--ink-blue);box-shadow:0 0 0 2px #fff}
+.sbicon{width:40px;height:40px;border-radius:50%;flex:none;background:#eef1f4;display:grid;place-items:center}
+.psq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#44505e;color:#fff;font:700 16px/1 "Barlow Semi Condensed",sans-serif;flex:none}
+.sw.psq{width:20px;height:20px;font-size:14px;border-radius:5px}
+.seth{margin-top:18px}
+.layers .live{font-size:11px;font-weight:700;color:#1d7a3a;background:#e3f4e8;border-radius:999px;padding:1px 7px;margin-left:4px}
+.gar{background:none;border:0}
+.gar span{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#8a95a3;color:#fff;font:700 15px/1 "Barlow Semi Condensed",sans-serif;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+.gar.small span{width:16px;height:16px;font-size:11px;border-radius:4px}
+.pop.k-park{--pc:#44505e;--pt:#eef1f4;--pd:#2c3742}
+.pop.k-park.g-ok .prule{background:#e3f4e8;color:#14532d}
+.pop.k-park.g-mid .prule{background:#fdf3d8;color:#6b4a00}
+.pop.k-park.g-full .prule{background:#fbe4e4;color:#7f1d1d}
 .sbtxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.1}
 .sbbase{font-size:15px;font-weight:600}
 .sbsw{display:flex;gap:4px}.sbsw:empty{display:none}
@@ -278,17 +289,19 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 </style>
 <button class="setbtn" id="setBtn" aria-expanded="false" aria-controls="setCard">
-  <span class="sbthumb" id="sbThumb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
-  <span class="sbtxt lbltxt"><span class="sbbase" id="sbBase">Mappa e livelli</span><span class="sbsw" id="sbSw"></span></span>
+  <span class="sbicon" aria-hidden="true"><span class="psq">P</span></span>
+  <span class="sbtxt lbltxt"><span class="sbbase">Altre opzioni di parcheggio</span><span class="sbsw" id="sbSw"></span></span>
   <span class="sbcount" id="sbCount" aria-hidden="true"></span>
 </button>
-<section class="card" id="setCard" aria-label="Mappa e livelli">
+<section class="card" id="setCard" aria-label="Altre opzioni di parcheggio">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Mappa di base</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="cardhead"><h2>Altre opzioni di parcheggio</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="layers" id="layersMore" style="margin-top:8px"></div>
+  <h2 class="seth">Zona blu</h2>
+  <div class="layers" id="layers"></div>
+  <h2 class="seth">Mappa di base</h2>
   <div class="bases" id="bases"></div>
-  <h2>Livelli</h2>
-  <div class="layers" id="layers" style="margin-top:6px"></div>
 </section>
 
 <style>
@@ -480,7 +493,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>Questo sito non usa cookie e non salva dati personali. Nel tuo browser restano salvati solo la mappa di base scelta e l’ultima città visitata (localStorage).</p>
       <p><b>Statistica delle visite:</b> Per una statistica approssimativa delle pagine viste usiamo GoatCounter (goatcounter.com). Secondo il fornitore, GoatCounter non usa cookie e non salva in modo permanente dati personali. Vengono rilevati la pagina visitata, la pagina di provenienza, il browser, il sistema operativo, la dimensione dello schermo e il paese, senza riferimento a una persona.</p>
       <p><b>Hosting:</b> Il sito è ospitato da Netlify, Inc. negli Stati Uniti. Netlify registra dati tecnici di accesso come indirizzo IP, ora e browser per fornire e proteggere il sito. Secondo le proprie indicazioni Netlify è certificata secondo lo Swiss-U.S. Data Privacy Framework. Dal 15 settembre 2024 il Consiglio federale riconosce un livello adeguato di protezione dei dati per le aziende statunitensi certificate.</p>
-      <p><b>Mappe e dati:</b> Al caricamento il tuo browser ottiene i posteggi direttamente dalla città interessata (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch o ogd.stadt-zuerich.ch) e le mappe di base da swisstopo (wmts.geo.admin.ch). I dati di Bienne sono salvati come copia su blauezonen.ch. Per la ricerca di indirizzi e l’indirizzo nel popup, il testo inserito o il punto cliccato viene trasmesso a geo.admin.ch, l’infrastruttura federale dei geodati. Questi servizi in Svizzera vedono il tuo indirizzo IP.</p>
+      <p><b>Mappe e dati:</b> Al caricamento il tuo browser ottiene i posteggi direttamente dalla città interessata (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch, ogd.stadt-zuerich.ch o www.pls-zh.ch) e le mappe di base da swisstopo (wmts.geo.admin.ch). I dati di Bienne sono salvati come copia su blauezonen.ch. Per la ricerca di indirizzi e l’indirizzo nel popup, il testo inserito o il punto cliccato viene trasmesso a geo.admin.ch, l’infrastruttura federale dei geodati. Questi servizi in Svizzera vedono il tuo indirizzo IP.</p>
       <p><b>Inoltri:</b> Google Maps (percorso) o la pagina di donazione di TWINT o Buy Me a Coffee si aprono solo se li tocchi. Lì valgono le loro norme sulla protezione dei dati.</p>
       <p>La tua posizione è usata solo nel tuo browser e non viene trasmessa. Domande: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
@@ -493,6 +506,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Zurigo:</b> Geodati Città di Zurigo, servizio traffico (posteggi pubblici DAV), consultati in diretta a ogni visita. Uso libero.</p>
       <p><b>San Gallo:</b> Città di San Gallo, open data (posteggi e superfici di parcheggio), stato dei dati 5.7.2023, consultati a ogni visita. Uso libero con indicazione della fonte.</p>
       <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
+      <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. L’occupazione indicata può differire dalla situazione sul posto.</p>
       <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48 e allegato 3.</p>
       <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>
     </div>
@@ -507,7 +521,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .pill{width:100%;padding:5px}
   .logo{width:40px;height:40px}
   .citybtn{height:44px;font-size:16px;gap:6px;padding:0 6px 0 2px}
-  .search{width:auto;flex:1;height:44px;padding:0 10px}
+  .search{width:auto;flex:1;min-width:0;height:44px;padding:0 8px}
+  .search>svg{display:none}
+  .locin{width:40px;height:40px;margin-left:-2px}
   .search input{font-size:16px}
   .divider,.discbtn.d{display:none}
   .discbtn.m{display:flex;height:44px;font-size:16px;padding:0 16px;box-shadow:var(--shadow);background:#fff}
@@ -517,10 +533,10 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .langsw{top:var(--lstop,21px);right:12px}
   .langsw summary{height:44px;border-radius:999px;padding:0 10px 0 12px;gap:4px}
   .top .pill{width:calc(100% - 66px)}
-  .zoom{display:none}
+  .zoom,.ctrls{display:none}
   .setbtn{left:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
-  .sbthumb{width:46px;height:46px}
-  .sbthumb svg{display:none}
+  .sbicon{width:46px;height:46px;background:none}
+  .sbicon .psq{width:30px;height:30px;font-size:20px;border-radius:8px}
   .sbcount{display:flex;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink-blue);color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
   .sbcount:empty{display:none}
   .coffee{right:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
@@ -556,7 +572,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 if(isMobile())$('q').placeholder='Indirizzo';
-const C={"key": "stgallen", "name": "San Gallo", "qname": "St. Gallen", "center": [47.4245, 9.3767], "zoom": 15, "source": "Dati Città di San Gallo", "src": {"type": "ods", "url": "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/ppv-parkflaeche"}, "zones": null, "order": {"url": "https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkzonen.html", "by": "Città di San Gallo", "label": "Autorizzazione EBZ ↗"}, "stand": "5.7.2023", "blueSub": "lun a sab, dalle 8 alle 19 · di notte senza autorizzazione solo 1 volta a settimana", "night": "Nella zona blu estesa di San Gallo puoi parcheggiare di notte (dalle 19 alle 8) senza autorizzazione solo una volta per settimana.", "layers": [{"key": "blau", "name": "Zona blu estesa", "color": "#0a7cff", "on": true, "where": "markierungsart=\"Erweiterte Blaue Zone\""}, {"key": "weiss", "name": "Zona bianca", "color": "#8a97a6", "on": false, "where": "markierungsart=\"Weisse Zone (nicht bewirtschaftet)\""}, {"key": "paid", "name": "Bianco con parchimetro", "color": "#e07a1f", "on": false, "where": "markierungsart=\"Weiss (bewirtschaftet)\""}]};
+const C={"key": "stgallen", "name": "San Gallo", "qname": "St. Gallen", "center": [47.4245, 9.3767], "zoom": 15, "source": "Dati Città di San Gallo", "src": {"type": "ods", "url": "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/ppv-parkflaeche"}, "zones": null, "order": {"url": "https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkzonen.html", "by": "Città di San Gallo", "label": "Autorizzazione EBZ ↗"}, "stand": "5.7.2023", "blueSub": "lun a sab, dalle 8 alle 19 · di notte senza autorizzazione solo 1 volta a settimana", "night": "Nella zona blu estesa di San Gallo puoi parcheggiare di notte (dalle 19 alle 8) senza autorizzazione solo una volta per settimana.", "layers": [{"key": "blau", "name": "Zona blu estesa", "color": "#0a7cff", "on": true, "where": "markierungsart=\"Erweiterte Blaue Zone\""}, {"key": "weiss", "name": "Zona bianca", "color": "#8a97a6", "on": false, "where": "markierungsart=\"Weisse Zone (nicht bewirtschaftet)\""}, {"key": "paid", "name": "Bianco con parchimetro", "color": "#e07a1f", "on": false, "where": "markierungsart=\"Weiss (bewirtschaftet)\""}], "garages": {"type": "stgallen", "live": true, "url": "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/freie-parkplatze-in-der-stadt-stgallen-pls/records?limit=100"}};
 const CITIES=[{"key": "bern", "name": "Berna", "live": true, "short": "Live", "note": "Posteggi blu e zone di parcheggio", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Lucerna", "live": true, "short": "Live", "note": "Posteggi blu e zone di parcheggio", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zurigo", "live": true, "short": "Live", "note": "Posteggi e strisce blu", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "San Gallo", "live": true, "short": "Live", "note": "Zona blu estesa", "badge": "Dati 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Bienne", "live": true, "short": "Live", "note": "Posteggi blu, aggiornati ogni mese", "badge": "Mensile", "center": [47.1368, 7.2468]}];
 const LP='/it';
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
@@ -598,15 +614,12 @@ const TZ=15,TX=Math.floor((C.center[1]+180)/360*2**TZ),TY=Math.floor((1-Math.log
 $('bases').innerHTML=BASES.map(b=>`<button data-k="${b.key}" aria-pressed="false"><img alt="" loading="lazy" src="${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}">${esc(b.name)}</button>`).join('');
 $('bases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setBase(b.dataset.k);try{localStorage.setItem('bz-karte',b.dataset.k)}catch(err){}});
 function updSetBtn(){
-  const b=BASES.find(x=>x.key===baseKey)||BASES[0];
-  $('sbThumb').style.backgroundImage=`url("${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}")`;
-  $('sbBase').textContent=b.name;
   let on=[];
-  try{on=LAYERS.filter(l=>groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
-  if(groups.zonen&&map.hasLayer(groups.zonen))on.push({n:'Zone di parcheggio',c:'background:rgba(77,123,255,.3);box-shadow:inset 0 0 0 1.5px #2f5bff'});
+  try{on=LAYERS.filter(l=>l.key!=='blau'&&groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
   $('sbSw').innerHTML=on.map(o=>`<i style="${o.c}" title="${esc(o.n)}"></i>`).join('');
-  $('sbCount').textContent=on.length?String(on.length):'';
-  $('setBtn').setAttribute('aria-label',`Mappa e livelli. Sfondo: ${b.name}${on.length?'. Livelli: '+on.map(o=>o.n).join(', '):''}`);
+  $('sbCount').textContent=on.length?String(on.length):''; /* Parkhäuser sind Standard und zählen nicht mit */
+  if(groups.park&&map.hasLayer(groups.park))on.unshift({n:'Autosili'});
+  $('setBtn').setAttribute('aria-label',`Altre opzioni di parcheggio${on.length?'. Visibili: '+on.map(o=>o.n).join(', '):''}`);
 }
 setBase(baseKey);
 $('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();
@@ -745,6 +758,69 @@ function openFieldPopup(p,ll){
   kafiTip(1800);
 }
 
+/* ---------- Parkhäuser ---------- */
+const G=C.garages;let garages=[],garAt=0;
+const hhmm=d=>d?d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';
+async function loadGarages(){
+  if(!G)return[];
+  const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+  if(G.type==='bern'){
+    const j=await J(G.url+'/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson');
+    return(j.features||[]).map(f=>{const p=f.properties,m=String(p.Beschrieb||'').match(/(\d+:\d+)\s*$/);const free=p.Divattr3===null||p.Divattr3===''?null:+p.Divattr3;
+      return{n:p.Punktname,a:[p.Strasse,p.Hausnummer].filter(Boolean).join(' '),ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],cap:+p.Divattr2||null,free:isNaN(free)?null:free,t:m?m[1]:'',url:p.Url2||p.URL||p.Url1,hours:p.Divattr4}});
+  }
+  if(G.type==='luzern'){
+    const j=await J(G.url+'/query?where=1%3D1&outFields=NAME,ADRESSE,PP_ZAHL,OEFFNUNGSZEITEN,LINK_WEBSEITE,PA_TYP_TEXT&returnGeometry=true&outSR=4326&f=geojson');
+    return(j.features||[]).map(f=>{const p=f.properties;return{n:p.NAME,a:p.ADRESSE,ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],cap:p.PP_ZAHL,free:null,url:p.LINK_WEBSEITE,hours:p.OEFFNUNGSZEITEN,kind:/tief/i.test(p.PA_TYP_TEXT||'')?'Autosilo sotterraneo':''}});
+  }
+  if(G.type==='stgallen'){
+    const j=await J(G.url);
+    return(j.results||[]).filter(p=>p.koordinaten).map(p=>({n:p.ph_name,a:'',ll:[p.koordinaten.lat,p.koordinaten.lon],cap:p.anzahl_parkplatze,free:p.ph_status_code===1?p.frei:null,closed:p.ph_status_code!==1,t:p.letzte_aktualisierung?hhmm(new Date(p.letzte_aktualisierung)):''}));
+  }
+  if(G.type==='zuerich'){
+    const live={};
+    try{const x=new DOMParser().parseFromString(await fetch(G.url).then(r=>r.text()),'text/xml');
+      x.querySelectorAll('item').forEach(i=>{const id=((i.querySelector('link')||{}).textContent||'').match(/pid=(\w+)/);const d=((i.querySelector('description')||{}).textContent||'').match(/^\s*(\w+)\s*\/\s*(\d+)/);if(id)live[id[1]]=d?{st:d[1],free:+d[2]}:null});
+    }catch(e){}
+    const t=hhmm(new Date());
+    return G.list.map(g=>{const l=live[g.id];return{n:g.n,a:g.a,ll:g.ll,cap:null,free:l&&l.st==='open'?l.free:null,closed:!!(l&&l.st!=='open'),t:l?t:'',kind:/^Parkplatz/.test(g.n)?'Parcheggio all’aperto':''}});
+  }
+  return G.list.map(g=>({n:g.n,a:g.a,ll:g.ll,cap:g.cap,free:null,kind:g.out?'Parcheggio all’aperto':''}));
+}
+function garLevel(g){if(g.closed)return'full';if(g.free==null)return'';const r=g.cap?g.free/g.cap:null;return(r!=null?r<.05:g.free<10)||g.free<=3?'full':(r!=null?r<.15:g.free<40)?'mid':'ok'}
+function garHours(h){
+  if(!h)return'';if(/7\s*\/\s*24|24\s*h|0?0[:.]00\s*-\s*24[:.]00/i.test(h))return'aperto 24 ore su 24';
+  const m=String(h).match(/(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})/);if(!m)return'';
+  const a=+m[1]+(m[2]==='00'?'':'.'+m[2]),b=+m[3]+(m[4]==='00'?'':'.'+m[4]);return `aperto dalle ${a} alle ${b}`;
+}
+function garPopupHtml(g){
+  const lv=garLevel(g),ll=g.ll[0].toFixed(6)+','+g.ll[1].toFixed(6);
+  let head,sub;
+  if(g.closed){head='Chiuso';sub='Attualmente chiuso secondo il sistema di guida.'}
+  else if(g.free!=null){head=(g.free===1?'1 posto libero':fmt(g.free)+' posti liberi');sub=[g.cap?'su '+fmt(g.cap):'',g.t?'stato '+g.t:'live'].filter(Boolean).join(' · ')}
+  else if(G.live){head=g.cap?fmt(g.cap)+' posti':'Occupazione sconosciuta';sub='Dati in tempo reale al momento non disponibili'}
+  else{head=g.cap?fmt(g.cap)+' posti':'Occupazione sconosciuta';sub='Nessuna occupazione in tempo reale'}
+  const meta=[garHours(g.hours),G.stand?'stato '+G.stand:''].filter(Boolean).join(' · ');
+  const web=g.url&&/^https?:/.test(g.url)?`<a class="pbtn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">Sito web ↗</a>`:'';
+  return `<div class="pop k-park${lv?' g-'+lv:''}"><span class="ppill">${esc(g.kind||'Autosilo')}</span><h3>${esc(g.n)}</h3>${g.a?`<div class="psub">${esc(g.a)}</div>`:''}<div class="prule"><b>${esc(head)}</b><span>${esc(sub)}</span></div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Percorso in Google Maps</a>${web}</div></div>`;
+}
+const garIcon=()=>L.divIcon({className:'gar'+(map.getZoom()<15?' small':''),html:'<span>P</span>',iconSize:null});
+async function initGarages(){
+  if(!G)return;
+  try{garages=await loadGarages();garAt=Date.now()}catch(e){console.error(e);garages=[]}
+  if(!garages.length)return;
+  const ms=garages.map((g,i)=>L.marker(g.ll,{icon:garIcon(),keyboard:true,title:g.n,alt:'Autosilo '+g.n,riseOnHover:true}).on('click',async e=>{
+    L.DomEvent.stopPropagation(e);
+    const pop=L.popup(popOpts()).setLatLng(g.ll).setContent(garPopupHtml(g)).openOn(map);
+    if(G.live&&Date.now()-garAt>120000){try{const fresh=await loadGarages();garAt=Date.now();fresh.forEach((f,k)=>Object.assign(garages[k]||{},f));if(map.hasLayer(pop))pop.setContent(garPopupHtml(garages[i]))}catch(err){}}
+  }));
+  groups.park=L.layerGroup(ms);
+  let on=true;try{on=localStorage.getItem('bz-park')!=='0'}catch(e){}
+  if(on)groups.park.addTo(map);
+  let sm=map.getZoom()<15;map.on('zoomend',()=>{const s2=map.getZoom()<15;if(s2!==sm){sm=s2;ms.forEach(m=>m.setIcon(garIcon()))}});
+  buildLayerList();
+}
+
 /* ---------- Laden ---------- */
 function setStatus(txt,err){$('statusText').textContent=txt;$('status').classList.toggle('err',!!err)}
 async function init(){
@@ -768,6 +844,7 @@ async function init(){
     const zLbls=zones.map(z=>L.marker(labelPoint(z.geometry),{interactive:false,keyboard:false,icon:L.divIcon({className:'zlbl',html:`<span>${esc(z.z.name)}</span>`,iconSize:null})}));
     groups.zonen=L.layerGroup([zPolys,...zLbls]);
     buildLayerList();
+    initGarages();
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} posteggi blu, stato ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} posteggi blu + ${km(LAYERS[0].len)} km di strisce, in diretta`:C.stand?`${fmt(LAYERS[0].count)} posteggi blu, stato ${C.stand}`:`${fmt(LAYERS[0].count)} posteggi blu, in diretta da ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
@@ -777,11 +854,16 @@ const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):M
 const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
-  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zone di parcheggio',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 zona':nz+' zone'}]:[])];
+  const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
+  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live">live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
+  const park=G&&garages.length?[{key:'park',name:'Autosili',p:1,live:G.live&&garages.some(g=>g.free!=null),on:map.hasLayer(groups.park),count:fmt(garages.length)}]:[];
+  const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
+  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zone di parcheggio',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zona':nz+' zone'}]:[])];
   setTimeout(updSetBtn);
-  $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
+  $('layersMore').innerHTML=more.map(row).join('');
+  $('layers').innerHTML=bl.map(row).join('');
 }
-$('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn()});
+['layers','layersMore'].forEach(id=>$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);if(k==='park')try{localStorage.setItem('bz-park',e.target.checked?'1':'0')}catch(err){}updSetBtn()}));
 
 /* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
 const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard'),city:$('cityCard')};
@@ -841,7 +923,7 @@ $('sheetHead').onclick=()=>sheetTo(false);$('infoBtn').onclick=()=>sheetTo(true)
 let zHi=null,zPop=null;
 function focusZone(name){
   const fs=zones.filter(z=>z.z.name===name);if(!fs.length)return;
-  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#layers input[data-k=zonen]');if(cb)cb.checked=true;updSetBtn()}
+  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#setCard input[data-k=zonen]');if(cb)cb.checked=true;updSetBtn()}
   if(zHi)map.removeLayer(zHi);map.closePopup();
   zHi=L.geoJSON(fs.map(f=>({type:'Feature',geometry:f.geometry,properties:{}})),{renderer:zoneRenderer,interactive:false,style:{color:'#ffcc00',weight:5,opacity:1,fillColor:'#ffdd00',fillOpacity:.28}}).addTo(map);
   sheetTo(false);

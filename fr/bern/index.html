@@ -90,6 +90,8 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .search:focus-within{background:#eef3f9}
 .search input{border:0;outline:0;background:transparent;font-size:17px;width:100%}
 .divider{width:1px;height:28px;background:var(--line);flex:none}
+.locin{width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;flex:none;margin-left:-4px;cursor:pointer}
+.locin:hover{background:var(--blue-l)}
 .discbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-size:17px;font-weight:600;white-space:nowrap}
 .discbtn[aria-expanded="true"]{background:var(--ink-blue);color:#fff}
 .discbtn.m{display:none}
@@ -125,6 +127,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <input id="q" type="search" placeholder="Où voulez-vous stationner ?" aria-label="Chercher une adresse à Berne" autocomplete="off" enterkeyhint="search">
       <ul class="sugg" id="sugg" role="listbox"></ul>
     </label>
+    <button class="locin" id="loc" type="button" aria-label="Ma position" title="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg></button>
     <div class="divider" aria-hidden="true"></div>
     <button class="discbtn d" id="discBtn" aria-expanded="false" aria-controls="discCard">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -142,13 +145,11 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <style>
 .ctrls{position:fixed;top:72px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:10px}
 .zoom{display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-.zoom button,.locbtn{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
+.zoom button{width:48px;height:48px;border:0;background:#fff;font-size:24px;display:grid;place-items:center}
 .zoom hr{margin:0;border:0;height:1px;background:var(--line)}
-.locbtn{border-radius:14px;box-shadow:var(--shadow)}
 </style>
 <div class="ctrls">
   <div class="zoom"><button id="zin" aria-label="Zoom avant">+</button><hr><button id="zout" aria-label="Zoom arrière">−</button></div>
-  <button class="locbtn" id="loc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0068e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg></button>
 </div>
 
 <style>
@@ -258,8 +259,18 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .setbtn{position:fixed;left:16px;bottom:calc(var(--peek) + 44px);z-index:1000;height:56px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
 .setbtn[aria-expanded="true"]{background:var(--blue-l)}
 .setbtn{padding:0 18px 0 8px}
-.sbthumb{position:relative;width:40px;height:40px;border-radius:50%;flex:none;background:#c9d1da center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.sbthumb svg{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--ink-blue);box-shadow:0 0 0 2px #fff}
+.sbicon{width:40px;height:40px;border-radius:50%;flex:none;background:#eef1f4;display:grid;place-items:center}
+.psq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#44505e;color:#fff;font:700 16px/1 "Barlow Semi Condensed",sans-serif;flex:none}
+.sw.psq{width:20px;height:20px;font-size:14px;border-radius:5px}
+.seth{margin-top:18px}
+.layers .live{font-size:11px;font-weight:700;color:#1d7a3a;background:#e3f4e8;border-radius:999px;padding:1px 7px;margin-left:4px}
+.gar{background:none;border:0}
+.gar span{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#8a95a3;color:#fff;font:700 15px/1 "Barlow Semi Condensed",sans-serif;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+.gar.small span{width:16px;height:16px;font-size:11px;border-radius:4px}
+.pop.k-park{--pc:#44505e;--pt:#eef1f4;--pd:#2c3742}
+.pop.k-park.g-ok .prule{background:#e3f4e8;color:#14532d}
+.pop.k-park.g-mid .prule{background:#fdf3d8;color:#6b4a00}
+.pop.k-park.g-full .prule{background:#fbe4e4;color:#7f1d1d}
 .sbtxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.1}
 .sbbase{font-size:15px;font-weight:600}
 .sbsw{display:flex;gap:4px}.sbsw:empty{display:none}
@@ -278,17 +289,19 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 </style>
 <button class="setbtn" id="setBtn" aria-expanded="false" aria-controls="setCard">
-  <span class="sbthumb" id="sbThumb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
-  <span class="sbtxt lbltxt"><span class="sbbase" id="sbBase">Carte et calques</span><span class="sbsw" id="sbSw"></span></span>
+  <span class="sbicon" aria-hidden="true"><span class="psq">P</span></span>
+  <span class="sbtxt lbltxt"><span class="sbbase">Autres options de stationnement</span><span class="sbsw" id="sbSw"></span></span>
   <span class="sbcount" id="sbCount" aria-hidden="true"></span>
 </button>
-<section class="card" id="setCard" aria-label="Carte et calques">
+<section class="card" id="setCard" aria-label="Autres options de stationnement">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Fond de carte</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="cardhead"><h2>Autres options de stationnement</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="layers" id="layersMore" style="margin-top:8px"></div>
+  <h2 class="seth">Zone bleue</h2>
+  <div class="layers" id="layers"></div>
+  <h2 class="seth">Fond de carte</h2>
   <div class="bases" id="bases"></div>
-  <h2>Calques</h2>
-  <div class="layers" id="layers" style="margin-top:6px"></div>
 </section>
 
 <style>
@@ -444,7 +457,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <h2>Zones de stationnement à Berne</h2>
 <p>Les zones de stationnement de Berne portent le nom de leur code postal. Les géodonnées de la ville contiennent ces zones :</p>
 <ul class="zchips"><li><button type="button" data-zone="3000" aria-label="Afficher la zone 3000 sur la carte">3000</button></li><li><button type="button" data-zone="3003" aria-label="Afficher la zone 3003 sur la carte">3003</button></li><li><button type="button" data-zone="3004" aria-label="Afficher la zone 3004 sur la carte">3004</button></li><li><button type="button" data-zone="3004/1" aria-label="Afficher la zone 3004/1 sur la carte">3004/1</button></li><li><button type="button" data-zone="3004/2" aria-label="Afficher la zone 3004/2 sur la carte">3004/2</button></li><li><button type="button" data-zone="3004/3" aria-label="Afficher la zone 3004/3 sur la carte">3004/3</button></li><li><button type="button" data-zone="3005" aria-label="Afficher la zone 3005 sur la carte">3005</button></li><li><button type="button" data-zone="3006" aria-label="Afficher la zone 3006 sur la carte">3006</button></li><li><button type="button" data-zone="3006/1" aria-label="Afficher la zone 3006/1 sur la carte">3006/1</button></li><li><button type="button" data-zone="3006/2" aria-label="Afficher la zone 3006/2 sur la carte">3006/2</button></li><li><button type="button" data-zone="3006/3" aria-label="Afficher la zone 3006/3 sur la carte">3006/3</button></li><li><button type="button" data-zone="3006/4" aria-label="Afficher la zone 3006/4 sur la carte">3006/4</button></li><li><button type="button" data-zone="3006/5" aria-label="Afficher la zone 3006/5 sur la carte">3006/5</button></li><li><button type="button" data-zone="3006/6" aria-label="Afficher la zone 3006/6 sur la carte">3006/6</button></li><li><button type="button" data-zone="3007/1" aria-label="Afficher la zone 3007/1 sur la carte">3007/1</button></li><li><button type="button" data-zone="3007/2" aria-label="Afficher la zone 3007/2 sur la carte">3007/2</button></li><li><button type="button" data-zone="3007/3" aria-label="Afficher la zone 3007/3 sur la carte">3007/3</button></li><li><button type="button" data-zone="3007/4" aria-label="Afficher la zone 3007/4 sur la carte">3007/4</button></li><li><button type="button" data-zone="3008/1" aria-label="Afficher la zone 3008/1 sur la carte">3008/1</button></li><li><button type="button" data-zone="3008/2" aria-label="Afficher la zone 3008/2 sur la carte">3008/2</button></li><li><button type="button" data-zone="3008/3" aria-label="Afficher la zone 3008/3 sur la carte">3008/3</button></li><li><button type="button" data-zone="3011" aria-label="Afficher la zone 3011 sur la carte">3011</button></li><li><button type="button" data-zone="3012" aria-label="Afficher la zone 3012 sur la carte">3012</button></li><li><button type="button" data-zone="3013" aria-label="Afficher la zone 3013 sur la carte">3013</button></li><li><button type="button" data-zone="3014" aria-label="Afficher la zone 3014 sur la carte">3014</button></li><li><button type="button" data-zone="3014/1" aria-label="Afficher la zone 3014/1 sur la carte">3014/1</button></li><li><button type="button" data-zone="3018" aria-label="Afficher la zone 3018 sur la carte">3018</button></li><li><button type="button" data-zone="3018/11" aria-label="Afficher la zone 3018/11 sur la carte">3018/11</button></li><li><button type="button" data-zone="3027" aria-label="Afficher la zone 3027 sur la carte">3027</button></li><li><button type="button" data-zone="3027/2" aria-label="Afficher la zone 3027/2 sur la carte">3027/2</button></li><li><button type="button" data-zone="3027/3" aria-label="Afficher la zone 3027/3 sur la carte">3027/3</button></li></ul>
-<p>Touchez une zone pour la voir sur la carte. Sous « Carte et calques », vous affichez toutes les zones, et lors d’une recherche d’adresse, la carte indique dans quelle zone se trouve le lieu.</p>
+<p>Touchez une zone pour la voir sur la carte. Sous « Autres options de stationnement », vous affichez toutes les zones, et lors d’une recherche d’adresse, la carte indique dans quelle zone se trouve le lieu.</p>
 
 <h2>Questions fréquentes</h2>
 <div class="faq">
@@ -484,7 +497,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>Ce site ne place pas de cookies et n’enregistre lui-même aucune donnée personnelle. Seuls le fond de carte choisi et la dernière ville consultée restent enregistrés dans votre navigateur (localStorage).</p>
       <p><b>Statistique de visites :</b> Pour une statistique sommaire des pages vues, nous utilisons GoatCounter (goatcounter.com). Selon le fournisseur, GoatCounter ne place pas de cookies et n’enregistre pas durablement de données personnelles. Sont enregistrés la page consultée, la page de provenance, le navigateur, le système d’exploitation, la taille d’écran et le pays, sans lien avec une personne.</p>
       <p><b>Hébergement :</b> Le site est hébergé par Netlify, Inc. aux États-Unis. Netlify enregistre des données techniques d’accès comme l’adresse IP, l’heure et le navigateur afin de livrer et de protéger le site. Selon ses propres indications, Netlify est certifié selon le Swiss-U.S. Data Privacy Framework. Depuis le 15 septembre 2024, le Conseil fédéral reconnaît un niveau de protection adéquat pour les entreprises américaines certifiées.</p>
-      <p><b>Cartes et données :</b> Au chargement, votre navigateur obtient les places directement auprès de la ville concernée (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch ou ogd.stadt-zuerich.ch) et les fonds de carte auprès de swisstopo (wmts.geo.admin.ch). Les données de Bienne sont stockées en copie sur blauezonen.ch. Pour la recherche d’adresse et l’adresse dans la fenêtre d’information, votre saisie ou le point cliqué est transmis à geo.admin.ch, l’infrastructure fédérale de géodonnées. Ces services en Suisse voient votre adresse IP.</p>
+      <p><b>Cartes et données :</b> Au chargement, votre navigateur obtient les places directement auprès de la ville concernée (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch, ogd.stadt-zuerich.ch ou www.pls-zh.ch) et les fonds de carte auprès de swisstopo (wmts.geo.admin.ch). Les données de Bienne sont stockées en copie sur blauezonen.ch. Pour la recherche d’adresse et l’adresse dans la fenêtre d’information, votre saisie ou le point cliqué est transmis à geo.admin.ch, l’infrastructure fédérale de géodonnées. Ces services en Suisse voient votre adresse IP.</p>
       <p><b>Redirections :</b> Google Maps (itinéraire) ou la page de don de TWINT ou Buy Me a Coffee ne s’ouvrent que si vous les touchez. Leurs règles de protection des données s’y appliquent.</p>
       <p>Votre position n’est utilisée que dans votre navigateur et n’est pas transmise. Questions : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
@@ -497,6 +510,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Zurich :</b> Géodonnées Ville de Zurich, service de la circulation (places publiques DAV), consultées en direct à chaque visite. Utilisation libre.</p>
       <p><b>Saint-Gall :</b> Ville de Saint-Gall, Open Data (places et surfaces de stationnement), état des données 5.7.2023, consultées à chaque visite. Utilisation libre avec indication de la source.</p>
       <p><b>Bienne :</b> Géodonnées Ville de Bienne, infrastructures et mobilité (places de stationnement publiques), reprises une fois par mois et stockées sur blauezonen.ch. Utilisation avec indication de la source.</p>
+      <p><b>Parkings :</b> Berne : géodonnées Ville de Berne (parkings avec places libres). Zurich : système de guidage de la Ville de Zurich (pls-zh.ch), emplacements attribués via la recherche d’adresse de geo.admin.ch. Saint-Gall : Ville de Saint-Gall, Open Data (places libres, PLS), licence CC BY-NC, usage non commercial uniquement. Lucerne : géodonnées Ville de Lucerne (parkings publics), sans occupation. Bienne : géodonnées Ville de Bienne (parkings), état 12.05.2025, sans occupation. L’occupation affichée peut différer de la situation sur place.</p>
       <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48 et annexe 3.</p>
       <p>Police : Barlow (SIL Open Font License). Bibliothèque cartographique : Leaflet (licence BSD).</p>
     </div>
@@ -511,7 +525,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .pill{width:100%;padding:5px}
   .logo{width:40px;height:40px}
   .citybtn{height:44px;font-size:16px;gap:6px;padding:0 6px 0 2px}
-  .search{width:auto;flex:1;height:44px;padding:0 10px}
+  .search{width:auto;flex:1;min-width:0;height:44px;padding:0 8px}
+  .search>svg{display:none}
+  .locin{width:40px;height:40px;margin-left:-2px}
   .search input{font-size:16px}
   .divider,.discbtn.d{display:none}
   .discbtn.m{display:flex;height:44px;font-size:16px;padding:0 16px;box-shadow:var(--shadow);background:#fff}
@@ -521,10 +537,10 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .langsw{top:var(--lstop,21px);right:12px}
   .langsw summary{height:44px;border-radius:999px;padding:0 10px 0 12px;gap:4px}
   .top .pill{width:calc(100% - 66px)}
-  .zoom{display:none}
+  .zoom,.ctrls{display:none}
   .setbtn{left:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
-  .sbthumb{width:46px;height:46px}
-  .sbthumb svg{display:none}
+  .sbicon{width:46px;height:46px;background:none}
+  .sbicon .psq{width:30px;height:30px;font-size:20px;border-radius:8px}
   .sbcount{display:flex;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink-blue);color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
   .sbcount:empty{display:none}
   .coffee{right:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
@@ -560,7 +576,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 if(isMobile())$('q').placeholder='Adresse';
-const C={"key": "bern", "name": "Berne", "qname": "Bern", "center": [46.948, 7.447], "zoom": 15, "source": "Géodonnées Ville de Berne", "src": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer", "fields": "Objectid,Art_beschrieb,Anzahl_parkfelder,Lage_beschrieb,Bemerkung,Letzte_Aenderung", "oid": "Objectid"}, "zones": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkkartenzonen/MapServer/1", "fields": "Objectid,PKZ_name,Info_beschrieb", "oid": "Objectid"}, "order": {"url": "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/sue/polizeiinspektorat/orts-und-gewerbepolizei/parkkarten", "by": "Inspection de police de la ville de Berne"}, "stand": null, "blueSub": null, "night": null, "layers": [{"key": "blau", "name": "Zone bleue", "color": "#0a7cff", "on": true, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12"}, {"key": "weiss", "name": "Blanc avec carte de résident", "color": "#8a97a6", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/13"}, {"key": "kurz", "name": "Blanc courte durée", "color": "#7a5bc7", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/14"}, {"key": "paid", "name": "Payant", "color": "#e07a1f", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/11"}]};
+const C={"key": "bern", "name": "Berne", "qname": "Bern", "center": [46.948, 7.447], "zoom": 15, "source": "Géodonnées Ville de Berne", "src": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer", "fields": "Objectid,Art_beschrieb,Anzahl_parkfelder,Lage_beschrieb,Bemerkung,Letzte_Aenderung", "oid": "Objectid"}, "zones": {"url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkkartenzonen/MapServer/1", "fields": "Objectid,PKZ_name,Info_beschrieb", "oid": "Objectid"}, "order": {"url": "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/sue/polizeiinspektorat/orts-und-gewerbepolizei/parkkarten", "by": "Inspection de police de la ville de Berne"}, "stand": null, "blueSub": null, "night": null, "layers": [{"key": "blau", "name": "Zone bleue", "color": "#0a7cff", "on": true, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/12"}, {"key": "weiss", "name": "Blanc avec carte de résident", "color": "#8a97a6", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/13"}, {"key": "kurz", "name": "Blanc courte durée", "color": "#7a5bc7", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/14"}, {"key": "paid", "name": "Payant", "color": "#e07a1f", "on": false, "where": "1=1", "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkplaetze_oeffentlich/MapServer/11"}], "garages": {"type": "bern", "live": true, "url": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkhaeuser/MapServer/0"}};
 const CITIES=[{"key": "bern", "name": "Berne", "live": true, "short": "Live", "note": "Places bleues et zones de stationnement", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Lucerne", "live": true, "short": "Live", "note": "Places bleues et zones de stationnement", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zurich", "live": true, "short": "Live", "note": "Places et bandes bleues", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "Saint-Gall", "live": true, "short": "Live", "note": "Zone bleue étendue", "badge": "Données 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Bienne", "live": true, "short": "Live", "note": "Places bleues, mises à jour chaque mois", "badge": "Mensuel", "center": [47.1368, 7.2468]}];
 const LP='/fr';
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
@@ -602,15 +618,12 @@ const TZ=15,TX=Math.floor((C.center[1]+180)/360*2**TZ),TY=Math.floor((1-Math.log
 $('bases').innerHTML=BASES.map(b=>`<button data-k="${b.key}" aria-pressed="false"><img alt="" loading="lazy" src="${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}">${esc(b.name)}</button>`).join('');
 $('bases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setBase(b.dataset.k);try{localStorage.setItem('bz-karte',b.dataset.k)}catch(err){}});
 function updSetBtn(){
-  const b=BASES.find(x=>x.key===baseKey)||BASES[0];
-  $('sbThumb').style.backgroundImage=`url("${b.url.replace('{z}',TZ).replace('{x}',TX).replace('{y}',TY)}")`;
-  $('sbBase').textContent=b.name;
   let on=[];
-  try{on=LAYERS.filter(l=>groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
-  if(groups.zonen&&map.hasLayer(groups.zonen))on.push({n:'Zones de stationnement',c:'background:rgba(77,123,255,.3);box-shadow:inset 0 0 0 1.5px #2f5bff'});
+  try{on=LAYERS.filter(l=>l.key!=='blau'&&groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
   $('sbSw').innerHTML=on.map(o=>`<i style="${o.c}" title="${esc(o.n)}"></i>`).join('');
-  $('sbCount').textContent=on.length?String(on.length):'';
-  $('setBtn').setAttribute('aria-label',`Carte et calques. Fond : ${b.name}${on.length?'. Calques : '+on.map(o=>o.n).join(', '):''}`);
+  $('sbCount').textContent=on.length?String(on.length):''; /* Parkhäuser sind Standard und zählen nicht mit */
+  if(groups.park&&map.hasLayer(groups.park))on.unshift({n:'Parkings'});
+  $('setBtn').setAttribute('aria-label',`Autres options de stationnement${on.length?'. Affiché : '+on.map(o=>o.n).join(', '):''}`);
 }
 setBase(baseKey);
 $('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();
@@ -749,6 +762,69 @@ function openFieldPopup(p,ll){
   kafiTip(1800);
 }
 
+/* ---------- Parkhäuser ---------- */
+const G=C.garages;let garages=[],garAt=0;
+const hhmm=d=>d?d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';
+async function loadGarages(){
+  if(!G)return[];
+  const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+  if(G.type==='bern'){
+    const j=await J(G.url+'/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson');
+    return(j.features||[]).map(f=>{const p=f.properties,m=String(p.Beschrieb||'').match(/(\d+:\d+)\s*$/);const free=p.Divattr3===null||p.Divattr3===''?null:+p.Divattr3;
+      return{n:p.Punktname,a:[p.Strasse,p.Hausnummer].filter(Boolean).join(' '),ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],cap:+p.Divattr2||null,free:isNaN(free)?null:free,t:m?m[1]:'',url:p.Url2||p.URL||p.Url1,hours:p.Divattr4}});
+  }
+  if(G.type==='luzern'){
+    const j=await J(G.url+'/query?where=1%3D1&outFields=NAME,ADRESSE,PP_ZAHL,OEFFNUNGSZEITEN,LINK_WEBSEITE,PA_TYP_TEXT&returnGeometry=true&outSR=4326&f=geojson');
+    return(j.features||[]).map(f=>{const p=f.properties;return{n:p.NAME,a:p.ADRESSE,ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],cap:p.PP_ZAHL,free:null,url:p.LINK_WEBSEITE,hours:p.OEFFNUNGSZEITEN,kind:/tief/i.test(p.PA_TYP_TEXT||'')?'Parking souterrain':''}});
+  }
+  if(G.type==='stgallen'){
+    const j=await J(G.url);
+    return(j.results||[]).filter(p=>p.koordinaten).map(p=>({n:p.ph_name,a:'',ll:[p.koordinaten.lat,p.koordinaten.lon],cap:p.anzahl_parkplatze,free:p.ph_status_code===1?p.frei:null,closed:p.ph_status_code!==1,t:p.letzte_aktualisierung?hhmm(new Date(p.letzte_aktualisierung)):''}));
+  }
+  if(G.type==='zuerich'){
+    const live={};
+    try{const x=new DOMParser().parseFromString(await fetch(G.url).then(r=>r.text()),'text/xml');
+      x.querySelectorAll('item').forEach(i=>{const id=((i.querySelector('link')||{}).textContent||'').match(/pid=(\w+)/);const d=((i.querySelector('description')||{}).textContent||'').match(/^\s*(\w+)\s*\/\s*(\d+)/);if(id)live[id[1]]=d?{st:d[1],free:+d[2]}:null});
+    }catch(e){}
+    const t=hhmm(new Date());
+    return G.list.map(g=>{const l=live[g.id];return{n:g.n,a:g.a,ll:g.ll,cap:null,free:l&&l.st==='open'?l.free:null,closed:!!(l&&l.st!=='open'),t:l?t:'',kind:/^Parkplatz/.test(g.n)?'Parking extérieur':''}});
+  }
+  return G.list.map(g=>({n:g.n,a:g.a,ll:g.ll,cap:g.cap,free:null,kind:g.out?'Parking extérieur':''}));
+}
+function garLevel(g){if(g.closed)return'full';if(g.free==null)return'';const r=g.cap?g.free/g.cap:null;return(r!=null?r<.05:g.free<10)||g.free<=3?'full':(r!=null?r<.15:g.free<40)?'mid':'ok'}
+function garHours(h){
+  if(!h)return'';if(/7\s*\/\s*24|24\s*h|0?0[:.]00\s*-\s*24[:.]00/i.test(h))return'ouvert 24 h sur 24';
+  const m=String(h).match(/(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})/);if(!m)return'';
+  const a=+m[1]+(m[2]==='00'?'':'.'+m[2]),b=+m[3]+(m[4]==='00'?'':'.'+m[4]);return `ouvert de ${a} h à ${b} h`;
+}
+function garPopupHtml(g){
+  const lv=garLevel(g),ll=g.ll[0].toFixed(6)+','+g.ll[1].toFixed(6);
+  let head,sub;
+  if(g.closed){head='Fermé';sub='Actuellement fermé selon le système de guidage.'}
+  else if(g.free!=null){head=(g.free===1?'1 place libre':fmt(g.free)+' places libres');sub=[g.cap?'sur '+fmt(g.cap):'',g.t?'état '+g.t+' h':'live'].filter(Boolean).join(' · ')}
+  else if(G.live){head=g.cap?fmt(g.cap)+' places':'Occupation inconnue';sub='Données en direct momentanément indisponibles'}
+  else{head=g.cap?fmt(g.cap)+' places':'Occupation inconnue';sub='Pas d’occupation en direct'}
+  const meta=[garHours(g.hours),G.stand?'état '+G.stand:''].filter(Boolean).join(' · ');
+  const web=g.url&&/^https?:/.test(g.url)?`<a class="pbtn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">Site web ↗</a>`:'';
+  return `<div class="pop k-park${lv?' g-'+lv:''}"><span class="ppill">${esc(g.kind||'Parking')}</span><h3>${esc(g.n)}</h3>${g.a?`<div class="psub">${esc(g.a)}</div>`:''}<div class="prule"><b>${esc(head)}</b><span>${esc(sub)}</span></div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Itinéraire dans Google Maps</a>${web}</div></div>`;
+}
+const garIcon=()=>L.divIcon({className:'gar'+(map.getZoom()<15?' small':''),html:'<span>P</span>',iconSize:null});
+async function initGarages(){
+  if(!G)return;
+  try{garages=await loadGarages();garAt=Date.now()}catch(e){console.error(e);garages=[]}
+  if(!garages.length)return;
+  const ms=garages.map((g,i)=>L.marker(g.ll,{icon:garIcon(),keyboard:true,title:g.n,alt:'Parking '+g.n,riseOnHover:true}).on('click',async e=>{
+    L.DomEvent.stopPropagation(e);
+    const pop=L.popup(popOpts()).setLatLng(g.ll).setContent(garPopupHtml(g)).openOn(map);
+    if(G.live&&Date.now()-garAt>120000){try{const fresh=await loadGarages();garAt=Date.now();fresh.forEach((f,k)=>Object.assign(garages[k]||{},f));if(map.hasLayer(pop))pop.setContent(garPopupHtml(garages[i]))}catch(err){}}
+  }));
+  groups.park=L.layerGroup(ms);
+  let on=true;try{on=localStorage.getItem('bz-park')!=='0'}catch(e){}
+  if(on)groups.park.addTo(map);
+  let sm=map.getZoom()<15;map.on('zoomend',()=>{const s2=map.getZoom()<15;if(s2!==sm){sm=s2;ms.forEach(m=>m.setIcon(garIcon()))}});
+  buildLayerList();
+}
+
 /* ---------- Laden ---------- */
 function setStatus(txt,err){$('statusText').textContent=txt;$('status').classList.toggle('err',!!err)}
 async function init(){
@@ -772,6 +848,7 @@ async function init(){
     const zLbls=zones.map(z=>L.marker(labelPoint(z.geometry),{interactive:false,keyboard:false,icon:L.divIcon({className:'zlbl',html:`<span>${esc(z.z.name)}</span>`,iconSize:null})}));
     groups.zonen=L.layerGroup([zPolys,...zLbls]);
     buildLayerList();
+    initGarages();
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} places bleues, état ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} places bleues + ${km(LAYERS[0].len)} km de bandes, en direct`:C.stand?`${fmt(LAYERS[0].count)} places bleues, état ${C.stand}`:`${fmt(LAYERS[0].count)} places bleues, en direct de ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
@@ -781,11 +858,16 @@ const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):M
 const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
-  const items=[...LAYERS.map(l=>({key:l.key,name:l.name,sw:`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`,on:l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zones de stationnement',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:false,count:nz===1?'1 zone':nz+' zones'}]:[])];
+  const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
+  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live">en direct</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
+  const park=G&&garages.length?[{key:'park',name:'Parkings',p:1,live:G.live&&garages.some(g=>g.free!=null),on:map.hasLayer(groups.park),count:fmt(garages.length)}]:[];
+  const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
+  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zones de stationnement',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zone':nz+' zones'}]:[])];
   setTimeout(updSetBtn);
-  $('layers').innerHTML=items.map(i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}><span class="sw" style="${i.sw}"></span>${esc(i.name)}<span class="cnt">${esc(i.count)}</span></label>`).join('');
+  $('layersMore').innerHTML=more.map(row).join('');
+  $('layers').innerHTML=bl.map(row).join('');
 }
-$('layers').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn()});
+['layers','layersMore'].forEach(id=>$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);if(k==='park')try{localStorage.setItem('bz-park',e.target.checked?'1':'0')}catch(err){}updSetBtn()}));
 
 /* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
 const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard'),city:$('cityCard')};
@@ -845,7 +927,7 @@ $('sheetHead').onclick=()=>sheetTo(false);$('infoBtn').onclick=()=>sheetTo(true)
 let zHi=null,zPop=null;
 function focusZone(name){
   const fs=zones.filter(z=>z.z.name===name);if(!fs.length)return;
-  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#layers input[data-k=zonen]');if(cb)cb.checked=true;updSetBtn()}
+  if(groups.zonen&&!map.hasLayer(groups.zonen)){groups.zonen.addTo(map);const cb=document.querySelector('#setCard input[data-k=zonen]');if(cb)cb.checked=true;updSetBtn()}
   if(zHi)map.removeLayer(zHi);map.closePopup();
   zHi=L.geoJSON(fs.map(f=>({type:'Feature',geometry:f.geometry,properties:{}})),{renderer:zoneRenderer,interactive:false,style:{color:'#ffcc00',weight:5,opacity:1,fillColor:'#ffdd00',fillOpacity:.28}}).addTo(map);
   sheetTo(false);
