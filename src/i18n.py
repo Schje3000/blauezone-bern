@@ -23,6 +23,7 @@ APP = [
     ("$('q').placeholder='Adresse'", "$('q').placeholder='Adresse'", "$('q').placeholder='Address'", "$('q').placeholder='Indirizzo'"),
     ("Wo willst du parkieren?", "Où voulez-vous stationner ?", "Where do you want to park?", "Dove vuoi parcheggiare?"),
     ("Adresse in {{NAME}} suchen", "Chercher une adresse à {{NAME}}", "Search an address in {{NAME}}", "Cerca un indirizzo a {{NAME}}"),
+    ('<span class="dl">Wie lange darf ich parkieren?</span>', '<span class="dl">Durée de stationnement ?</span>', '<span class="dl">How long can I park?</span>', '<span class="dl">Quanto posso sostare?</span>'),
     ("Wie lange darf ich parkieren?", "Combien de temps puis-je stationner ?", "How long can I park?", "Per quanto posso parcheggiare?"),
     ("Lade Parkfelder der Stadt {{NAME}} …", "Chargement des places de {{NAME}} …", "Loading parking spaces for {{NAME}} …", "Caricamento dei posteggi di {{NAME}} …"),
     ('aria-label="Hineinzoomen"', 'aria-label="Zoom avant"', 'aria-label="Zoom in"', 'aria-label="Ingrandisci"'),

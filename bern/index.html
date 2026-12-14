@@ -95,6 +95,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .discbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blue-l);color:var(--ink-blue);font-size:17px;font-weight:600;white-space:nowrap}
 .discbtn[aria-expanded="true"]{background:var(--ink-blue);color:#fff}
 .discbtn.m{display:none}
+.discbtn .dl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .cnotice{margin:0;display:flex;align-items:flex-start;gap:10px;max-width:min(520px,calc(100vw - 28px));background:#fff;border-radius:14px;padding:9px 14px 9px 10px;box-shadow:var(--shadow);font-size:14px;line-height:1.4;color:var(--ink)}
 .cnotice .nx{margin-left:auto;border:0;background:none;font-size:18px;line-height:1;padding:0 0 0 6px;color:var(--mute);cursor:pointer}
 .cnotice .ex{width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
@@ -136,7 +137,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   </div>
   <button class="discbtn m" id="discBtnM" aria-expanded="false" aria-controls="discCard">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-    Wie lange darf ich parkieren?
+    <span class="dl">Wie lange darf ich parkieren?</span>
   </button>
   
   <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Lade Parkfelder der Stadt Bern …</span></div>
@@ -260,14 +261,17 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .setbtn[aria-expanded="true"]{background:var(--blue-l)}
 .setbtn{padding:0 18px 0 8px}
 .sbicon{width:40px;height:40px;border-radius:50%;flex:none;background:#eef1f4;display:grid;place-items:center}
-.psq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#44505e;color:#fff;font:700 16px/1 "Barlow Semi Condensed",sans-serif;flex:none}
+.psq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#0a4ea8;color:#fff;font:700 16px/1 "Barlow Semi Condensed",sans-serif;flex:none}
 .sw.psq{width:20px;height:20px;font-size:14px;border-radius:5px}
 .seth{margin-top:18px}
 .layers .live{font-size:11px;font-weight:700;color:#1d7a3a;background:#e3f4e8;border-radius:999px;padding:1px 7px;margin-left:4px}
 .gar{background:none;border:0}
-.gar span{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#8a95a3;color:#fff;font:700 15px/1 "Barlow Semi Condensed",sans-serif;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
-.gar.small span{width:16px;height:16px;font-size:11px;border-radius:4px}
-.pop.k-park{--pc:#44505e;--pt:#eef1f4;--pd:#2c3742}
+.gar span{position:relative;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#0a4ea8;color:#fff;font:700 15px/1 "Barlow Semi Condensed",sans-serif;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+.gar.small span{width:17px;height:17px;font-size:12px;border-radius:4px}
+.gar i{position:absolute;top:-5px;right:-5px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.gar.small i{width:8px;height:8px;top:-4px;right:-4px}
+.gar i.ok{background:#1f9d4c}.gar i.mid{background:#f29d0c}.gar i.full{background:#d93025}
+.pop.k-park{--pc:#0a4ea8;--pt:#e6effa;--pd:#0b3a7a}
 .pop.k-park.g-ok .prule{background:#e3f4e8;color:#14532d}
 .pop.k-park.g-mid .prule{background:#fdf3d8;color:#6b4a00}
 .pop.k-park.g-full .prule{background:#fbe4e4;color:#7f1d1d}
@@ -275,7 +279,9 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .sbbase{font-size:15px;font-weight:600}
 .sbsw{display:flex;gap:4px}.sbsw:empty{display:none}
 .sbsw i{width:16px;height:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.sbcount{display:none}
+.sbicon{position:relative}
+.sbcount{position:absolute;top:-5px;right:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--ink-blue);color:#fff;font:700 13px/1 Barlow,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.sbcount.plus{font-size:17px;padding:0 0 1px}
 #setCard{width:360px;bottom:calc(var(--peek) + 112px);left:16px}
 #setCard .tip{top:auto;bottom:-8px;left:30px;border-radius:0 0 3px 0}
 .bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
@@ -289,9 +295,8 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 </style>
 <button class="setbtn" id="setBtn" aria-expanded="false" aria-controls="setCard">
-  <span class="sbicon" aria-hidden="true"><span class="psq">P</span></span>
+  <span class="sbicon" aria-hidden="true"><span class="psq">P</span><span class="sbcount" id="sbCount">+</span></span>
   <span class="sbtxt lbltxt"><span class="sbbase">Weitere Parkmöglichkeiten</span><span class="sbsw" id="sbSw"></span></span>
-  <span class="sbcount" id="sbCount" aria-hidden="true"></span>
 </button>
 <section class="card" id="setCard" aria-label="Weitere Parkmöglichkeiten">
   <div class="tip" aria-hidden="true"></div>
@@ -376,7 +381,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .sheethead .bar{display:none}
 .sheethead .lbl{display:flex;align-items:center;gap:8px}
 .sheethead svg{transition:transform .25s}
-.infobtn{position:fixed;left:50%;bottom:calc(var(--peek) + 51px);transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
+.infobtn{position:fixed;left:50%;bottom:calc(var(--peek) + 44px);transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;height:56px;padding:0 22px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font-weight:600;font-size:16px;box-shadow:var(--shadow);white-space:nowrap;cursor:pointer}
 .infobtn:hover{background:#0058c0}
 .sheethead:hover .bar{background:var(--ink-blue)}
 .sheetfoot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
@@ -417,7 +422,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 @media (max-width:760px){
   .info{padding:0 18px 40px}
   .sheethead{font-size:16px;margin-bottom:12px}
-  .infobtn{bottom:calc(var(--peek) + 48px);height:40px;font-size:14px;padding:0 15px}
+  .infobtn{bottom:calc(var(--peek) + 40px);height:56px;font-size:15px;padding:0 18px}
   .stats{grid-template-columns:1fr;gap:8px}
   .stats div{display:flex;align-items:baseline;gap:10px;padding:12px 16px}
   .stats b{font-size:28px}
@@ -531,15 +536,16 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .discbtn.m[aria-expanded="true"]{background:var(--ink-blue)}
   .chip{font-size:13px}
   .ctrls{top:auto;bottom:calc(var(--peek) + 112px);right:12px}
-  .langsw{top:var(--lstop,21px);right:12px}
+  .langsw{top:78px;right:12px} /* gleiche Zeile wie „Wie lange darf ich parkieren?“ */
   .langsw summary{height:44px;border-radius:999px;padding:0 10px 0 12px;gap:4px}
-  .top .pill{width:calc(100% - 66px)}
+  .top .pill{width:100%}
+  .discbtn.m{max-width:calc(100% - 70px)}
+  @media (max-width:350px){.discbtn.m{padding:0 12px}.discbtn.m .dl{white-space:normal;font-size:14px;line-height:1.15}.infobtn{white-space:normal;line-height:1.15;text-align:center;font-size:14px;padding:0 12px;max-width:calc(100% - 152px)}}
   .zoom,.ctrls{display:none}
   .setbtn{left:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
   .sbicon{width:46px;height:46px;background:none}
   .sbicon .psq{width:30px;height:30px;font-size:20px;border-radius:8px}
-  .sbcount{display:flex;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink-blue);color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
-  .sbcount:empty{display:none}
+  .sbcount{top:-8px;right:-9px;min-width:22px;height:22px}
   .coffee{right:14px;bottom:40px;width:56px;padding:0;justify-content:center;border-radius:50%}
   .coffee .h{background:none}
   .lbltxt,.hidem{display:none}
@@ -618,7 +624,7 @@ function updSetBtn(){
   let on=[];
   try{on=LAYERS.filter(l=>l.key!=='blau'&&groups[l.key]&&map.hasLayer(groups[l.key])).map(l=>({n:l.name,c:`background:${l.color}`}))}catch(e){return} /* vor dem Laden der Ebenen */
   $('sbSw').innerHTML=on.map(o=>`<i style="${o.c}" title="${esc(o.n)}"></i>`).join('');
-  $('sbCount').textContent=on.length?String(on.length):''; /* Parkhäuser sind Standard und zählen nicht mit */
+  $('sbCount').textContent=on.length?String(on.length):'+';$('sbCount').classList.toggle('plus',!on.length); /* Plus lädt zum Öffnen ein, sonst Zahl der eingeblendeten Ebenen */
   if(groups.park&&map.hasLayer(groups.park))on.unshift({n:'Parkhäuser'});
   $('setBtn').setAttribute('aria-label',`Weitere Parkmöglichkeiten${on.length?'. Eingeblendet: '+on.map(o=>o.n).join(', '):''}`);
 }
@@ -805,20 +811,22 @@ function garPopupHtml(g){
   const web=g.url&&/^https?:/.test(g.url)?`<a class="pbtn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">Website ↗</a>`:'';
   return `<div class="pop k-park${lv?' g-'+lv:''}"><span class="ppill">${esc(g.kind||'Parkhaus')}</span><h3>${esc(g.n)}</h3>${g.a?`<div class="psub">${esc(g.a)}</div>`:''}<div class="prule"><b>${esc(head)}</b><span>${esc(sub)}</span></div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a>${web}</div></div>`;
 }
-const garIcon=()=>L.divIcon({className:'gar'+(map.getZoom()<15?' small':''),html:'<span>P</span>',iconSize:null});
+const garIcon=g=>{const lv=garLevel(g);return L.divIcon({className:'gar'+(map.getZoom()<15?' small':''),html:`<span>P${lv?`<i class="${lv}"></i>`:''}</span>`,iconSize:null})};
 async function initGarages(){
   if(!G)return;
   try{garages=await loadGarages();garAt=Date.now()}catch(e){console.error(e);garages=[]}
   if(!garages.length)return;
-  const ms=garages.map((g,i)=>L.marker(g.ll,{icon:garIcon(),keyboard:true,title:g.n,alt:'Parkhaus '+g.n,riseOnHover:true}).on('click',async e=>{
+  const ms=garages.map((g,i)=>L.marker(g.ll,{icon:garIcon(g),keyboard:true,title:g.n,alt:'Parkhaus '+g.n,riseOnHover:true}).on('click',async e=>{
     L.DomEvent.stopPropagation(e);
     const pop=L.popup(popOpts()).setLatLng(g.ll).setContent(garPopupHtml(g)).openOn(map);
-    if(G.live&&Date.now()-garAt>120000){try{const fresh=await loadGarages();garAt=Date.now();fresh.forEach((f,k)=>Object.assign(garages[k]||{},f));if(map.hasLayer(pop))pop.setContent(garPopupHtml(garages[i]))}catch(err){}}
+    if(G.live&&Date.now()-garAt>120000){await refreshGarages();if(map.hasLayer(pop))pop.setContent(garPopupHtml(garages[i]))}
   }));
   groups.park=L.layerGroup(ms);
   let on=true;try{on=localStorage.getItem('bz-park')!=='0'}catch(e){}
   if(on)groups.park.addTo(map);
-  let sm=map.getZoom()<15;map.on('zoomend',()=>{const s2=map.getZoom()<15;if(s2!==sm){sm=s2;ms.forEach(m=>m.setIcon(garIcon()))}});
+  let sm=map.getZoom()<15;map.on('zoomend',()=>{const s2=map.getZoom()<15;if(s2!==sm){sm=s2;ms.forEach((m,k)=>m.setIcon(garIcon(garages[k])))}});
+  async function refreshGarages(){try{const fresh=await loadGarages();garAt=Date.now();fresh.forEach((f,k)=>{if(garages[k]){Object.assign(garages[k],f);ms[k].setIcon(garIcon(garages[k]))}})}catch(err){}}
+  if(G.live)setInterval(()=>{if(document.visibilityState==='visible'&&map.hasLayer(groups.park)&&Date.now()-garAt>110000)refreshGarages()},30000);
   buildLayerList();
 }
 
