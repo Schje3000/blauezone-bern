@@ -6,6 +6,7 @@ from i18n import LANGS, PREFIX, HTMLLANG, OGLOCALE, LANGNAME, CITYNAME, APP, HOM
 from i18n_cities import CONF_TR, CITY_NOTE, CITY_BADGE, INFO_TR
 from i18n_legal import legal
 from garages import garages_conf
+from i18n_zones import Z, ZCITY
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -250,14 +251,15 @@ def zone_html(key, lang):
     n = cname(key, lang); i = info_l(key, lang); u = U[lang]
     if not i["zones"]:
         return ""
-    chips = "".join(f'<li><button type="button" data-zone="{H.escape(z)}" aria-label="{H.escape(u["zone_aria"].format(z=z))}">{H.escape(z)}</button></li>' for z in i["zones"])
+    pages = set(zone_names(key))
+    chips = "".join((f'<li><a href="{PREFIX[lang]}/{key}/{zslug(z)}/">{H.escape(z)}</a></li>' if z in pages else f'<li><button type="button" data-zone="{H.escape(z)}" aria-label="{H.escape(u["zone_aria"].format(z=z))}">{H.escape(z)}</button></li>') for z in i["zones"])
     return f"""<h2>{u["cards_h"].format(n=n)}</h2>
 {i["karten"]}
 
 <h2>{u["zones_h"].format(n=n)}</h2>
 <p>{i["zone_intro"]}</p>
 <ul class="zchips">{chips}</ul>
-<p>{u["zones_tip"]}</p>"""
+<p>{u["zones_tip2"] if pages else u["zones_tip"]}</p>"""
 
 
 def info_html(key, lang):
@@ -359,6 +361,7 @@ def city_page(key, lang):
         layers.append(d)
     conf["layers"] = layers
     conf["garages"] = garages_conf(key, lang)
+    conf["zonePages"] = {n: zslug(n) for n in zone_names(key)}
     if key == "bern":  # Bern hat je Art einen eigenen Layer
         conf["src"] = dict(c["src"])
         conf["src"]["url"] = conf["src"]["url"].rsplit("/", 1)[0]
@@ -381,6 +384,117 @@ def city_page(key, lang):
     out = ROOT / PREFIX[lang].strip("/") / key / "index.html" if lang != "de" else ROOT / key / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(t, encoding="utf-8")
+    return url
+
+
+# ---------- Zonenseiten (/bern/zone-3012/) ----------
+ZDATA = json.loads((ROOT / "data" / "zones.json").read_text(encoding="utf-8"))
+GAR_LIVE = {"bern": "https://map.bern.ch/arcgis/rest/services/Geoportal/Parkhaeuser/MapServer/0"}
+
+
+def zslug(name):
+    return "zone-" + name.lower().replace("/", "-").replace(" ", "-")
+
+
+def zone_names(key):
+    import re
+    nat = lambda n: [int(x) if x.isdigit() else x for x in re.findall(r"\d+|\D+", n)]
+    return sorted((z["name"] for z in ZDATA.get(key, {}).get("zones", [])), key=nat)
+
+
+def nfmt(n, lang):
+    s = f"{n:,}"
+    return s.replace(",", " ") if lang == "fr" else s if lang == "en" else s.replace(",", "’")
+
+
+def zstand(lang):
+    y, m, d = ZDATA["stand"].split("-")
+    return f"{int(d)}.{int(m)}.{y}" if lang != "en" else f"{int(d)}.{int(m)}.{y}"
+
+
+def join_l(items, lang):
+    items = list(items)
+    if len(items) <= 1:
+        return "".join(items)
+    return ", ".join(items[:-1]) + f" {Z[lang]['and']} " + items[-1]
+
+
+def zone_page(key, lang, z):
+    import html as H
+    from urllib.parse import quote
+    t = Z[lang]; u = U[lang]; c = conf_l(key, lang); i = info_l(key, lang); zc = ZCITY[key][lang]
+    n = c["name"]; lp = PREFIX[lang]; name = z["name"]; slug = zslug(name)
+    pkey = f"{key}/{slug}"
+    url = page_url(pkey, lang)
+    blau = z["counts"].get("blau", 0); weiss = z["counts"].get("weiss", 0)
+    qs = [q for q, _ in z["quarters"]]
+    f = dict(z=name, n=n, src=zc["src"], stand=zstand(lang), blau=nfmt(blau, lang), weiss=nfmt(weiss, lang),
+             q=join_l(qs, lang), q2=join_l(qs[:2], lang), order=zc["order"])
+    title = (t["title_blue"] if blau else t["title_white"]).format(**f)
+    desc = (t["desc_blue"] if blau else t["desc_white"]).format(**f)
+    mapurl = f"{lp}/{key}/#zone={quote(name)}"
+    lead = t["lead_blue"].format(wpart=t["wpart"].format(**f) if weiss else "", **f) if blau else t["lead_white"].format(**f)
+    st = [(f["blau"], t["st_blue"])] if blau else []
+    if weiss:
+        st.append((f["weiss"], t["st_white"]))
+    if blau:
+        st.append((t["st_hour"], t["st_hour_txt"]))
+    if len(st) < 3 and qs:
+        st.append((str(len(qs)), t["st_q"] if len(qs) > 1 else t["st_q1"]))
+    stats = "".join(f"<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>" for a, b in st)
+    rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{d}</td></tr>" for a, b, d in u["rows"])
+    names = set(zone_names(key))
+    chip = lambda x: (f'<li><span aria-current="page">{H.escape(x)}</span></li>' if x == name else f'<li><a href="{lp}/{key}/{zslug(x)}/">{H.escape(x)}</a></li>')
+    nb = [x for x in z["nb"] if x in names]
+    gars = [g for g in z["garages"] if g.get("n") and g["d"] <= 1500]
+    live = key in GAR_LIVE
+    gl = "".join(f'<li><span class="p" aria-hidden="true">P</span><div><b>{H.escape(g["n"])}</b><span>{" · ".join(x for x in [t["gar_cap"].format(cap=nfmt(g["cap"], lang)) if g.get("cap") else "", t["gar_d"].format(d=nfmt(g["d"], lang))] if x)}{f"<span data-g=\"{H.escape(g["n"])}\" hidden></span>" if live else ""}</span></div></li>' for g in gars)
+    qa = []
+    if blau:
+        qa.append((t["q_how"].format(**f), t["a_how"].format(**f)))
+    qa.append((t["q_cnt"].format(**f), (t["a_cnt"] if blau else t["a_cnt0"]).format(**f)))
+    if qs:
+        qa.append((t["q_q"].format(**f), t["a_q"].format(**f)))
+    qa.append((t["q_card"].format(**f), t["a_card"].format(**f)))
+    body = f"""<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="{lp}/">{u["brand"]}</a></li><li><a href="{lp}/{key}/">{H.escape(n)}</a></li><li aria-current="page">{H.escape(t["crumb_zone"].format(**f))}</li></ol></nav>
+<h1><span class="eyebrow">{u["brand"]} {H.escape(n)}</span> {H.escape(t["h1"].format(**f))}</h1>
+<p class="lead2">{H.escape(lead)}</p>
+<div class="stats">{stats}</div>
+<p><a class="cta" href="{mapurl}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>{H.escape(t["map_btn"].format(**f))}</a></p>
+{f'<h2>{H.escape(t["where_h"].format(**f))}</h2>{chr(10)}<p>{H.escape(t["where_p"].format(**f))}</p>' if qs else ""}
+{f'<h2>{t["rules_h"]}</h2>{chr(10)}<p>{u["rules_p"]}</p>{chr(10)}<table class="rtab"><thead><tr><th>{u["th"][0]}</th><th>{u["th"][1]}</th><th>{u["th"][2]}</th></tr></thead><tbody>{rows}</tbody></table>{chr(10)}<p>{u["sat_p"]}</p>' if blau else ""}
+{f'<p>{H.escape(t["sunday"].format(**f))}</p>' if z.get("sunday") else ""}
+<h2>{H.escape(t["card_h"].format(**f))}</h2>
+{i["karten"]}
+{f'<h2>{t["gar_h"]}</h2>{chr(10)}<p>{t["gar_p"]}</p>{chr(10)}<ul class="gars">{gl}</ul>' if gars else ""}
+{f'<h2>{t["nb_h"]}</h2>{chr(10)}<ul class="zchips">{"".join(chip(x) for x in nb)}</ul>' if nb else ""}
+<h2>{H.escape(t["faq_h"].format(**f))}</h2>
+<div class="faq">
+{"".join(f"<details><summary>{H.escape(q)}</summary><p>{H.escape(a)}</p></details>" for q, a in qa)}
+</div>
+<h2>{H.escape(t["all_h"].format(**f))}</h2>
+<ul class="zchips">{"".join(chip(x) for x in zone_names(key))}</ul>
+<p class="srcnote">{H.escape(t["src_note"].format(**f))}</p>
+<div class="kafibox"><span class="kh" aria-hidden="true">{HEART}</span><div><h2>{u["kafi_h"]}</h2><p>{u["kafi_p"]}</p><div class="kb"><a class="paybtn twint" href="{TWINT}" target="_blank" rel="noopener">{u["twint"]}</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">{u["card"]}</a></div></div></div>
+<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><span>{u["nooffer"].format(n=n)}</span></div>"""
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": u["brand"], "item": page_url("", lang)},
+            {"@type": "ListItem", "position": 2, "name": n, "item": page_url(key, lang)},
+            {"@type": "ListItem", "position": 3, "name": t["crumb_zone"].format(**f), "item": url}]},
+        {"@type": "FAQPage", "inLanguage": HTMLLANG[lang], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]}
+    tpl = (SRC / "zone.html").read_text(encoding="utf-8")
+    tpl = common_rep(tpl, pkey, lang)
+    rep = {"{{TITLE}}": H.escape(title), "{{DESC}}": H.escape(desc), "{{URL}}": url, "{{BODY}}": body,
+           "{{LD}}": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "{{BRAND}}": u["brand"],
+           "{{MAPURL}}": mapurl, "{{BACK}}": H.escape(t["back"].format(**f)),
+           "{{GARLIVE}}": json.dumps(GAR_LIVE.get(key)), "{{FREETXT}}": json.dumps(t["gar_free"], ensure_ascii=False)}
+    for a, b in rep.items():
+        tpl = tpl.replace(a, b)
+    assert "{{" not in tpl, "Platzhalter übrig in Zonenseite"
+    out = (ROOT / PREFIX[lang].strip("/") if lang != "de" else ROOT) / key / slug / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(tpl, encoding="utf-8")
     return url
 
 
@@ -408,5 +522,7 @@ if __name__ == "__main__":
             u = city_page(k, lang)
             if not CITY_CONF[k].get("hidden"):
                 urls.append(u)
+            for z in ZDATA.get(k, {}).get("zones", []):
+                urls.append(zone_page(k, lang, z))
     seo(urls)
     print("gebaut:", len(urls), "Seiten in", ", ".join(LANGS))

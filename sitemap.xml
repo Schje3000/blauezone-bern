@@ -2,25 +2,197 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blauezonen.ch/</loc></url>
   <url><loc>https://blauezonen.ch/bern/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3000/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3003/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3004/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3014/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3018/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3027/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3004-1/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3004-2/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006-1/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006-2/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006-3/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006-4/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006-5/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006-6/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3007-1/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3007-2/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3007-3/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3007-4/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3008-1/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3008-2/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3027-2/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/luzern/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-r/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-u/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-s/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-t/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/luzern/zone-h/</loc></url>
   <url><loc>https://blauezonen.ch/stgallen/</loc></url>
   <url><loc>https://blauezonen.ch/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/biel/</loc></url>
   <url><loc>https://blauezonen.ch/fr/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3000/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3003/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3004/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3014/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3018/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3027/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3004-1/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3004-2/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006-1/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006-2/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006-3/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006-4/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006-5/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006-6/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3007-1/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3007-2/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3007-3/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3007-4/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3008-1/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3008-2/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3027-2/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/fr/luzern/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-r/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-u/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-s/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-t/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/luzern/zone-h/</loc></url>
   <url><loc>https://blauezonen.ch/fr/stgallen/</loc></url>
   <url><loc>https://blauezonen.ch/fr/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/fr/biel/</loc></url>
   <url><loc>https://blauezonen.ch/en/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3000/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3003/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3004/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3014/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3018/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3027/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3004-1/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3004-2/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006-1/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006-2/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006-3/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006-4/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006-5/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006-6/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3007-1/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3007-2/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3007-3/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3007-4/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3008-1/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3008-2/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3027-2/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/en/luzern/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-r/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-u/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-s/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-t/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/en/luzern/zone-h/</loc></url>
   <url><loc>https://blauezonen.ch/en/stgallen/</loc></url>
   <url><loc>https://blauezonen.ch/en/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/en/biel/</loc></url>
   <url><loc>https://blauezonen.ch/it/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3000/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3003/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3004/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3014/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3018/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3027/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3004-1/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3004-2/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006-1/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006-2/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006-3/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006-4/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006-5/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006-6/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3007-1/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3007-2/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3007-3/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3007-4/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3008-1/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3008-2/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3027-2/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/it/luzern/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-r/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-u/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-s/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-t/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/it/luzern/zone-h/</loc></url>
   <url><loc>https://blauezonen.ch/it/stgallen/</loc></url>
   <url><loc>https://blauezonen.ch/it/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/it/biel/</loc></url>
