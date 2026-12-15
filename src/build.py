@@ -7,6 +7,7 @@ from i18n_cities import CONF_TR, CITY_NOTE, CITY_BADGE, INFO_TR
 from i18n_legal import legal
 from garages import garages_conf
 from i18n_zones import Z, ZCITY
+from i18n_guide import G, SLUG as GSLUG
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -38,7 +39,7 @@ CITY_CONF = {
             {"key": "kurz", "name": "Weiss Kurzzeit", "color": "#7a5bc7", "on": False, "layer": 14},
             {"key": "paid", "name": "Gebührenpflichtig", "color": "#e07a1f", "on": False, "layer": 11},
         ],
-        "title": "Blaue Zone Bern: Karte aller blauen Parkfelder",
+        "title": "Blaue Zone und Parkkarte Bern: Karte aller blauen Parkfelder",
         "desc": "Interaktive Karte aller blauen Parkfelder in der Stadt Bern, mit Parkkartenzonen, Adresssuche und Parkscheiben-Rechner. Live-Daten der Stadt Bern.",
         "ogdesc": "Wo darf ich in Bern mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Parkscheiben-Rechner.",
     },
@@ -294,6 +295,7 @@ def info_html(key, lang):
 
 <h2>{u["sat_h"]}</h2>
 <p>{sat}</p>
+<p><a href="{guide_link(lang)}">{G[lang]["link_txt"]} ›</a></p>
 
 {i.get("extra", "")}
 {zone_html(key, lang)}
@@ -462,7 +464,7 @@ def zone_page(key, lang, z):
 <div class="stats">{stats}</div>
 <p><a class="cta" href="{mapurl}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3A6.5 6.5 0 0 1 18.5 10.2c0 5.1-6.5 11.3-6.5 11.3Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>{H.escape(t["map_btn"].format(**f))}</a></p>
 {f'<h2>{H.escape(t["where_h"].format(**f))}</h2>{chr(10)}<p>{H.escape(t["where_p"].format(**f))}</p>' if qs else ""}
-{f'<h2>{t["rules_h"]}</h2>{chr(10)}<p>{u["rules_p"]}</p>{chr(10)}<table class="rtab"><thead><tr><th>{u["th"][0]}</th><th>{u["th"][1]}</th><th>{u["th"][2]}</th></tr></thead><tbody>{rows}</tbody></table>{chr(10)}<p>{u["sat_p"]}</p>' if blau else ""}
+{f'<h2>{t["rules_h"]}</h2>{chr(10)}<p>{u["rules_p"]}</p>{chr(10)}<table class="rtab"><thead><tr><th>{u["th"][0]}</th><th>{u["th"][1]}</th><th>{u["th"][2]}</th></tr></thead><tbody>{rows}</tbody></table>{chr(10)}<p>{u["sat_p"]}</p>{chr(10)}<p><a href="{guide_link(lang)}">{G[lang]["link_txt"]} ›</a></p>' if blau else ""}
 {f'<p>{H.escape(t["sunday"].format(**f))}</p>' if z.get("sunday") else ""}
 <h2>{H.escape(t["card_h"].format(**f))}</h2>
 {i["karten"]}
@@ -498,6 +500,76 @@ def zone_page(key, lang, z):
     return url
 
 
+# ---------- Ratgeberseite (/blaue-zone/, /fr/zone-bleue/ ...) ----------
+def guide_url(lang):
+    return f"{BASE_URL}{PREFIX[lang]}/{GSLUG[lang]}/"
+
+
+def guide_link(lang):
+    return f"{PREFIX[lang]}/{GSLUG[lang]}/"
+
+
+def guide_page(lang):
+    import html as H
+    g = G[lang]; u = U[lang]; lp = PREFIX[lang]
+    url = guide_url(lang)
+    alts = "".join(f'<link rel="alternate" hreflang="{HTMLLANG[l]}" href="{guide_url(l)}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{guide_url("de")}">'
+    items = "".join(f'<li><a href="{guide_link(l)}" hreflang="{HTMLLANG[l]}" lang="{HTMLLANG[l]}"{" aria-current=\"true\"" if l == lang else ""}><b>{l.upper()}</b> {LANGNAME[l]}</a></li>' for l in LANGS)
+    langsw = f'<details class="langsw" id="langSw"><summary aria-label="{u["langsw"]}: {LANGNAME[lang]}">{lang.upper()}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul>{items}</ul></details>'
+    live = [x for x in CITIES if x["live"]]
+    cities = "".join(f'<li><a href="{lp}/{x["key"]}/">{u["brand"]} {H.escape(cname(x["key"], lang))}</a></li>' for x in live)
+    stand = zstand(lang)
+    rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in g["rows"])
+    fines = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in g["fines"])
+    stats = "".join(f"<div><b>{H.escape(a)}</b><span>{H.escape(b)}</span></div>" for a, b in g["stats"])
+    srcl = " · ".join(f'<a href="{h}" target="_blank" rel="noopener">{t}</a>' for t, h in g["src_links"])
+    body = f"""<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="{lp}/">{u["brand"]}</a></li><li aria-current="page">{H.escape(g["crumb"])}</li></ol></nav>
+<h1><span class="eyebrow">{H.escape(g["eyebrow"])}</span> {H.escape(g["h1"])}</h1>
+<p class="lead2">{H.escape(g["lead"])}</p>
+<div class="stats">{stats}</div>
+<h2>{H.escape(g["cities_h"])}</h2>
+<p>{H.escape(g["cities_p"])}</p>
+<ul class="zchips">{cities}</ul>
+<h2>{H.escape(g["when_h"])}</h2>
+<p>{H.escape(g["when_p"])}</p>
+<h2>{H.escape(g["disc_h"])}</h2>
+<p>{H.escape(g["disc_p"])}</p>
+<table class="rtab"><thead><tr><th>{g["th"][0]}</th><th>{g["th"][1]}</th><th>{g["th"][2]}</th></tr></thead><tbody>{rows}</tbody></table>
+<p>{H.escape(g["disc_note"])}</p>
+<h2>{H.escape(g["fine_h"])}</h2>
+<p>{H.escape(g["fine_p"])}</p>
+<table class="rtab"><tbody>{fines}</tbody></table>
+<h2>{H.escape(g["card_h"])}</h2>
+<p>{H.escape(g["card_p"])}</p>
+<ul class="zchips">{cities}</ul>
+<h2>{H.escape(g["veh_h"])}</h2>
+<p>{H.escape(g["veh_p"])}</p>
+<h2>{H.escape(g["faq_h"])}</h2>
+<div class="faq">
+{"".join(f"<details><summary>{H.escape(q)}</summary><p>{H.escape(a)}</p></details>" for q, a in g["faq"])}
+</div>
+<p class="srcnote">{H.escape(g["src"].format(stand=stand))} {srcl}</p>
+<div class="kafibox"><span class="kh" aria-hidden="true">{HEART}</span><div><h2>{u["kafi_h"]}</h2><p>{u["kafi_p"]}</p><div class="kb"><a class="paybtn twint" href="{TWINT}" target="_blank" rel="noopener">{u["twint"]}</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">{u["card"]}</a></div></div></div>
+<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button></div>"""
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": u["brand"], "item": page_url("", lang)},
+            {"@type": "ListItem", "position": 2, "name": g["crumb"], "item": url}]},
+        {"@type": "FAQPage", "inLanguage": HTMLLANG[lang], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]}
+    tpl = (SRC / "zone.html").read_text(encoding="utf-8")
+    rep = {"{{LANG}}": HTMLLANG[lang], "{{OGLOCALE}}": OGLOCALE[lang], "{{LP}}": lp, "{{HREFLANG}}": alts, "{{LANGSW}}": langsw,
+           "{{LEGAL}}": legal(lang), "{{TITLE}}": H.escape(g["title"]), "{{DESC}}": H.escape(g["desc"]), "{{URL}}": url, "{{BODY}}": body,
+           "{{LD}}": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "{{BRAND}}": u["brand"],
+           "{{MAPURL}}": f"{lp}/", "{{BACK}}": H.escape(g["open_map"]), "{{GARLIVE}}": "null", "{{FREETXT}}": '""'}
+    for a, b in rep.items():
+        tpl = tpl.replace(a, b)
+    assert "{{" not in tpl, "Platzhalter übrig in Ratgeber"
+    out = (ROOT / PREFIX[lang].strip("/") if lang != "de" else ROOT) / GSLUG[lang] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(tpl, encoding="utf-8")
+    return url
+
+
 def home(lang):
     t = translate((SRC / "home.html").read_text(encoding="utf-8"), HOME, lang)
     t = common_rep(t, "", lang).replace("{{URL}}", page_url("", lang))
@@ -518,6 +590,7 @@ if __name__ == "__main__":
     urls = []
     for lang in LANGS:
         urls.append(home(lang))
+        urls.append(guide_page(lang))
         for k in CITY_CONF:
             u = city_page(k, lang)
             if not CITY_CONF[k].get("hidden"):

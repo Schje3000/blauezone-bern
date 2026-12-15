@@ -108,6 +108,7 @@ main li{margin-bottom:6px}
 .tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
 .tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
 .tabpane.on{display:block}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 .tabpane h2{font-size:24px;margin:0 0 8px}
 .tabpane p{margin:0 0 10px;font-size:15px}
 .tabpane a{color:var(--ink-blue)}
@@ -150,6 +151,7 @@ main li{margin-bottom:6px}
 <p>An Werktagen, also Montag bis Samstag, brauchst du von 8.00 bis 19.00 Uhr eine Parkscheibe. Du stellst sie nicht auf die genaue Ankunftszeit, sondern auf den nächsten Halbstunden-Strich. Ab dort darfst du eine Stunde bleiben.</p>
 <table class="rtab"><thead><tr><th>Ankunft</th><th>Scheibe auf</th><th>Wegfahren bis</th></tr></thead><tbody><tr><td>9.05 Uhr</td><td>9.30 Uhr</td><td>10.30 Uhr</td></tr><tr><td>11.40 Uhr</td><td>12.00 Uhr</td><td>14.30 Uhr (Mittagsregel)</td></tr><tr><td>17.45 Uhr</td><td>18.00 Uhr</td><td>19.00 Uhr</td></tr><tr><td>18.15 Uhr</td><td>18.30 Uhr</td><td>9.00 Uhr am nächsten Werktag</td></tr></tbody></table>
 <p>Der Samstag ist ein Werktag, die Parkscheibe gilt also auch dann. An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung nicht, ausser eine Zusatztafel sagt etwas anderes.</p>
+<p><a href="/blaue-zone/">Regeln der blauen Zone ›</a></p>
 
 <h2>Parkkarte für die Zone 3004/1</h2>
 <p>Wer in einer Berner Parkkartenzone wohnt, kann bei der Stadt eine Parkkarte für Anwohnende beantragen. Für Besuch gibt die Stadt Parkkarten für Besucherinnen und Besucher ab. Mit einer gültigen Karte darfst du in der entsprechenden Zone länger als eine Stunde parkieren. Bedingungen und Preise legt die Stadt fest:</p>
@@ -180,13 +182,13 @@ main li{margin-bottom:6px}
       <button class="x" data-close aria-label="Schliessen" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Impressum</h2>
+      <p class="lh">Impressum</p>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern, Zürich, St. Gallen und Biel/Bienne und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Datenschutz</h2>
+      <p class="lh">Datenschutz</p>
       <p>Diese Seite setzt keine Cookies und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
       <p><b>Besucherstatistik:</b> Für eine grobe Statistik der Seitenaufrufe nutzen wir GoatCounter (goatcounter.com). GoatCounter setzt keine Cookies und speichert laut Anbieter keine Personendaten dauerhaft. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmgrösse und das Land, ohne Bezug zu einer Person.</p>
       <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
@@ -195,7 +197,7 @@ main li{margin-bottom:6px}
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Haftung und Quellen</h2>
+      <p class="lh">Haftung und Quellen</p>
       <p>Alle Angaben ohne Gewähr. Massgebend ist immer die Signalisation vor Ort. Für Bussen wird keine Haftung übernommen.</p>
       <p><b>Bern:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt-bern"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden.</p>
       <p><b>Luzern:</b> Geodaten Stadt Luzern, Geoinformationszentrum (Öffentlicher Parkplatz, Parkkartenzonen), bei jedem Aufruf live abgefragt.</p>
@@ -203,7 +205,7 @@ main li{margin-bottom:6px}
       <p><b>St. Gallen:</b> Stadt St.Gallen, Open Data (Parkplätze und Parkflächen der Stadt St.Gallen), Datenstand 5.7.2023, bei jedem Aufruf abgefragt. Freie Nutzung mit Quellenangabe.</p>
       <p><b>Biel/Bienne:</b> Geodaten Stadt Biel, Infrastruktur und Mobilität (Öffentliche Parkfelder), einmal pro Monat übernommen und auf blauezonen.ch gespeichert. Nutzung mit Quellenangabe.</p>
       <p><b>Parkhäuser:</b> Bern: Geodaten Stadt Bern (Parkhäuser mit freien Plätzen). Zürich: Parkleitsystem der Stadt Zürich (pls-zh.ch), Standorte über die Adresssuche von geo.admin.ch zugeordnet. St. Gallen: Stadt St.Gallen, Open Data (Freie Parkplätze in der Stadt St.Gallen, PLS), Lizenz CC BY-NC, nur nicht kommerzielle Nutzung. Luzern: Geodaten Stadt Luzern (öffentliches Parkhaus), ohne Belegung. Biel/Bienne: Geodaten Stadt Biel (Parkings), Stand 12.05.2025, ohne Belegung. Die angezeigte Belegung kann von der Lage vor Ort abweichen.</p>
-      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
+      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48a und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
   </div>

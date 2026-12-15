@@ -40,7 +40,8 @@ body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -187,7 +188,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="cityCard" aria-label="Choisir la ville">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Choisir la ville</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="cardhead"><p class="h2">Choisir la ville</p><button class="x" data-close aria-label="Fermer">×</button></div>
   <ul class="cities" id="cities"></ul>
   <a class="allc" href="/fr/">Toutes les villes et accueil</a>
 </section>
@@ -232,7 +233,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="discCard" aria-label="Combien de temps puis-je stationner ?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Combien de temps puis-je stationner ?</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="cardhead"><p class="h2">Combien de temps puis-je stationner ?</p><button class="x" data-close aria-label="Fermer">×</button></div>
   <div class="inputs">
     <label>Arrivée<input id="t" type="time" step="60"></label>
     <label class="grow">Jour<select id="dow">
@@ -303,11 +304,11 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="setCard" aria-label="Autres options de stationnement">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Autres options de stationnement</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="cardhead"><p class="h2">Autres options de stationnement</p><button class="x" data-close aria-label="Fermer">×</button></div>
   <div class="layers" id="layersMore" style="margin-top:8px"></div>
-  <h2 class="seth">Zone bleue</h2>
+  <p class="h2 seth">Zone bleue</p>
   <div class="layers" id="layers"></div>
-  <h2 class="seth">Fond de carte</h2>
+  <p class="h2 seth">Fond de carte</p>
   <div class="bases" id="bases"></div>
 </section>
 
@@ -349,7 +350,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="kafiCard" aria-label="Tu m’offres un café ?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Tu m’offres un café ? :)</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="cardhead"><p class="h2">Tu m’offres un café ? :)</p><button class="x" data-close aria-label="Fermer">×</button></div>
   <p class="kafitxt">La carte est gratuite et sans publicité. Si elle vous a évité une amende, un café me ferait plaisir.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Avec TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Par carte</a>
@@ -458,6 +459,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 
 <h2>Samedi, dimanche et jours fériés</h2>
 <p>Le samedi est un jour ouvrable, le disque est donc aussi obligatoire ce jour-là. Les dimanches et jours fériés officiels, la restriction ne s’applique pas, sauf indication contraire sur un panneau complémentaire. Dans les données de la ville de Berne, certaines zones portent la mention « aussi le dimanche ». La carte l’affiche dans la fenêtre d’information. Ce qui s’applique exactement figure sur le panneau complémentaire sur place.</p>
+<p><a href="/fr/zone-bleue/">Règles de la zone bleue ›</a></p>
 
 
 <h2>Cartes de stationnement à Berne</h2>
@@ -477,7 +479,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <h2>Autres villes</h2>
 <ul class="links"><li><a href="/fr/luzern/">Zone bleue Lucerne</a></li><li><a href="/fr/zuerich/">Zone bleue Zurich</a></li><li><a href="/fr/stgallen/">Zone bleue Saint-Gall</a></li><li><a href="/fr/biel/">Zone bleue Bienne</a></li><li><a class="alt" href="/fr/">Toutes les villes</a></li></ul>
 
-<p class="srcnote">Sources : Géodonnées Ville de Berne (consulté en direct), ordonnance sur la signalisation routière (OSR) art. 48 et annexe 3. Toutes les indications sans garantie, seule la signalisation sur place fait foi. Zone bleue n’est pas une offre de la ville de Berne.</p>
+<p class="srcnote">Sources : Géodonnées Ville de Berne (consulté en direct), ordonnance sur la signalisation routière (OSR) art. 48a et annexe 3. Toutes les indications sans garantie, seule la signalisation sur place fait foi. Zone bleue n’est pas une offre de la ville de Berne.</p>
 <div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>La carte vous a aidé ?</h2><p>La carte est gratuite et sans publicité. Si elle vous a évité une amende, un café me ferait plaisir.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Avec TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Par carte</a></div></div></div>
 <div class="sheetfoot"><button type="button" data-legal="impressum">Mentions légales</button><button type="button" data-legal="datenschutz">Protection des données</button><button type="button" data-legal="haftung">Responsabilité et sources</button><span>Pas une offre de la ville de Berne</span></div>
 </div>
@@ -495,14 +497,14 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <button class="x" data-close aria-label="Fermer" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Mentions légales</h2>
+      <p class="lh">Mentions légales</p>
       <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
       <p><b>Responsable du contenu</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Berne, Suisse<br>E-mail : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Zone bleue (Blaue Zone) est un projet privé et non commercial. Ce n’est pas une offre des villes de Berne, Lucerne, Zurich, Saint-Gall et Bienne et il n’a aucun lien avec elles.</p>
       <p>Un soutien volontaire via TWINT ou Buy Me a Coffee est un don sans contrepartie.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Protection des données</h2>
+      <p class="lh">Protection des données</p>
       <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
       <p>Ce site ne place pas de cookies et n’enregistre lui-même aucune donnée personnelle. Seuls le fond de carte choisi et la dernière ville consultée restent enregistrés dans votre navigateur (localStorage).</p>
       <p><b>Statistique de visites :</b> Pour une statistique sommaire des pages vues, nous utilisons GoatCounter (goatcounter.com). Selon le fournisseur, GoatCounter ne place pas de cookies et n’enregistre pas durablement de données personnelles. Sont enregistrés la page consultée, la page de provenance, le navigateur, le système d’exploitation, la taille d’écran et le pays, sans lien avec une personne.</p>
@@ -512,7 +514,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>Votre position n’est utilisée que dans votre navigateur et n’est pas transmise. Questions : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Responsabilité et sources</h2>
+      <p class="lh">Responsabilité et sources</p>
       <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
       <p>Toutes les indications sans garantie. Seule la signalisation sur place fait foi. Aucune responsabilité n’est assumée pour les amendes.</p>
       <p><b>Berne :</b> Géodonnées Ville de Berne (places publiques, zones de stationnement), consultées en direct à chaque visite<span id="standTxt-bern"></span>. La ville de Berne n’assume aucune garantie pour ces données ; seules les autorités donnent des renseignements juridiquement contraignants.</p>
@@ -521,7 +523,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Saint-Gall :</b> Ville de Saint-Gall, Open Data (places et surfaces de stationnement), état des données 5.7.2023, consultées à chaque visite. Utilisation libre avec indication de la source.</p>
       <p><b>Bienne :</b> Géodonnées Ville de Bienne, infrastructures et mobilité (places de stationnement publiques), reprises une fois par mois et stockées sur blauezonen.ch. Utilisation avec indication de la source.</p>
       <p><b>Parkings :</b> Berne : géodonnées Ville de Berne (parkings avec places libres). Zurich : système de guidage de la Ville de Zurich (pls-zh.ch), emplacements attribués via la recherche d’adresse de geo.admin.ch. Saint-Gall : Ville de Saint-Gall, Open Data (places libres, PLS), licence CC BY-NC, usage non commercial uniquement. Lucerne : géodonnées Ville de Lucerne (parkings publics), sans occupation. Bienne : géodonnées Ville de Bienne (parkings), état 12.05.2025, sans occupation. L’occupation affichée peut différer de la situation sur place.</p>
-      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48 et annexe 3.</p>
+      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48a et annexe 3.</p>
       <p>Police : Barlow (SIL Open Font License). Bibliothèque cartographique : Leaflet (licence BSD).</p>
     </div>
   </div>

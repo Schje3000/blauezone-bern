@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blauezonen.ch/</loc></url>
+  <url><loc>https://blauezonen.ch/blaue-zone/</loc></url>
   <url><loc>https://blauezonen.ch/bern/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3003/</loc></url>
@@ -50,6 +51,7 @@
   <url><loc>https://blauezonen.ch/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/biel/</loc></url>
   <url><loc>https://blauezonen.ch/fr/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/zone-bleue/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3003/</loc></url>
@@ -99,6 +101,7 @@
   <url><loc>https://blauezonen.ch/fr/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/fr/biel/</loc></url>
   <url><loc>https://blauezonen.ch/en/</loc></url>
+  <url><loc>https://blauezonen.ch/en/blue-zone/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3003/</loc></url>
@@ -148,6 +151,7 @@
   <url><loc>https://blauezonen.ch/en/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/en/biel/</loc></url>
   <url><loc>https://blauezonen.ch/it/</loc></url>
+  <url><loc>https://blauezonen.ch/it/zona-blu/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3003/</loc></url>

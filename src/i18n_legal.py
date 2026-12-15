@@ -15,15 +15,15 @@ def legal(lang):
       <button class="x" data-close aria-label="{t['close']}" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>{t['imp']}</h2>
+      <p class="lh">{t['imp']}</p>
       {t['imp_body']}
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>{t['ds']}</h2>
+      <p class="lh">{t['ds']}</p>
       {t['ds_body']}
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>{t['haft1']}{t['haft2']}</h2>
+      <p class="lh">{t['haft1']}{t['haft2']}</p>
       {t['haft_body']}
     </div>
   </div>
@@ -49,7 +49,7 @@ L = {
       <p><b>St. Gallen:</b> Stadt St.Gallen, Open Data (Parkplätze und Parkflächen der Stadt St.Gallen), Datenstand 5.7.2023, bei jedem Aufruf abgefragt. Freie Nutzung mit Quellenangabe.</p>
       <p><b>Biel/Bienne:</b> Geodaten Stadt Biel, Infrastruktur und Mobilität (Öffentliche Parkfelder), einmal pro Monat übernommen und auf blauezonen.ch gespeichert. Nutzung mit Quellenangabe.</p>
       <p><b>Parkhäuser:</b> Bern: Geodaten Stadt Bern (Parkhäuser mit freien Plätzen). Zürich: Parkleitsystem der Stadt Zürich (pls-zh.ch), Standorte über die Adresssuche von geo.admin.ch zugeordnet. St. Gallen: Stadt St.Gallen, Open Data (Freie Parkplätze in der Stadt St.Gallen, PLS), Lizenz CC BY-NC, nur nicht kommerzielle Nutzung. Luzern: Geodaten Stadt Luzern (öffentliches Parkhaus), ohne Belegung. Biel/Bienne: Geodaten Stadt Biel (Parkings), Stand 12.05.2025, ohne Belegung. Die angezeigte Belegung kann von der Lage vor Ort abweichen.</p>
-      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
+      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48a und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>""",
     },
     "fr": {
@@ -73,7 +73,7 @@ L = {
       <p><b>Saint-Gall :</b> Ville de Saint-Gall, Open Data (places et surfaces de stationnement), état des données 5.7.2023, consultées à chaque visite. Utilisation libre avec indication de la source.</p>
       <p><b>Bienne :</b> Géodonnées Ville de Bienne, infrastructures et mobilité (places de stationnement publiques), reprises une fois par mois et stockées sur blauezonen.ch. Utilisation avec indication de la source.</p>
       <p><b>Parkings :</b> Berne : géodonnées Ville de Berne (parkings avec places libres). Zurich : système de guidage de la Ville de Zurich (pls-zh.ch), emplacements attribués via la recherche d’adresse de geo.admin.ch. Saint-Gall : Ville de Saint-Gall, Open Data (places libres, PLS), licence CC BY-NC, usage non commercial uniquement. Lucerne : géodonnées Ville de Lucerne (parkings publics), sans occupation. Bienne : géodonnées Ville de Bienne (parkings), état 12.05.2025, sans occupation. L’occupation affichée peut différer de la situation sur place.</p>
-      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48 et annexe 3.</p>
+      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48a et annexe 3.</p>
       <p>Police : Barlow (SIL Open Font License). Bibliothèque cartographique : Leaflet (licence BSD).</p>""",
     },
     "en": {
@@ -97,7 +97,7 @@ L = {
       <p><b>St. Gallen:</b> City of St. Gallen, open data (parking spaces and areas), data as of 5.7.2023, queried on every visit. Free use with attribution.</p>
       <p><b>Biel/Bienne:</b> City of Biel/Bienne geodata, infrastructure and mobility (public parking spaces), taken over once a month and stored on blauezonen.ch. Use with attribution.</p>
       <p><b>Car parks:</b> Bern: City of Bern geodata (car parks with free spaces). Zurich: City of Zurich parking guidance system (pls-zh.ch), locations matched via the geo.admin.ch address search. St. Gallen: City of St. Gallen, open data (free parking spaces, PLS), licence CC BY-NC, non-commercial use only. Lucerne: City of Lucerne geodata (public car parks), without occupancy. Biel/Bienne: City of Biel/Bienne geodata (parkings), as of 12.05.2025, without occupancy. The occupancy shown may differ from the situation on site.</p>
-      <p><b>Addresses:</b> Federal register of buildings and dwellings and official street directory via geo.admin.ch. <b>Maps:</b> © swisstopo (aerial imagery, national map). <b>Rules:</b> Swiss Road Signs Ordinance (SSV), Art. 48 and Annex 3.</p>
+      <p><b>Addresses:</b> Federal register of buildings and dwellings and official street directory via geo.admin.ch. <b>Maps:</b> © swisstopo (aerial imagery, national map). <b>Rules:</b> Swiss Road Signs Ordinance (SSV), Art. 48a and Annex 3.</p>
       <p>Font: Barlow (SIL Open Font License). Map library: Leaflet (BSD licence).</p>""",
     },
     "it": {
@@ -121,7 +121,7 @@ L = {
       <p><b>San Gallo:</b> Città di San Gallo, open data (posteggi e superfici di parcheggio), stato dei dati 5.7.2023, consultati a ogni visita. Uso libero con indicazione della fonte.</p>
       <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
       <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. L’occupazione indicata può differire dalla situazione sul posto.</p>
-      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48 e allegato 3.</p>
+      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48a e allegato 3.</p>
       <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>""",
     },
 }

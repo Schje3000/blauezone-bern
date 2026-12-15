@@ -34,7 +34,7 @@ body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:#fff;background:#141b24}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #bg{position:fixed;inset:0;z-index:0;background:#2a3328}
@@ -111,6 +111,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 .tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
 .tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
 .tabpane.on{display:block}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 .tabpane h2,.rules h2{font-size:24px;margin-bottom:8px}
 .tabpane p{margin:0 0 10px}
 .tabpane a{color:var(--ink-blue)}
@@ -191,7 +192,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 </button>
 <section class="card" id="kafiCard" aria-label="Zausch mer es Kafi?">
   <div class="tip" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Zausch mer es Kafi? :)</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Zausch mer es Kafi? :)</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <p class="kafitxt">Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a>
@@ -217,7 +218,8 @@ a.cc:hover{outline:3px solid var(--blue)}
       <li><b>Sonntage und Feiertage:</b> keine Beschränkung, ausser eine Zusatztafel sagt etwas anderes.</li>
       <li><b>Parkkarte:</b> Mit einer gültigen Anwohner- oder Besucherparkkarte darfst du in deiner Zone länger bleiben.</li>
     </ul>
-    <p class="fine">Quelle: Signalisationsverordnung (SSV), Art. 48 und Anhang 3. Massgebend ist immer die Signalisation vor Ort.</p>
+    <p class="fine">Quelle: Signalisationsverordnung (SSV), Art. 48a und Anhang 3. Massgebend ist immer die Signalisation vor Ort.</p>
+    <p class="fine"><a href="{{LP}}/blaue-zone/">Alle Regeln und Bussen ›</a></p>
     <div class="cta" id="rulesCta"></div>
   </div>
 </div>

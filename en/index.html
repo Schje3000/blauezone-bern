@@ -38,7 +38,7 @@ body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:#fff;background:#141b24}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #bg{position:fixed;inset:0;z-index:0;background:#2a3328}
@@ -115,6 +115,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 .tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
 .tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
 .tabpane.on{display:block}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 .tabpane h2,.rules h2{font-size:24px;margin-bottom:8px}
 .tabpane p{margin:0 0 10px}
 .tabpane a{color:var(--ink-blue)}
@@ -195,7 +196,7 @@ a.cc:hover{outline:3px solid var(--blue)}
 </button>
 <section class="card" id="kafiCard" aria-label="Buy me a coffee?">
   <div class="tip" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Buy me a coffee? :)</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="cardhead"><p class="h2">Buy me a coffee? :)</p><button class="x" data-close aria-label="Close">×</button></div>
   <p class="kafitxt">The map is free and ad-free. If it saved you a fine, I would be glad about a coffee.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">With TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">By card</a>
@@ -221,7 +222,8 @@ a.cc:hover{outline:3px solid var(--blue)}
       <li><b>Sundays and public holidays:</b> no restriction unless an additional sign says otherwise.</li>
       <li><b>Parking permit:</b> With a valid resident or visitor permit you may stay longer in your zone.</li>
     </ul>
-    <p class="fine">Source: Swiss Road Signs Ordinance (SSV), Art. 48 and Annex 3. The signs on site always take precedence.</p>
+    <p class="fine">Source: Swiss Road Signs Ordinance (SSV), Art. 48a and Annex 3. The signs on site always take precedence.</p>
+    <p class="fine"><a href="/en/blue-zone/">All rules and fines ›</a></p>
     <div class="cta" id="rulesCta"></div>
   </div>
 </div>
@@ -237,14 +239,14 @@ a.cc:hover{outline:3px solid var(--blue)}
       <button class="x" data-close aria-label="Close" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Imprint</h2>
+      <p class="lh">Imprint</p>
       <p><i>Translation of the German version. In case of discrepancies, the German version prevails.</i></p>
       <p><b>Responsible for the content</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Switzerland<br>Email: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Blue zone (Blaue Zone) is a private, non-commercial project. It is not a service of the cities of Bern, Lucerne, Zurich, St. Gallen and Biel/Bienne and is not affiliated with them.</p>
       <p>Voluntary support via TWINT or Buy Me a Coffee is a donation without any service in return.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Privacy</h2>
+      <p class="lh">Privacy</p>
       <p><i>Translation of the German version. In case of discrepancies, the German version prevails.</i></p>
       <p>This site sets no cookies and stores no personal data itself. Only your chosen base map and the city you last viewed are stored in your browser (localStorage).</p>
       <p><b>Visitor statistics:</b> For rough statistics of page views we use GoatCounter (goatcounter.com). According to the provider, GoatCounter sets no cookies and does not permanently store personal data. It records the page visited, the referring page, browser, operating system, screen size and country, without reference to a person.</p>
@@ -254,7 +256,7 @@ a.cc:hover{outline:3px solid var(--blue)}
       <p>Your location is only used in your browser and is not transmitted. Questions: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Liability and sources</h2>
+      <p class="lh">Liability and sources</p>
       <p><i>Translation of the German version. In case of discrepancies, the German version prevails.</i></p>
       <p>All information without guarantee. The signs on site always take precedence. No liability is accepted for fines.</p>
       <p><b>Bern:</b> City of Bern geodata (public parking, permit zones), queried live on every visit<span id="standTxt-bern"></span>. The city of Bern gives no guarantee for this data; legally binding information is provided by the authorities.</p>
@@ -263,7 +265,7 @@ a.cc:hover{outline:3px solid var(--blue)}
       <p><b>St. Gallen:</b> City of St. Gallen, open data (parking spaces and areas), data as of 5.7.2023, queried on every visit. Free use with attribution.</p>
       <p><b>Biel/Bienne:</b> City of Biel/Bienne geodata, infrastructure and mobility (public parking spaces), taken over once a month and stored on blauezonen.ch. Use with attribution.</p>
       <p><b>Car parks:</b> Bern: City of Bern geodata (car parks with free spaces). Zurich: City of Zurich parking guidance system (pls-zh.ch), locations matched via the geo.admin.ch address search. St. Gallen: City of St. Gallen, open data (free parking spaces, PLS), licence CC BY-NC, non-commercial use only. Lucerne: City of Lucerne geodata (public car parks), without occupancy. Biel/Bienne: City of Biel/Bienne geodata (parkings), as of 12.05.2025, without occupancy. The occupancy shown may differ from the situation on site.</p>
-      <p><b>Addresses:</b> Federal register of buildings and dwellings and official street directory via geo.admin.ch. <b>Maps:</b> © swisstopo (aerial imagery, national map). <b>Rules:</b> Swiss Road Signs Ordinance (SSV), Art. 48 and Annex 3.</p>
+      <p><b>Addresses:</b> Federal register of buildings and dwellings and official street directory via geo.admin.ch. <b>Maps:</b> © swisstopo (aerial imagery, national map). <b>Rules:</b> Swiss Road Signs Ordinance (SSV), Art. 48a and Annex 3.</p>
       <p>Font: Barlow (SIL Open Font License). Map library: Leaflet (BSD licence).</p>
     </div>
   </div>

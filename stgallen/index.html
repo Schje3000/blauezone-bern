@@ -40,7 +40,8 @@ body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -187,7 +188,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="cityCard" aria-label="Stadt wählen">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Stadt wählen</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Stadt wählen</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <ul class="cities" id="cities"></ul>
   <a class="allc" href="/">Alle Städte und Startseite</a>
 </section>
@@ -232,7 +233,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="discCard" aria-label="Wie lange darf ich parkieren?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Wie lange darf ich parkieren?</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Wie lange darf ich parkieren?</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <div class="inputs">
     <label>Ankunft<input id="t" type="time" step="60"></label>
     <label class="grow">Wochentag<select id="dow">
@@ -303,11 +304,11 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="setCard" aria-label="Weitere Parkmöglichkeiten">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Weitere Parkmöglichkeiten</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Weitere Parkmöglichkeiten</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <div class="layers" id="layersMore" style="margin-top:8px"></div>
-  <h2 class="seth">Blaue Zone</h2>
+  <p class="h2 seth">Blaue Zone</p>
   <div class="layers" id="layers"></div>
-  <h2 class="seth">Hintergrundkarte</h2>
+  <p class="h2 seth">Hintergrundkarte</p>
   <div class="bases" id="bases"></div>
 </section>
 
@@ -349,7 +350,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="kafiCard" aria-label="Zausch mer es Kafi?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Zausch mer es Kafi? :)</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Zausch mer es Kafi? :)</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <p class="kafitxt">Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a>
@@ -458,6 +459,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 
 <h2>Samstag, Sonntag und Feiertage</h2>
 <p>Der Samstag ist ein Werktag, die Parkscheibe gilt also auch dann. An Sonntagen und allgemeinen Feiertagen gilt die Beschränkung nicht, ausser eine Zusatztafel sagt etwas anderes. Laut Stadt St.Gallen brauchst du in der Erweiterten Blauen Zone an Sonn- und Feiertagen von 8 bis 19 Uhr keine Bewilligung.</p>
+<p><a href="/blaue-zone/">Regeln der blauen Zone ›</a></p>
 
 <h2>Erweiterte Blaue Zone in St. Gallen</h2>
 <p>In St. Gallen heissen die blauen Felder Erweiterte Blaue Zone (EBZ). Mit der Parkscheibe gilt tagsüber die Regel der blauen Zone. Länger parkieren darfst du nur mit einer Bewilligung der Stadt, zum Beispiel als Anwohnerin oder Anwohner in deinem Sektor, als Pendlerin oder Pendler oder mit einer Tagesbewilligung. Über Nacht darfst du ohne Bewilligung nur einmal pro Kalenderwoche parkieren. Bewilligungen gibt es bei der Stadtpolizei und über Parkingpay. Preise und Bedingungen legt die Stadt fest:</p>
@@ -473,7 +475,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <h2>Weitere Städte</h2>
 <ul class="links"><li><a href="/bern/">Blaue Zone Bern</a></li><li><a href="/luzern/">Blaue Zone Luzern</a></li><li><a href="/zuerich/">Blaue Zone Zürich</a></li><li><a href="/biel/">Blaue Zone Biel/Bienne</a></li><li><a class="alt" href="/">Alle Städte</a></li></ul>
 
-<p class="srcnote">Quellen: Daten Stadt St.Gallen (live abgefragt), Signalisationsverordnung (SSV) Art. 48 und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt St. Gallen.</p>
+<p class="srcnote">Quellen: Daten Stadt St.Gallen (live abgefragt), Signalisationsverordnung (SSV) Art. 48a und Anhang 3. Alle Angaben ohne Gewähr, massgebend ist die Signalisation vor Ort. Blaue Zone ist kein Angebot der Stadt St. Gallen.</p>
 <div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>Hat dir die Karte geholfen?</h2><p>Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a></div></div></div>
 <div class="sheetfoot"><button type="button" data-legal="impressum">Impressum</button><button type="button" data-legal="datenschutz">Datenschutz</button><button type="button" data-legal="haftung">Haftung und Quellen</button><span>Kein Angebot der Stadt St. Gallen</span></div>
 </div>
@@ -491,13 +493,13 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <button class="x" data-close aria-label="Schliessen" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Impressum</h2>
+      <p class="lh">Impressum</p>
       <p><b>Verantwortlich für den Inhalt</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Bern, Schweiz<br>E-Mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Blaue Zone ist ein privates, nicht kommerzielles Projekt. Es ist kein Angebot der Städte Bern, Luzern, Zürich, St. Gallen und Biel/Bienne und steht in keiner Verbindung zu ihnen.</p>
       <p>Freiwillige Unterstützung über TWINT oder Buy Me a Coffee ist eine Spende ohne Gegenleistung.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Datenschutz</h2>
+      <p class="lh">Datenschutz</p>
       <p>Diese Seite setzt keine Cookies und speichert selbst keine Personendaten. Nur deine gewählte Hintergrundkarte und die zuletzt angesehene Stadt bleiben in deinem Browser gespeichert (localStorage).</p>
       <p><b>Besucherstatistik:</b> Für eine grobe Statistik der Seitenaufrufe nutzen wir GoatCounter (goatcounter.com). GoatCounter setzt keine Cookies und speichert laut Anbieter keine Personendaten dauerhaft. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmgrösse und das Land, ohne Bezug zu einer Person.</p>
       <p><b>Hosting:</b> Die Seite liegt bei Netlify, Inc. in den USA. Netlify protokolliert technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und zu schützen. Netlify ist nach eigenen Angaben unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Für zertifizierte US-Unternehmen anerkennt der Bundesrat seit dem 15. September 2024 ein angemessenes Datenschutzniveau.</p>
@@ -506,7 +508,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>Dein Standort wird nur in deinem Browser verwendet und nicht übertragen. Fragen: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Haftung und Quellen</h2>
+      <p class="lh">Haftung und Quellen</p>
       <p>Alle Angaben ohne Gewähr. Massgebend ist immer die Signalisation vor Ort. Für Bussen wird keine Haftung übernommen.</p>
       <p><b>Bern:</b> Geodaten Stadt Bern (Parkplätze öffentlich, Parkkartenzonen), bei jedem Aufruf live abgefragt<span id="standTxt-bern"></span>. Die Stadt Bern übernimmt keine Gewähr für diese Daten; rechtsverbindliche Auskünfte erteilen die Behörden.</p>
       <p><b>Luzern:</b> Geodaten Stadt Luzern, Geoinformationszentrum (Öffentlicher Parkplatz, Parkkartenzonen), bei jedem Aufruf live abgefragt.</p>
@@ -514,7 +516,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>St. Gallen:</b> Stadt St.Gallen, Open Data (Parkplätze und Parkflächen der Stadt St.Gallen), Datenstand 5.7.2023, bei jedem Aufruf abgefragt. Freie Nutzung mit Quellenangabe.</p>
       <p><b>Biel/Bienne:</b> Geodaten Stadt Biel, Infrastruktur und Mobilität (Öffentliche Parkfelder), einmal pro Monat übernommen und auf blauezonen.ch gespeichert. Nutzung mit Quellenangabe.</p>
       <p><b>Parkhäuser:</b> Bern: Geodaten Stadt Bern (Parkhäuser mit freien Plätzen). Zürich: Parkleitsystem der Stadt Zürich (pls-zh.ch), Standorte über die Adresssuche von geo.admin.ch zugeordnet. St. Gallen: Stadt St.Gallen, Open Data (Freie Parkplätze in der Stadt St.Gallen, PLS), Lizenz CC BY-NC, nur nicht kommerzielle Nutzung. Luzern: Geodaten Stadt Luzern (öffentliches Parkhaus), ohne Belegung. Biel/Bienne: Geodaten Stadt Biel (Parkings), Stand 12.05.2025, ohne Belegung. Die angezeigte Belegung kann von der Lage vor Ort abweichen.</p>
-      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48 und Anhang 3.</p>
+      <p><b>Adressen:</b> Gebäude- und Wohnungsregister und amtliches Strassenverzeichnis über geo.admin.ch. <b>Karten:</b> © swisstopo (Luftbild, Landeskarte). <b>Regeln:</b> Signalisationsverordnung (SSV), Art. 48a und Anhang 3.</p>
       <p>Schrift: Barlow (SIL Open Font License). Kartenbibliothek: Leaflet (BSD-Lizenz).</p>
     </div>
   </div>

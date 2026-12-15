@@ -108,6 +108,7 @@ main li{margin-bottom:6px}
 .tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
 .tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
 .tabpane.on{display:block}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 .tabpane h2{font-size:24px;margin:0 0 8px}
 .tabpane p{margin:0 0 10px;font-size:15px}
 .tabpane a{color:var(--ink-blue)}
@@ -150,6 +151,7 @@ main li{margin-bottom:6px}
 <p>Nei giorni feriali, da lunedì a sabato, serve il disco orario dalle 8:00 alle 19:00. Non lo imposti sull’ora esatta di arrivo, ma sulla prossima tacca della mezz’ora. Da lì puoi restare un’ora.</p>
 <table class="rtab"><thead><tr><th>Arrivo</th><th>Disco su</th><th>Ripartire entro</th></tr></thead><tbody><tr><td>9:05</td><td>9:30</td><td>10:30</td></tr><tr><td>11:40</td><td>12:00</td><td>14:30 (regola di mezzogiorno)</td></tr><tr><td>17:45</td><td>18:00</td><td>19:00</td></tr><tr><td>18:15</td><td>18:30</td><td>9:00 del giorno feriale successivo</td></tr></tbody></table>
 <p>Il sabato è un giorno feriale, quindi il disco orario vale anche allora. La domenica e nei giorni festivi la limitazione non vale, salvo diversa indicazione su un pannello complementare.</p>
+<p><a href="/it/zona-blu/">Regole della zona blu ›</a></p>
 
 <h2>Contrassegno per la zona M</h2>
 <p>Secondo la città di Lucerna, nella maggior parte delle zone da A a U puoi sostare un’ora con il disco sui posteggi blu. I contrassegni per residenti e aziende locali valgono solo sui posteggi blu, tranne nelle zone A e D. Nella zona Z, più lontana dal centro, sui posteggi bianchi di regola puoi sostare tre o cinque ore con il disco. I contrassegni di lunga durata si ottengono con l’app Parkingpay.</p>
@@ -180,14 +182,14 @@ main li{margin-bottom:6px}
       <button class="x" data-close aria-label="Chiudi" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Note legali</h2>
+      <p class="lh">Note legali</p>
       <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
       <p><b>Responsabile del contenuto</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Berna, Svizzera<br>E-mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Zona blu (Blaue Zone) è un progetto privato e non commerciale. Non è un’offerta delle città di Berna, Lucerna, Zurigo, San Gallo e Bienne e non ha alcun legame con esse.</p>
       <p>Un sostegno volontario tramite TWINT o Buy Me a Coffee è una donazione senza controprestazione.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Protezione dei dati</h2>
+      <p class="lh">Protezione dei dati</p>
       <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
       <p>Questo sito non usa cookie e non salva dati personali. Nel tuo browser restano salvati solo la mappa di base scelta e l’ultima città visitata (localStorage).</p>
       <p><b>Statistica delle visite:</b> Per una statistica approssimativa delle pagine viste usiamo GoatCounter (goatcounter.com). Secondo il fornitore, GoatCounter non usa cookie e non salva in modo permanente dati personali. Vengono rilevati la pagina visitata, la pagina di provenienza, il browser, il sistema operativo, la dimensione dello schermo e il paese, senza riferimento a una persona.</p>
@@ -197,7 +199,7 @@ main li{margin-bottom:6px}
       <p>La tua posizione è usata solo nel tuo browser e non viene trasmessa. Domande: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Responsabilità e fonti</h2>
+      <p class="lh">Responsabilità e fonti</p>
       <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
       <p>Tutte le indicazioni senza garanzia. Fa stato sempre la segnaletica sul posto. Non si assume alcuna responsabilità per multe.</p>
       <p><b>Berna:</b> Geodati Città di Berna (posteggi pubblici, zone di parcheggio), consultati in diretta a ogni visita<span id="standTxt-bern"></span>. La città di Berna non garantisce questi dati; informazioni giuridicamente vincolanti sono fornite dalle autorità.</p>
@@ -206,7 +208,7 @@ main li{margin-bottom:6px}
       <p><b>San Gallo:</b> Città di San Gallo, open data (posteggi e superfici di parcheggio), stato dei dati 5.7.2023, consultati a ogni visita. Uso libero con indicazione della fonte.</p>
       <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
       <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. L’occupazione indicata può differire dalla situazione sul posto.</p>
-      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48 e allegato 3.</p>
+      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48a e allegato 3.</p>
       <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>
     </div>
   </div>

@@ -36,7 +36,8 @@ body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -183,7 +184,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="cityCard" aria-label="Stadt wählen">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Stadt wählen</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Stadt wählen</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <ul class="cities" id="cities"></ul>
   <a class="allc" href="{{LP}}/">Alle Städte und Startseite</a>
 </section>
@@ -228,7 +229,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="discCard" aria-label="Wie lange darf ich parkieren?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Wie lange darf ich parkieren?</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Wie lange darf ich parkieren?</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <div class="inputs">
     <label>Ankunft<input id="t" type="time" step="60"></label>
     <label class="grow">Wochentag<select id="dow">
@@ -299,11 +300,11 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="setCard" aria-label="Weitere Parkmöglichkeiten">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Weitere Parkmöglichkeiten</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Weitere Parkmöglichkeiten</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <div class="layers" id="layersMore" style="margin-top:8px"></div>
-  <h2 class="seth">Blaue Zone</h2>
+  <p class="h2 seth">Blaue Zone</p>
   <div class="layers" id="layers"></div>
-  <h2 class="seth">Hintergrundkarte</h2>
+  <p class="h2 seth">Hintergrundkarte</p>
   <div class="bases" id="bases"></div>
 </section>
 
@@ -345,7 +346,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="kafiCard" aria-label="Zausch mer es Kafi?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Zausch mer es Kafi? :)</h2><button class="x" data-close aria-label="Schliessen">×</button></div>
+  <div class="cardhead"><p class="h2">Zausch mer es Kafi? :)</p><button class="x" data-close aria-label="Schliessen">×</button></div>
   <p class="kafitxt">Die Karte ist gratis und werbefrei. Wenn sie dir eine Busse erspart hat, freue ich mich über einen Kafi.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Mit TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Mit Karte</a>

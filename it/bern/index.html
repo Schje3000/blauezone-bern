@@ -40,7 +40,8 @@ body{font:16px/1.5 "Barlow",system-ui,sans-serif;color:var(--ink);background:#2a
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script data-goatcounter="https://blauezonen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -187,7 +188,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="cityCard" aria-label="Scegli la città">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Scegli la città</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="cardhead"><p class="h2">Scegli la città</p><button class="x" data-close aria-label="Chiudi">×</button></div>
   <ul class="cities" id="cities"></ul>
   <a class="allc" href="/it/">Tutte le città e pagina iniziale</a>
 </section>
@@ -232,7 +233,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="discCard" aria-label="Per quanto posso parcheggiare?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Per quanto posso parcheggiare?</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="cardhead"><p class="h2">Per quanto posso parcheggiare?</p><button class="x" data-close aria-label="Chiudi">×</button></div>
   <div class="inputs">
     <label>Arrivo<input id="t" type="time" step="60"></label>
     <label class="grow">Giorno<select id="dow">
@@ -303,11 +304,11 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="setCard" aria-label="Altre opzioni di parcheggio">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Altre opzioni di parcheggio</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="cardhead"><p class="h2">Altre opzioni di parcheggio</p><button class="x" data-close aria-label="Chiudi">×</button></div>
   <div class="layers" id="layersMore" style="margin-top:8px"></div>
-  <h2 class="seth">Zona blu</h2>
+  <p class="h2 seth">Zona blu</p>
   <div class="layers" id="layers"></div>
-  <h2 class="seth">Mappa di base</h2>
+  <p class="h2 seth">Mappa di base</p>
   <div class="bases" id="bases"></div>
 </section>
 
@@ -349,7 +350,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <section class="card" id="kafiCard" aria-label="Mi offri un caffè?">
   <div class="tip" aria-hidden="true"></div>
   <div class="grab" aria-hidden="true"></div>
-  <div class="cardhead"><h2>Mi offri un caffè? :)</h2><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="cardhead"><p class="h2">Mi offri un caffè? :)</p><button class="x" data-close aria-label="Chiudi">×</button></div>
   <p class="kafitxt">La mappa è gratuita e senza pubblicità. Se ti ha evitato una multa, mi farebbe piacere un caffè.</p>
   <a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Con TWINT</a>
   <a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Con carta</a>
@@ -458,6 +459,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 
 <h2>Sabato, domenica e giorni festivi</h2>
 <p>Il sabato è un giorno feriale, quindi il disco orario vale anche allora. La domenica e nei giorni festivi la limitazione non vale, salvo diversa indicazione su un pannello complementare. Nei dati della città di Berna alcune zone riportano la nota «anche la domenica». La mappa la mostra nel popup. Cosa vale esattamente lo indica il pannello complementare sul posto.</p>
+<p><a href="/it/zona-blu/">Regole della zona blu ›</a></p>
 
 
 <h2>Contrassegni a Berna</h2>
@@ -477,7 +479,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <h2>Altre città</h2>
 <ul class="links"><li><a href="/it/luzern/">Zona blu Lucerna</a></li><li><a href="/it/zuerich/">Zona blu Zurigo</a></li><li><a href="/it/stgallen/">Zona blu San Gallo</a></li><li><a href="/it/biel/">Zona blu Bienne</a></li><li><a class="alt" href="/it/">Tutte le città</a></li></ul>
 
-<p class="srcnote">Fonti: Geodati Città di Berna (consultati in diretta), ordinanza sulla segnaletica stradale (OSStr) art. 48 e allegato 3. Tutte le indicazioni senza garanzia, fa stato la segnaletica sul posto. Zona blu non è un’offerta della città di Berna.</p>
+<p class="srcnote">Fonti: Geodati Città di Berna (consultati in diretta), ordinanza sulla segnaletica stradale (OSStr) art. 48a e allegato 3. Tutte le indicazioni senza garanzia, fa stato la segnaletica sul posto. Zona blu non è un’offerta della città di Berna.</p>
 <div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>La mappa ti è stata utile?</h2><p>La mappa è gratuita e senza pubblicità. Se ti ha evitato una multa, mi farebbe piacere un caffè.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Con TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Con carta</a></div></div></div>
 <div class="sheetfoot"><button type="button" data-legal="impressum">Note legali</button><button type="button" data-legal="datenschutz">Protezione dei dati</button><button type="button" data-legal="haftung">Responsabilità e fonti</button><span>Non è un’offerta della città di Berna</span></div>
 </div>
@@ -495,14 +497,14 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <button class="x" data-close aria-label="Chiudi" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Note legali</h2>
+      <p class="lh">Note legali</p>
       <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
       <p><b>Responsabile del contenuto</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Berna, Svizzera<br>E-mail: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Zona blu (Blaue Zone) è un progetto privato e non commerciale. Non è un’offerta delle città di Berna, Lucerna, Zurigo, San Gallo e Bienne e non ha alcun legame con esse.</p>
       <p>Un sostegno volontario tramite TWINT o Buy Me a Coffee è una donazione senza controprestazione.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Protezione dei dati</h2>
+      <p class="lh">Protezione dei dati</p>
       <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
       <p>Questo sito non usa cookie e non salva dati personali. Nel tuo browser restano salvati solo la mappa di base scelta e l’ultima città visitata (localStorage).</p>
       <p><b>Statistica delle visite:</b> Per una statistica approssimativa delle pagine viste usiamo GoatCounter (goatcounter.com). Secondo il fornitore, GoatCounter non usa cookie e non salva in modo permanente dati personali. Vengono rilevati la pagina visitata, la pagina di provenienza, il browser, il sistema operativo, la dimensione dello schermo e il paese, senza riferimento a una persona.</p>
@@ -512,7 +514,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>La tua posizione è usata solo nel tuo browser e non viene trasmessa. Domande: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Responsabilità e fonti</h2>
+      <p class="lh">Responsabilità e fonti</p>
       <p><i>Traduzione della versione tedesca. In caso di divergenze fa stato la versione tedesca.</i></p>
       <p>Tutte le indicazioni senza garanzia. Fa stato sempre la segnaletica sul posto. Non si assume alcuna responsabilità per multe.</p>
       <p><b>Berna:</b> Geodati Città di Berna (posteggi pubblici, zone di parcheggio), consultati in diretta a ogni visita<span id="standTxt-bern"></span>. La città di Berna non garantisce questi dati; informazioni giuridicamente vincolanti sono fornite dalle autorità.</p>
@@ -521,7 +523,7 @@ h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>San Gallo:</b> Città di San Gallo, open data (posteggi e superfici di parcheggio), stato dei dati 5.7.2023, consultati a ogni visita. Uso libero con indicazione della fonte.</p>
       <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
       <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. L’occupazione indicata può differire dalla situazione sul posto.</p>
-      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48 e allegato 3.</p>
+      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48a e allegato 3.</p>
       <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>
     </div>
   </div>

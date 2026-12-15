@@ -108,6 +108,7 @@ main li{margin-bottom:6px}
 .tabs button[aria-selected="true"]{background:var(--ink-blue);color:#fff}
 .tabpane{font-size:15px;line-height:1.55;margin-top:18px;display:none}
 .tabpane.on{display:block}
+.tabpane .lh{font:700 24px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0 0 8px}
 .tabpane h2{font-size:24px;margin:0 0 8px}
 .tabpane p{margin:0 0 10px;font-size:15px}
 .tabpane a{color:var(--ink-blue)}
@@ -150,6 +151,7 @@ main li{margin-bottom:6px}
 <p>Les jours ouvrables, du lundi au samedi, le disque de stationnement est obligatoire de 8:00 à 19:00. On ne le règle pas sur l’heure exacte d’arrivée, mais sur le prochain trait de demi-heure. À partir de là, vous pouvez rester une heure.</p>
 <table class="rtab"><thead><tr><th>Arrivée</th><th>Disque sur</th><th>Repartir avant</th></tr></thead><tbody><tr><td>9:05</td><td>9:30</td><td>10:30</td></tr><tr><td>11:40</td><td>12:00</td><td>14:30 (règle de midi)</td></tr><tr><td>17:45</td><td>18:00</td><td>19:00</td></tr><tr><td>18:15</td><td>18:30</td><td>9:00 le jour ouvrable suivant</td></tr></tbody></table>
 <p>Le samedi est un jour ouvrable, le disque est donc aussi obligatoire ce jour-là. Les dimanches et jours fériés officiels, la restriction ne s’applique pas, sauf indication contraire sur un panneau complémentaire.</p>
+<p><a href="/fr/zone-bleue/">Règles de la zone bleue ›</a></p>
 
 <h2>Carte de stationnement pour la zone 3007/4</h2>
 <p>Si vous habitez dans une zone de stationnement bernoise, vous pouvez demander une carte de stationnement pour résidents auprès de la ville. Pour les visites, la ville délivre des cartes pour visiteurs. Avec une carte valable, vous pouvez stationner plus d’une heure dans la zone correspondante. La ville fixe les conditions et les prix :</p>
@@ -178,14 +180,14 @@ main li{margin-bottom:6px}
       <button class="x" data-close aria-label="Fermer" style="width:40px;height:40px">×</button>
     </div>
     <div class="tabpane" data-pane="impressum">
-      <h2>Mentions légales</h2>
+      <p class="lh">Mentions légales</p>
       <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
       <p><b>Responsable du contenu</b><br>Jeremie Schmid<br>Eigerstrasse 6<br>3007 Berne, Suisse<br>E-mail : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
       <p>Zone bleue (Blaue Zone) est un projet privé et non commercial. Ce n’est pas une offre des villes de Berne, Lucerne, Zurich, Saint-Gall et Bienne et il n’a aucun lien avec elles.</p>
       <p>Un soutien volontaire via TWINT ou Buy Me a Coffee est un don sans contrepartie.</p>
     </div>
     <div class="tabpane" data-pane="datenschutz">
-      <h2>Protection des données</h2>
+      <p class="lh">Protection des données</p>
       <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
       <p>Ce site ne place pas de cookies et n’enregistre lui-même aucune donnée personnelle. Seuls le fond de carte choisi et la dernière ville consultée restent enregistrés dans votre navigateur (localStorage).</p>
       <p><b>Statistique de visites :</b> Pour une statistique sommaire des pages vues, nous utilisons GoatCounter (goatcounter.com). Selon le fournisseur, GoatCounter ne place pas de cookies et n’enregistre pas durablement de données personnelles. Sont enregistrés la page consultée, la page de provenance, le navigateur, le système d’exploitation, la taille d’écran et le pays, sans lien avec une personne.</p>
@@ -195,7 +197,7 @@ main li{margin-bottom:6px}
       <p>Votre position n’est utilisée que dans votre navigateur et n’est pas transmise. Questions : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
-      <h2>Responsabilité et sources</h2>
+      <p class="lh">Responsabilité et sources</p>
       <p><i>Traduction de la version allemande. En cas de divergence, la version allemande fait foi.</i></p>
       <p>Toutes les indications sans garantie. Seule la signalisation sur place fait foi. Aucune responsabilité n’est assumée pour les amendes.</p>
       <p><b>Berne :</b> Géodonnées Ville de Berne (places publiques, zones de stationnement), consultées en direct à chaque visite<span id="standTxt-bern"></span>. La ville de Berne n’assume aucune garantie pour ces données ; seules les autorités donnent des renseignements juridiquement contraignants.</p>
@@ -204,7 +206,7 @@ main li{margin-bottom:6px}
       <p><b>Saint-Gall :</b> Ville de Saint-Gall, Open Data (places et surfaces de stationnement), état des données 5.7.2023, consultées à chaque visite. Utilisation libre avec indication de la source.</p>
       <p><b>Bienne :</b> Géodonnées Ville de Bienne, infrastructures et mobilité (places de stationnement publiques), reprises une fois par mois et stockées sur blauezonen.ch. Utilisation avec indication de la source.</p>
       <p><b>Parkings :</b> Berne : géodonnées Ville de Berne (parkings avec places libres). Zurich : système de guidage de la Ville de Zurich (pls-zh.ch), emplacements attribués via la recherche d’adresse de geo.admin.ch. Saint-Gall : Ville de Saint-Gall, Open Data (places libres, PLS), licence CC BY-NC, usage non commercial uniquement. Lucerne : géodonnées Ville de Lucerne (parkings publics), sans occupation. Bienne : géodonnées Ville de Bienne (parkings), état 12.05.2025, sans occupation. L’occupation affichée peut différer de la situation sur place.</p>
-      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48 et annexe 3.</p>
+      <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48a et annexe 3.</p>
       <p>Police : Barlow (SIL Open Font License). Bibliothèque cartographique : Leaflet (licence BSD).</p>
     </div>
   </div>
