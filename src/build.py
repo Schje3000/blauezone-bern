@@ -338,11 +338,18 @@ def lang_switch(key, lang):
     return f'<details class="langsw" id="langSw"><summary aria-label="{U[lang]["langsw"]}: {LANGNAME[lang]}">{lang.upper()}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul>{items}</ul></details>'
 
 
+def og_img(page, lang):
+    """Vorschaubild pro Sprache und Stadt (erzeugt mit scripts/make_og.py)."""
+    f = ROOT / "og" / f"{lang}-{page}.png"
+    return f"{BASE_URL}/og/{lang}-{page}.png" if f.exists() else f"{BASE_URL}/og.png"
+
+
 def common_rep(t, key, lang):
     rep = {
         "{{LANG}}": HTMLLANG[lang], "{{OGLOCALE}}": OGLOCALE[lang], "{{LP}}": PREFIX[lang],
         "{{HREFLANG}}": alt_links(key), "{{LANGSW}}": lang_switch(key, lang), "{{LEGAL}}": legal(lang),
         "{{CITIES_JSON}}": json.dumps(cities_l(lang), ensure_ascii=False),
+        "{{OGIMG}}": og_img(key.split("/")[0] if key else "home", lang),
     }
     for a, b in rep.items():
         t = t.replace(a, b)
@@ -560,7 +567,7 @@ def guide_page(lang):
     rep = {"{{LANG}}": HTMLLANG[lang], "{{OGLOCALE}}": OGLOCALE[lang], "{{LP}}": lp, "{{HREFLANG}}": alts, "{{LANGSW}}": langsw,
            "{{LEGAL}}": legal(lang), "{{TITLE}}": H.escape(g["title"]), "{{DESC}}": H.escape(g["desc"]), "{{URL}}": url, "{{BODY}}": body,
            "{{LD}}": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "{{BRAND}}": u["brand"],
-           "{{MAPURL}}": f"{lp}/", "{{BACK}}": H.escape(g["open_map"]), "{{GARLIVE}}": "null", "{{FREETXT}}": '""'}
+           "{{MAPURL}}": f"{lp}/", "{{BACK}}": H.escape(g["open_map"]), "{{OGIMG}}": og_img("home", lang), "{{GARLIVE}}": "null", "{{FREETXT}}": '""'}
     for a, b in rep.items():
         tpl = tpl.replace(a, b)
     assert "{{" not in tpl, "Platzhalter übrig in Ratgeber"
