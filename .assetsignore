@@ -1,0 +1,13 @@
+# Nicht ausliefern: Quellcode, Skripte, Konfiguration
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+src
+scripts
+data/zones.json
+__pycache__
+*.pyc
+node_modules
+.wrangler
