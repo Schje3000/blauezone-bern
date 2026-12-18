@@ -950,7 +950,7 @@ async function geocodePoi(text){
     .slice(0,4).map(f=>{const p=f.properties;return{label:[p.name,[p.street,p.housenumber].filter(Boolean).join(' '),p.city||p.locality].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],poi:true}});
 }
 async function geocodeAddr(text){
-  const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.qname.toLowerCase())||text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.qname));
+  const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&origins=address,zipcode,gg25,sn25&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.qname.toLowerCase())||text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.qname));
   const j=await fetch(url).then(r=>r.json());
   return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
 }
