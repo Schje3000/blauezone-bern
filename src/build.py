@@ -437,7 +437,7 @@ def zslug(name):
 
 def zone_names(key):
     import re
-    nat = lambda n: [int(x) if x.isdigit() else x for x in re.findall(r"\d+|\D+", n)]
+    nat = lambda n: [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.findall(r"\d+|\D+", n)]
     return sorted((z["name"] for z in ZDATA.get(key, {}).get("zones", [])), key=nat)
 
 
