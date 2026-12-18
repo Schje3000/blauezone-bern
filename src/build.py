@@ -22,6 +22,7 @@ CITIES = [
     {"key": "zuerich", "name": "Zürich", "live": True, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417]},
     {"key": "stgallen", "name": "St. Gallen", "live": True, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]},
     {"key": "biel", "name": "Biel/Bienne", "live": True, "short": "Live", "note": "Blaue Felder, monatlich aktualisiert", "badge": "Monatlich", "center": [47.1368, 7.2468]},
+    {"key": "geneve", "name": "Genf", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "center": [46.2017, 6.1466]},
 ]
 
 CITY_CONF = {
@@ -117,8 +118,26 @@ CITY_CONF["biel"] = {
     "desc": "Interaktive Karte aller blauen Parkfelder in Biel/Bienne, mit Adresssuche und Parkscheiben-Rechner. Daten der Stadt Biel, monatlich aktualisiert.",
     "ogdesc": "Wo darf ich in Biel/Bienne mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Parkscheiben-Rechner.",
 }
-
-
+CITY_CONF["geneve"] = {
+    "key": "geneve", "name": "Genf", "center": [46.2017, 6.1466], "zoom": 15,
+    "source": "Geodaten Kanton Genf (SITG)",
+    "liveTxt": "live vom Kanton Genf (SITG)",
+    "order": {"url": "https://www.geneve-parking.ch", "by": "Fondation des Parkings, Genf"},
+    "src": {"url": "https://vector.sitg.ge.ch/arcgis/rest/services/OTC_STATIONNEMENT_V_PUBLIQUE/FeatureServer/0",
+            "fields": "OBJECTID,TYPE_STATIONNEMENT,NOMBRE_PLACES", "oid": "OBJECTID"},
+    "zones": {"url": "https://vector.sitg.ge.ch/arcgis/rest/services/OTC_MACARON/FeatureServer/0",
+              "fields": "ZONE_MACARON,NOM_SECTEUR", "oid": "SITG_ADM.OTC_MACARON.FID"},
+    "layers": [
+        {"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": True, "where": "TYPE_STATIONNEMENT = 'Gratuit 60 min'"},
+        {"key": "kurz", "name": "Gratis mit anderer Höchstdauer", "color": "#7a5bc7", "on": False,
+         "where": "TYPE_STATIONNEMENT IN ('Gratuit 30 min','Gratuit 120 min','Gratuit 180 min','Gratuit 240 min','Gratuit 8 heures','Gratuit 15 heures')"},
+        {"key": "frei", "name": "Gratis ohne Zeitlimit", "color": "#2a9d5c", "on": False, "where": "TYPE_STATIONNEMENT = 'Gratuit illimité'"},
+        {"key": "paid", "name": "Gebührenpflichtig", "color": "#e07a1f", "on": False, "where": "TYPE_STATIONNEMENT LIKE 'Payant%'"},
+    ],
+    "title": "Blaue Zone Genf: Karte aller blauen Parkfelder und Macaron-Zonen",
+    "desc": "Interaktive Karte aller blauen Parkfelder in Genf und den umliegenden Gemeinden, mit Macaron-Zonen, Adresssuche und Parkscheiben-Rechner. Live-Daten des Kantons Genf.",
+    "ogdesc": "Wo darf ich in Genf mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Macaron-Zonen und Parkscheiben-Rechner.",
+}
 
 
 INFO = {
@@ -169,6 +188,17 @@ INFO["biel"] = {
 }
 
 
+INFO["geneve"] = {
+    "felder": "rund 27 000", "zonen": "53", "zonen_txt": "Macaron-Zonen",
+    "zones": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "2", "5", "8", "12", "13", "14", "16", "17", "18A", "18B", "19", "22B", "23A", "25", "26", "28A", "28B", "30A", "30B", "30C", "31A", "33A", "34", "36", "40A", "40B", "40C", "40D", "41", "43A", "43B", "43C", "44A", "44B", "44C", "45"],
+    "zone_intro": "In der Stadt Genf tragen die Macaron-Zonen Buchstaben von A bis Q, in den Gemeinden Zahlen, zum Beispiel 8 für Carouge. In den Geodaten des Kantons gibt es diese Zonen:",
+    "sunday": "",
+    "live_txt": "live aus den Geodaten des Kantons Genf (SITG), für die Stadt Genf und die umliegenden Gemeinden",
+    "karten": '<p>Wer in einer Genfer Macaron-Zone wohnt oder dort ein Geschäft hat, kann bei der Fondation des Parkings einen Macaron kaufen. Damit darfst du auf den blauen Feldern deiner Zone ohne Zeitlimit parkieren. Für einen halben oder ganzen Tag gibt es zusätzlich Tages-Macarons für alle, digital über Multipark. In der Altstadt gelten sie nicht. Bedingungen und Preise legt der Kanton fest:</p>\n<ul><li><a href="https://www.geneve-parking.ch" target="_blank" rel="noopener">Fondation des Parkings (auf Französisch)</a></li><li><a href="https://www.multipark.ch" target="_blank" rel="noopener">Multipark, Tages-Macarons (auf Französisch)</a></li></ul>',
+    "laenger": "Mit einem Macaron der Fondation des Parkings für deine Zone oder mit einem Tages-Macaron über Multipark. Sonst bleiben gebührenpflichtige Felder oder ein Parkhaus.",
+    "extra": '<h2>Blaue Zone in Genf</h2>\n<p>In Genf gilt die blaue Zone wie in der übrigen Schweiz: werktags von 8 bis 19 Uhr eine Stunde mit Parkscheibe. Die Karte zeigt neben der Stadt Genf auch die umliegenden Gemeinden, für die der Kanton Daten erfasst. Einzelne Zonen ausserhalb der Stadt sind weiss statt blau markiert oder erlauben mit Parkscheibe drei Stunden oder länger. Diese Felder findest du unter „Weitere Parkmöglichkeiten“. Massgebend ist die Signalisation vor Ort.</p>',
+}
+
 
 TWINT = "https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM."
 HEART = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg>'
@@ -187,7 +217,7 @@ def conf_l(key, lang):
     c = json.loads(json.dumps(CITY_CONF[key]))
     if lang != "de":
         tr = CONF_TR[key][lang]
-        for k in ("source", "title", "desc", "ogdesc", "blueSub", "night"):
+        for k in ("source", "title", "desc", "ogdesc", "blueSub", "night", "liveTxt"):
             if k in tr:
                 c[k] = tr[k]
         for l, nm in zip(c["layers"], tr["layers"]):
@@ -358,7 +388,7 @@ def common_rep(t, key, lang):
 
 def city_page(key, lang):
     c = conf_l(key, lang)
-    conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night")}
+    conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night", "liveTxt")}
     layers = []
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}

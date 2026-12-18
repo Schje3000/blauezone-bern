@@ -175,4 +175,10 @@ ZCITY = {
         "en": {"src": "City of Lucerne", "order": "by the City of Lucerne (parking authorisation, digitally via the Parkingpay app)"},
         "it": {"src": "Città di Lucerna", "order": "presso la Città di Lucerna (autorizzazione di parcheggio, in digitale tramite l’app Parkingpay)"},
     },
+    "geneve": {
+        "de": {"src": "Kanton Genf (SITG)", "order": "bei der Fondation des Parkings in Genf"},
+        "fr": {"src": "Canton de Genève (SITG)", "order": "auprès de la Fondation des Parkings à Genève"},
+        "en": {"src": "Canton of Geneva (SITG)", "order": "from the Fondation des Parkings in Geneva"},
+        "it": {"src": "Cantone di Ginevra (SITG)", "order": "presso la Fondation des Parkings a Ginevra"},
+    },
 }

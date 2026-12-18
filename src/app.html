@@ -559,11 +559,17 @@ const NORM={
   stgallen:p=>({n:p.anzahl_pp,typ:p.markierungsart||'Parkfeld'}),
   biel:p=>{const m=String(p.stand||'').match(/(\d+)\.(\d+)\.(\d{4})/);return{n:p.n,typ:p.farbe==='blau'?'Blaue Zone':'Weiss markiert',stand:m?Date.UTC(+m[3],m[2]-1,+m[1]):0}},
   zuerich:p=>{const line=p.laenge!==undefined&&p.art===undefined;const t0=p.art||p.typ||'Parkfeld';const t=({'Parkscheibe':'Weiss mit Parkscheibe','Standard':'Gebührenpflichtig'})[t0]||t0;return{n:line?0:1,len:line?Math.round(p.laenge||0):0,typ:t,maxdauer:p.parkdauer||null,bez:p.bezeichnung||'',stand:p.stand?Date.parse(p.stand):0}},
+  geneve:p=>{const t=p.TYPE_STATIONNEMENT||'',m=t.match(/(\d+)\s*(min|heure)/),mins=m?+m[1]*(m[2]==='heure'?60:1):0,n=p.NOMBRE_PLACES;
+    if(/^Payant/.test(t))return{n,typ:'',maxdauer:mins||null};
+    if(/illimit/.test(t))return{n,typ:'',rule:{head:'Kein Zeitlimit',sub:'Massgebend ist die Signalisation vor Ort.'}};
+    if(mins===60)return{n,typ:''};
+    return{n,typ:'',rule:{head:hrs(mins)+' gratis',sub:'Mit Parkscheibe oder nach Tafel vor Ort'}}},
   luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,disc:/Parkscheibe/i.test(t),typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
 };
 const ZNORM={
   bern:p=>p.PKZ_name?{name:p.PKZ_name,sunday:p.Info_beschrieb==='Auch Sonntags',blue:true}:null,
-  luzern:p=>p.NAME?{name:String(p.NAME).replace(/^Zone\s+/,''),typ:p.PP_TYP_TEXT,blue:/blau/i.test(p.PP_TYP_TEXT||'')}:null
+  luzern:p=>p.NAME?{name:String(p.NAME).replace(/^Zone\s+/,''),typ:p.PP_TYP_TEXT,blue:/blau/i.test(p.PP_TYP_TEXT||'')}:null,
+  geneve:p=>p.ZONE_MACARON?{name:String(p.ZONE_MACARON).trim(),typ:String(p.NOM_SECTEUR||'').trim(),blue:true}:null
 };
 const wfsCache={};
 async function loadLayer(src,onPage){
@@ -631,6 +637,7 @@ function tariff(t){
   return {head:head||String(t),sub:[w,...new Set(rest)].filter(Boolean).join(' · ')};
 }
 function ruleOf(p,z){
+  if(p.rule)return p.rule;
   const k=p.k,r=p.regel||'';
   if(k==='paid'){
     if(p.gebuehr){const t=tariff(p.gebuehr);const lim=(r.match(/Max\. Parkdauer ([^/]+?)(?: \d+ bis \d+| u\.|$)/)||[])[1];return{head:t.head,sub:[t.sub,lim?'höchstens '+lim.trim():''].filter(Boolean).join(' · ')}}
@@ -713,6 +720,10 @@ async function loadGarages(){
     const t=hhmm(new Date());
     return G.list.map(g=>{const l=live[g.id];return{n:g.n,a:g.a,ll:g.ll,cap:null,free:l&&l.st==='open'?l.free:null,closed:!!(l&&l.st!=='open'),t:l?t:'',kind:/^Parkplatz/.test(g.n)?'Parkplatz':''}});
   }
+  if(G.type==='geneve'){
+    const j=await J(G.url+'/query?where='+encodeURIComponent(G.where)+'&outFields=NOM,NB_PL_PUBLIQUES,INT_EXT,VOCATION,LIEN_WWW&returnGeometry=true&outSR=4326&f=geojson');
+    return(j.features||[]).filter(f=>f.geometry&&f.properties.NOM).map(f=>{const p=f.properties;return{n:String(p.NOM).trim(),a:'',ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],cap:p.NB_PL_PUBLIQUES||null,free:null,url:p.LIEN_WWW,kind:/relais|CFF/i.test(p.VOCATION||'')?'P+R':p.INT_EXT==='Extérieur'?'Parkplatz':''}});
+  }
   return G.list.map(g=>({n:g.n,a:g.a,ll:g.ll,cap:g.cap,free:null,kind:g.out?'Parkplatz':''}));
 }
 function garLevel(g){if(g.closed)return'full';if(g.free==null)return'';const r=g.cap?g.free/g.cap:null;return(r!=null?r<.05:g.free<10)||g.free<=3?'full':(r!=null?r<.15:g.free<40)?'mid':'ok'}
@@ -775,7 +786,7 @@ async function init(){
     buildLayerList();
     initGarages();
     {const m=location.hash.match(/^#zone=(.+)$/);if(m)setTimeout(()=>focusZone(decodeURIComponent(m[1])),300)}
-    setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
+    setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:C.liveTxt?`${fmt(LAYERS[0].count)} blaue Parkfelder, ${C.liveTxt}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true)}

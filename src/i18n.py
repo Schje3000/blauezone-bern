@@ -14,10 +14,16 @@ CITYNAME = {
     "zuerich": {"de": "Zürich", "fr": "Zurich", "en": "Zurich", "it": "Zurigo"},
     "stgallen": {"de": "St. Gallen", "fr": "Saint-Gall", "en": "St. Gallen", "it": "San Gallo"},
     "biel": {"de": "Biel/Bienne", "fr": "Bienne", "en": "Biel/Bienne", "it": "Bienne"},
+    "geneve": {"de": "Genf", "fr": "Genève", "en": "Geneva", "it": "Ginevra"},
 }
 
 # (deutsch, französisch, englisch, italienisch)
 APP = [
+    # Genf (Kanton, SITG)
+    ("'Kein Zeitlimit'", "'Sans limite de durée'", "'No time limit'", "'Senza limite di tempo'"),
+    ("hrs(mins)+' gratis'", "hrs(mins)+' gratuites'", "hrs(mins)+' free'", "hrs(mins)+' gratis'"),
+    ("'Mit Parkscheibe oder nach Tafel vor Ort'", "'Avec disque ou selon le panneau sur place'", "'With a parking disc or as shown on the sign'", "'Con disco orario o secondo il cartello sul posto'"),
+    ("`${fmt(LAYERS[0].count)} blaue Parkfelder, ${C.liveTxt}`", "`${fmt(LAYERS[0].count)} places bleues, ${C.liveTxt}`", "`${fmt(LAYERS[0].count)} blue parking spaces, ${C.liveTxt}`", "`${fmt(LAYERS[0].count)} posteggi blu, ${C.liveTxt}`"),
     ('aria-label="Karte der blauen Zonen in {{NAME}}"', 'aria-label="Carte des zones bleues à {{NAME}}"', 'aria-label="Map of the blue zones in {{NAME}}"', 'aria-label="Mappa delle zone blu a {{NAME}}"'),
     ("Stadt wechseln, aktuell {{NAME}}", "Changer de ville, actuellement {{NAME}}", "Change city, currently {{NAME}}", "Cambia città, attuale {{NAME}}"),
     ("$('q').placeholder='Adresse'", "$('q').placeholder='Adresse'", "$('q').placeholder='Address'", "$('q').placeholder='Indirizzo'"),
@@ -196,7 +202,7 @@ HOME = [
     ('/blaue-zone/">Alle Regeln und Bussen ›', '/zone-bleue/">Toutes les règles et amendes ›', '/blue-zone/">All rules and fines ›', '/zona-blu/">Tutte le regole e le multe ›'),
     ("Wo und wie lange darf ich parkieren?", "Où et combien de temps puis-je stationner ?", "Where and how long can I park?", "Dove e per quanto posso parcheggiare?"),
     ("Blaue Parkfelder, Parkkartenzonen und Parkscheiben-Rechner für Schweizer Städte. Mit offenen Daten der Städte.", "Places bleues, zones de stationnement et calculateur de disque pour les villes suisses. Avec les données ouvertes des villes.", "Blue parking spaces, permit zones and a parking disc calculator for Swiss cities. Using the cities’ open data.", "Posteggi blu, zone di parcheggio e calcolatore del disco orario per le città svizzere. Con i dati aperti delle città."),
-    ("Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Daten der Städte Bern, Luzern, Zürich, St. Gallen und Biel/Bienne, weitere Schweizer Städte folgen.", "Carte des places bleues et des zones de stationnement avec calculateur de disque. Données des villes de Berne, Lucerne, Zurich, Saint-Gall et Bienne.", "Map of blue parking spaces and permit zones with a parking disc calculator. Data from Bern, Lucerne, Zurich, St. Gallen and Biel/Bienne.", "Mappa dei posteggi blu e delle zone di parcheggio con calcolatore del disco orario. Dati di Berna, Lucerna, Zurigo, San Gallo e Bienne."),
+    ("Karte der blauen Parkfelder und Parkkartenzonen mit Parkscheiben-Rechner. Daten der Städte Bern, Luzern, Zürich, St. Gallen, Biel/Bienne und Genf, weitere Schweizer Städte folgen.", "Carte des places bleues et des zones de stationnement avec calculateur de disque. Données des villes de Berne, Lucerne, Zurich, Saint-Gall, Bienne et Genève.", "Map of blue parking spaces and permit zones with a parking disc calculator. Data from Bern, Lucerne, Zurich, St. Gallen, Biel/Bienne and Geneva.", "Mappa dei posteggi blu e delle zone di parcheggio con calcolatore del disco orario. Dati di Berna, Lucerna, Zurigo, San Gallo, Bienne e Ginevra."),
     ("Blaue Zone: Wo und wie lange darf ich parkieren? Karte für Schweizer Städte", "Zone bleue : où et combien de temps puis-je stationner ? Carte pour les villes suisses", "Blue zone: where and how long can I park? Map for Swiss cities", "Zona blu: dove e per quanto posso parcheggiare? Mappa per le città svizzere"),
     ('content="Blaue Zone: Wo und wie lange darf ich parkieren?"', 'content="Zone bleue : où et combien de temps puis-je stationner ?"', 'content="Blue zone: where and how long can I park?"', 'content="Zona blu: dove e per quanto posso parcheggiare?"'),
     (">Mein Standort<", ">Ma position<", ">My location<", ">La mia posizione<"),

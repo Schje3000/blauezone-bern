@@ -3,6 +3,7 @@
 # Zürich: Live-Belegung aus dem Parkleitsystem (pls-zh.ch), der Feed hat aber keine
 #   Koordinaten. Die Standorte stammen einmalig aus der Adresssuche von geo.admin.ch
 #   (Stand 14.12.2026).
+# Genf: Parkings des Kantons (SITG, OTC_PARKING), öffentliche Parkhäuser und P+R, ohne Belegung.
 # Biel: Datensatz "Parkings" (A421) der Stadt Biel, Stand 12.05.2025, ohne Belegung.
 
 ZUERICH = [
@@ -98,4 +99,8 @@ def garages_conf(key, lang):
                 "list": [{"n": nf if fr else n, "a": af if fr else a, "cap": cap,
                           "out": lage == "Aussenparkplatz", "ll": [la, lo]}
                          for n, nf, a, af, cap, lage, la, lo in BIEL]}
+    if key == "geneve":
+        return {"type": "geneve", "live": False,
+                "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OTC_PARKING/FeatureServer/0",
+                "where": "(VOCATION LIKE '%ublic%' AND INT_EXT <> 'Extérieur') OR VOCATION LIKE '%relais%' OR VOCATION LIKE 'CFF%'"}
     return None

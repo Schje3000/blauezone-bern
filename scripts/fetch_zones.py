@@ -1,4 +1,4 @@
-"""Wertet die Parkkartenzonen von Bern und Luzern aus und schreibt data/zones.json.
+"""Wertet die Parkkartenzonen von Bern, Luzern und Genf (Macaron-Zonen) aus und schreibt data/zones.json.
 
 Pro Zone: Zahl der blauen (Bern zusätzlich weissen) Parkfelder, Quartiere, Nachbarzonen,
 Mittelpunkt, Ausdehnung und die nächsten Parkhäuser. Quelle sind die offenen Geodaten
@@ -11,6 +11,7 @@ import datetime, json, math, pathlib, sys, urllib.parse, urllib.request
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "zones.json"
 BE = "https://map.bern.ch/arcgis/rest/services/Geoportal/"
 LU = "https://map.stadtluzern.ch/server/rest/services/OGD/"
+GE = "https://vector.sitg.ge.ch/arcgis/rest/services/"
 
 CITIES = {
     "bern": {
@@ -36,6 +37,19 @@ CITIES = {
         "gar": {"url": LU + "oeffentliches_parkhaus/MapServer/0", "fields": "NAME,PP_ZAHL", "name": "NAME",
                 "cap": lambda p: p.get("PP_ZAHL")},
     },
+    "geneve": {
+        "lat": 46.2, "nd": 30, "min": 15000,
+        "zones": {"url": GE + "OTC_MACARON/FeatureServer/0", "where": "1=1", "fields": "ZONE_MACARON,NOM_SECTEUR",
+                  "name": lambda p: str(p.get("ZONE_MACARON") or "").strip() or None, "sunday": lambda p: False},
+        "q": {"url": GE + "OCS_SECTEURS_STATISTIQUES/FeatureServer/0", "field": "NOM_SECTEUR"},
+        "layers": [
+            {"key": "blau", "url": GE + "OTC_STATIONNEMENT_V_PUBLIQUE/FeatureServer/0", "where": "TYPE_STATIONNEMENT = 'Gratuit 60 min'",
+             "fields": "OBJECTID,NOMBRE_PLACES", "n": "NOMBRE_PLACES"},
+        ],
+        "gar": {"url": GE + "OTC_PARKING/FeatureServer/0", "fields": "NOM,NB_PL_PUBLIQUES", "name": "NOM",
+                "where": "(VOCATION LIKE '%ublic%' AND INT_EXT <> 'Extérieur') OR VOCATION LIKE '%relais%' OR VOCATION LIKE 'CFF%'",
+                "cap": lambda p: p.get("NB_PL_PUBLIQUES") or None},
+    },
 }
 
 
@@ -51,7 +65,8 @@ def query(url, where, fields):
     feats = j.get("features") or []
     more = lambda k: k.get("exceededTransferLimit") or (k.get("properties") or {}).get("exceededTransferLimit")
     if more(j):
-        off = len(feats)
+        # Ungeordnete erste Seite verwerfen und sortiert von vorne laden, sonst drohen Lücken oder Doppelte
+        feats, off = [], 0
         while True:
             k = get(base + f"&resultOffset={off}&resultRecordCount=1000&orderByFields=OBJECTID")
             f = k.get("features") or []
@@ -120,7 +135,7 @@ def stats(cfg):
         name = cfg["zones"]["name"](p)
         if name and f.get("geometry"):
             zf.append({"name": name, "sunday": cfg["zones"]["sunday"](p), "g": f["geometry"]})
-    qf = [{"n": f["properties"][cfg["q"]["field"]], "g": f["geometry"]} for f in query(cfg["q"]["url"], "1=1", cfg["q"]["field"]) if f.get("geometry")]
+    qf = [{"n": str(f["properties"][cfg["q"]["field"]]).strip(), "g": f["geometry"]} for f in query(cfg["q"]["url"], "1=1", cfg["q"]["field"]) if f.get("geometry") and f["properties"].get(cfg["q"]["field"])]
     res, order = {}, []
     for z in zf:
         if z["name"] not in res:
@@ -192,10 +207,10 @@ def stats(cfg):
             if near(A, B):
                 A["nb"].append(b)
     gs = []
-    for f in query(cfg["gar"]["url"], "1=1", cfg["gar"]["fields"]):
+    for f in query(cfg["gar"]["url"], cfg["gar"].get("where", "1=1"), cfg["gar"]["fields"]):
         p = f.get("properties") or {}
         if p.get(cfg["gar"]["name"]) and f.get("geometry"):
-            gs.append({"n": p[cfg["gar"]["name"]], "cap": cfg["gar"]["cap"](p), "ll": f["geometry"]["coordinates"]})
+            gs.append({"n": str(p[cfg["gar"]["name"]]).strip(), "cap": cfg["gar"]["cap"](p), "ll": f["geometry"]["coordinates"]})
     out = []
     for k in order:
         r = res[k]
@@ -217,7 +232,7 @@ def stats(cfg):
 def main():
     new = {k: stats(cfg) for k, cfg in CITIES.items()}
     for k, v in new.items():
-        if not v["zones"] or v["meta"]["blau"]["tot"] < (5000 if k == "bern" else 800):
+        if not v["zones"] or v["meta"]["blau"]["tot"] < CITIES[k].get("min", 5000 if k == "bern" else 800):
             sys.exit(f"{k}: zu wenige Daten, nichts geschrieben ({v['meta']})")
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     if all(old.get(k) == v for k, v in new.items()):

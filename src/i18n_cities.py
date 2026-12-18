@@ -56,6 +56,17 @@ CONF_TR = {
                "blueSub": "lun a sab, dalle 8 alle 19 · più a lungo con il contrassegno di settore della città",
                "title": "Zona blu Bienne: mappa di tutti i posteggi blu", "desc": "Mappa interattiva di tutti i posteggi blu di Bienne, con ricerca di indirizzi e calcolatore del disco orario. Dati della città, aggiornati ogni mese.", "ogdesc": "Dove e per quanto posso parcheggiare con il disco orario a Bienne? Mappa di tutti i posteggi blu con calcolatore."},
     },
+    "geneve": {
+        "fr": {"source": "Géodonnées du canton de Genève (SITG)", "liveTxt": "en direct du canton de Genève (SITG)",
+               "layers": ["Zone bleue", "Gratuit, autre durée maximale", "Gratuit sans limite de durée", "Payant"], "order_by": "Fondation des Parkings, Genève",
+               "title": "Zone bleue Genève : carte des places bleues et zones macaron", "desc": "Carte interactive de toutes les places bleues à Genève et dans les communes voisines, avec zones macaron, recherche d’adresse et calculateur de disque. Données en direct du canton de Genève.", "ogdesc": "Où et combien de temps puis-je stationner avec le disque à Genève ? Carte de toutes les places bleues avec zones macaron et calculateur de disque."},
+        "en": {"source": "Canton of Geneva geodata (SITG)", "liveTxt": "live from the canton of Geneva (SITG)",
+               "layers": ["Blue zone", "Free, other time limit", "Free, no time limit", "Paid"], "order_by": "Fondation des Parkings, Geneva",
+               "title": "Blue zone Geneva: map of all blue parking spaces and macaron zones", "desc": "Interactive map of all blue parking spaces in Geneva and neighbouring municipalities, with macaron zones, address search and a parking disc calculator. Live data from the canton of Geneva.", "ogdesc": "Where and how long can I park with a parking disc in Geneva? Map of all blue parking spaces with macaron zones and a disc calculator."},
+        "it": {"source": "Geodati del Cantone di Ginevra (SITG)", "liveTxt": "in diretta dal Cantone di Ginevra (SITG)",
+               "layers": ["Zona blu", "Gratis, altra durata massima", "Gratis senza limite di tempo", "A pagamento"], "order_by": "Fondation des Parkings, Ginevra",
+               "title": "Zona blu Ginevra: mappa dei posteggi blu e delle zone macaron", "desc": "Mappa interattiva di tutti i posteggi blu a Ginevra e nei comuni vicini, con zone macaron, ricerca di indirizzi e calcolatore del disco orario. Dati in diretta del Cantone di Ginevra.", "ogdesc": "Dove e per quanto posso parcheggiare con il disco orario a Ginevra? Mappa di tutti i posteggi blu con zone macaron e calcolatore."},
+    },
 }
 
 # Kurztexte für die Städteliste (note, badge)
@@ -65,6 +76,7 @@ CITY_NOTE = {
     "zuerich": {"fr": "Places et bandes bleues", "en": "Blue spaces and strips", "it": "Posteggi e strisce blu"},
     "stgallen": {"fr": "Zone bleue étendue", "en": "Extended blue zone", "it": "Zona blu estesa"},
     "biel": {"fr": "Places bleues, mises à jour chaque mois", "en": "Blue spaces, updated monthly", "it": "Posteggi blu, aggiornati ogni mese"},
+    "geneve": {"fr": "Places bleues et zones macaron", "en": "Blue spaces and macaron zones", "it": "Posteggi blu e zone macaron"},
 }
 CITY_BADGE = {
     "stgallen": {"fr": "Données 2023", "en": "Data 2023", "it": "Dati 2023"},
@@ -147,5 +159,25 @@ INFO_TR = {
                "live_txt": "dai geodati della città, aggiornati ogni mese",
                "extra": '<h2>Contrassegni di settore a Bienne</h2>\n<p>Secondo l’ordinanza sul parcheggio della città, la zona blu di Bienne vale da lunedì a sabato, dalle 8 alle 19. Chi abita nel quartiere può sostare più a lungo con il contrassegno di settore della città. Condizioni e prezzi li stabilisce la città.</p>\n<p>La mappa riprende i dati della città una volta al mese. Le modifiche più recenti mancano fino al prossimo aggiornamento. Fa stato la segnaletica sul posto.</p>',
                "laenger": "Con un contrassegno di settore della città di Bienne per il tuo quartiere. Altrimenti restano i posteggi a pagamento o un autosilo."},
+    },
+    "geneve": {
+        "fr": {"felder": "environ 27 000", "zonen_txt": "zones macaron",
+               "zone_intro": "En ville de Genève, les zones macaron portent des lettres de A à Q, dans les communes des numéros, par exemple 8 pour Carouge. Les géodonnées du canton contiennent ces zones :",
+               "live_txt": "en direct des géodonnées du canton de Genève (SITG), pour la ville de Genève et les communes voisines",
+               "karten": '<p>Si vous habitez ou tenez un commerce dans une zone macaron genevoise, vous pouvez acheter un macaron auprès de la Fondation des Parkings. Il vous permet de stationner sans limite de durée sur les places bleues de votre zone. Pour une demi-journée ou une journée, des macarons journaliers sont aussi en vente pour tous, en ligne via Multipark. Ils ne sont pas valables en Vieille-Ville. Le canton fixe les conditions et les prix :</p>\n<ul><li><a href="https://www.geneve-parking.ch" target="_blank" rel="noopener">Fondation des Parkings</a></li><li><a href="https://www.multipark.ch" target="_blank" rel="noopener">Multipark, macarons journaliers</a></li></ul>',
+               "laenger": "Avec un macaron de la Fondation des Parkings pour votre zone ou avec un macaron journalier via Multipark. Sinon, il reste les places payantes ou un parking.",
+               "extra": '<h2>Zone bleue à Genève</h2>\n<p>À Genève, la zone bleue suit la règle valable dans toute la Suisse : en semaine de 8 h à 19 h, une heure avec le disque. Outre la ville de Genève, la carte montre les communes voisines pour lesquelles le canton saisit des données. Certaines zones hors de la ville sont marquées en blanc plutôt qu’en bleu ou permettent trois heures ou plus avec le disque. Vous trouvez ces places sous « Autres options de stationnement ». Seule la signalisation sur place fait foi.</p>'},
+        "en": {"felder": "around 27,000", "zonen_txt": "macaron zones",
+               "zone_intro": "In the city of Geneva the macaron zones carry letters from A to Q, in the municipalities numbers, for example 8 for Carouge. The canton’s geodata contains these zones:",
+               "live_txt": "live from the geodata of the canton of Geneva (SITG), for the city of Geneva and neighbouring municipalities",
+               "karten": '<p>If you live or run a business in a Geneva macaron zone, you can buy a macaron from the Fondation des Parkings. It lets you park without a time limit on the blue spaces of your zone. For half a day or a full day, day macarons are also available to everyone, online via Multipark. They are not valid in the Old Town. The canton sets the conditions and prices:</p>\n<ul><li><a href="https://www.geneve-parking.ch" target="_blank" rel="noopener">Fondation des Parkings (in French)</a></li><li><a href="https://www.multipark.ch" target="_blank" rel="noopener">Multipark, day macarons (in French)</a></li></ul>',
+               "laenger": "With a macaron from the Fondation des Parkings for your zone or with a day macaron via Multipark. Otherwise, paid spaces or a car park remain.",
+               "extra": '<h2>Blue zone in Geneva</h2>\n<p>In Geneva the blue zone follows the rule that applies across Switzerland: on working days from 8:00 to 19:00, one hour with the parking disc. Besides the city of Geneva, the map shows the neighbouring municipalities for which the canton records data. Some zones outside the city are marked white instead of blue or allow three hours or more with the disc. You will find these spaces under “More parking options”. The signs on site take precedence.</p>'},
+        "it": {"felder": "circa 27 000", "zonen_txt": "zone macaron",
+               "zone_intro": "Nella città di Ginevra le zone macaron portano lettere dalla A alla Q, nei comuni numeri, per esempio 8 per Carouge. I geodati del Cantone contengono queste zone:",
+               "live_txt": "in diretta dai geodati del Cantone di Ginevra (SITG), per la città di Ginevra e i comuni vicini",
+               "karten": '<p>Se abiti o hai un’attività in una zona macaron di Ginevra, puoi acquistare un macaron presso la Fondation des Parkings. Ti permette di parcheggiare senza limite di tempo sui posteggi blu della tua zona. Per mezza giornata o una giornata intera ci sono anche macaron giornalieri per tutti, online tramite Multipark. Non valgono nella Città vecchia. Condizioni e prezzi li stabilisce il Cantone:</p>\n<ul><li><a href="https://www.geneve-parking.ch" target="_blank" rel="noopener">Fondation des Parkings (in francese)</a></li><li><a href="https://www.multipark.ch" target="_blank" rel="noopener">Multipark, macaron giornalieri (in francese)</a></li></ul>',
+               "laenger": "Con un macaron della Fondation des Parkings per la tua zona o con un macaron giornaliero tramite Multipark. Altrimenti restano i posteggi a pagamento o un autosilo.",
+               "extra": '<h2>Zona blu a Ginevra</h2>\n<p>A Ginevra la zona blu segue la regola valida in tutta la Svizzera: nei giorni feriali dalle 8 alle 19, un’ora con il disco orario. Oltre alla città di Ginevra, la mappa mostra i comuni vicini per i quali il Cantone rileva dati. Alcune zone fuori città sono segnate in bianco invece che in blu o permettono tre ore o più con il disco. Trovi questi posteggi sotto «Altre opzioni di parcheggio». Fa stato la segnaletica sul posto.</p>'},
     },
 }
