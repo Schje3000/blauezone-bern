@@ -41,7 +41,7 @@ CITIES = {
         "lat": 46.2, "nd": 30, "min": 15000,
         "zones": {"url": GE + "OTC_MACARON/FeatureServer/0", "where": "1=1", "fields": "ZONE_MACARON,NOM_SECTEUR",
                   "name": lambda p: str(p.get("ZONE_MACARON") or "").strip() or None, "sunday": lambda p: False},
-        "q": {"url": GE + "OCS_SECTEURS_STATISTIQUES/FeatureServer/0", "field": "NOM_SECTEUR"},
+        "q": {"url": GE + "OCS_SOUS_SECTEURS_STATISTIQUES/FeatureServer/0", "field": "NOM_SOUS_SECTEUR"},
         "layers": [
             {"key": "blau", "url": GE + "OTC_STATIONNEMENT_V_PUBLIQUE/FeatureServer/0", "where": "TYPE_STATIONNEMENT = 'Gratuit 60 min'",
              "fields": "OBJECTID,NOMBRE_PLACES", "n": "NOMBRE_PLACES"},

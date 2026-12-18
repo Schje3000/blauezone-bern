@@ -438,7 +438,8 @@ def zslug(name):
 def zone_names(key):
     import re
     nat = lambda n: [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.findall(r"\d+|\D+", n)]
-    return sorted((z["name"] for z in ZDATA.get(key, {}).get("zones", [])), key=nat)
+    # Zonen ohne Felder in den Daten bekommen keine eigene Seite
+    return sorted((z["name"] for z in ZDATA.get(key, {}).get("zones", []) if any(z["counts"].values())), key=nat)
 
 
 def nfmt(n, lang):
@@ -462,6 +463,13 @@ def zone_page(key, lang, z):
     import html as H
     from urllib.parse import quote
     t = Z[lang]; u = U[lang]; c = conf_l(key, lang); i = info_l(key, lang); zc = ZCITY[key][lang]
+    if zc.get("repl"):  # eigene Begriffe je Stadt, z.B. Macaron in Genf
+        t = dict(t)
+        for k, v in t.items():
+            if isinstance(v, str):
+                for x, y in zc["repl"]:
+                    v = v.replace(x, y)
+                t[k] = v
     n = c["name"]; lp = PREFIX[lang]; name = z["name"]; slug = zslug(name)
     pkey = f"{key}/{slug}"
     url = page_url(pkey, lang)
@@ -632,7 +640,9 @@ if __name__ == "__main__":
             u = city_page(k, lang)
             if not CITY_CONF[k].get("hidden"):
                 urls.append(u)
+            names = set(zone_names(k))
             for z in ZDATA.get(k, {}).get("zones", []):
-                urls.append(zone_page(k, lang, z))
+                if z["name"] in names:
+                    urls.append(zone_page(k, lang, z))
     seo(urls)
     print("gebaut:", len(urls), "Seiten in", ", ".join(LANGS))
