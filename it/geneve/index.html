@@ -72,6 +72,10 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
 .pop .pnote{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .pop .pbtns{margin-top:12px;display:grid;gap:8px}
+.pop .pfb{margin:10px 0 0;font-size:13px;text-align:center}
+.pop .pfb a{color:var(--mute)}
+.appbtn{width:100%;height:46px;border:0;border-radius:999px;background:var(--card);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.appbtn:hover{background:var(--blue-l)}
 .pop .pbtn.alt{background:var(--blue-l);color:var(--ink-blue)!important}
 .pop .zlink{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--ink-blue)}
 .zlbl{background:none;border:0}
@@ -118,6 +122,9 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .sugg{position:absolute;top:58px;left:0;width:100%;min-width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:2}
 .sugg button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;min-height:44px}
 .sugg button:hover,.sugg button:focus{background:var(--blue-l)}
+.sugg .poi button{display:flex;gap:8px;align-items:flex-start}
+.sugg .poi svg{flex:none;margin-top:3px;color:var(--ink-blue)}
+.sugg .osm{padding:4px 12px 6px;font-size:11px;color:var(--mute)}
 </style>
 <details class="langsw" id="langSw"><summary aria-label="Scegli la lingua: Italiano">IT<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/geneve/" hreflang="de-CH" lang="de-CH"><b>DE</b> Deutsch</a></li><li><a href="/fr/geneve/" hreflang="fr-CH" lang="fr-CH"><b>FR</b> Français</a></li><li><a href="/en/geneve/" hreflang="en" lang="en"><b>EN</b> English</a></li><li><a href="/it/geneve/" hreflang="it-CH" lang="it-CH" aria-current="true"><b>IT</b> Italiano</a></li></ul></details>
 <header class="top" id="top">
@@ -319,6 +326,9 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   <div class="layers" id="layers"></div>
   <p class="h2 seth">Mappa di base</p>
   <div class="bases" id="bases"></div>
+  <div id="appSec"><p class="h2 seth">Usare come app</p>
+  <button type="button" class="appbtn" id="appAdd">Aggiungi alla schermata Home</button>
+  <p class="fine" id="appHow" hidden></p></div>
 </section>
 
 <style>
@@ -397,7 +407,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .infobtn:hover{background:#0058c0}
 .sheethead:hover .bar{background:var(--ink-blue)}
 .sheetfoot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
-.sheetfoot button{border:0;background:none;padding:6px 0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.sheetfoot button,.sheetfoot a{border:0;background:none;padding:6px 0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .info .in{max-width:860px;margin:0 auto}
 .info h1{font:700 clamp(32px,4.4vw,46px)/1.08 "Barlow Semi Condensed",sans-serif;margin:0 0 14px}
 .info h1 .eyebrow{display:block;margin:0 0 8px;font:700 15px/1.2 "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-blue)}
@@ -491,7 +501,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 
 <p class="srcnote">Fonti: Geodati del Cantone di Ginevra (SITG) (consultati in diretta), ordinanza sulla segnaletica stradale (OSStr) art. 48a e allegato 3. Tutte le indicazioni senza garanzia, fa stato la segnaletica sul posto. Zona blu non è un’offerta della città di Ginevra.</p>
 <div class="kafibox"><span class="kh" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg></span><div><h2>La mappa ti è stata utile?</h2><p>La mappa è gratuita e senza pubblicità. Se ti ha evitato una multa, mi farebbe piacere un caffè.</p><div class="kb"><a class="paybtn twint" href="https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM." target="_blank" rel="noopener">Con TWINT</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">Con carta</a></div></div></div>
-<div class="sheetfoot"><button type="button" data-legal="impressum">Note legali</button><button type="button" data-legal="datenschutz">Protezione dei dati</button><button type="button" data-legal="haftung">Responsabilità e fonti</button><span>Non è un’offerta della città di Ginevra</span></div>
+<div class="sheetfoot"><button type="button" data-legal="impressum">Note legali</button><button type="button" data-legal="datenschutz">Protezione dei dati</button><button type="button" data-legal="haftung">Responsabilità e fonti</button><a href="mailto:jeremie.schmid@gmail.com?subject=Feedback%20blauezonen.ch">Feedback</a><span>Non è un’offerta della città di Ginevra</span></div>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "it-CH", "mainEntity": [{"@type": "Question", "name": "Per quanto posso parcheggiare nella zona blu a Ginevra?", "acceptedAnswer": {"@type": "Answer", "text": "Nei giorni feriali dalle 8:00 alle 19:00, un’ora. Imposti il disco orario sulla prossima tacca della mezz’ora dopo l’arrivo, da lì conta l’ora. A seconda dell’arrivo sono da 61 a 90 minuti."}}, {"@type": "Question", "name": "Serve il disco orario il sabato?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Il sabato è un giorno feriale. Il disco è quindi necessario anche il sabato dalle 8:00 alle 19:00."}}, {"@type": "Question", "name": "E la domenica e nei giorni festivi?", "acceptedAnswer": {"@type": "Answer", "text": "La domenica e nei giorni festivi la limitazione della zona blu non vale, salvo diversa indicazione su un pannello complementare."}}, {"@type": "Question", "name": "Cosa vale a mezzogiorno?", "acceptedAnswer": {"@type": "Answer", "text": "Chi arriva tra le 11:30 e le 13:29 può restare fino alle 14:30."}}, {"@type": "Question", "name": "Cosa vale la sera e la notte?", "acceptedAnswer": {"@type": "Answer", "text": "Chi arriva tra le 18:00 e le 7:59 può restare fino alle 9:00 del mattino del giorno feriale successivo. Tra le 19:00 e le 8:00 non serve il disco se riparti prima delle 8:00."}}, {"@type": "Question", "name": "Come posso parcheggiare per più di un’ora?", "acceptedAnswer": {"@type": "Answer", "text": "Con un macaron della Fondation des Parkings per la tua zona o con un macaron giornaliero tramite Multipark. Altrimenti restano i posteggi a pagamento o un autosilo."}}]}</script>
 </section>
@@ -519,8 +529,8 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p>Questo sito non usa cookie e non salva dati personali. Nel tuo browser restano salvati solo la mappa di base scelta e l’ultima città visitata (localStorage).</p>
       <p><b>Statistica delle visite:</b> Per una statistica approssimativa delle pagine viste usiamo GoatCounter (goatcounter.com). Secondo il fornitore, GoatCounter non usa cookie e non salva in modo permanente dati personali. Vengono rilevati la pagina visitata, la pagina di provenienza, il browser, il sistema operativo, la dimensione dello schermo e il paese, senza riferimento a una persona.</p>
       <p><b>Hosting:</b> Il sito è ospitato da Cloudflare, Inc. negli Stati Uniti. Cloudflare gestisce anche i record DNS del dominio. Cloudflare registra dati tecnici di accesso come indirizzo IP, ora e browser per fornire e proteggere il sito. Secondo le proprie indicazioni Cloudflare è certificata secondo lo Swiss-U.S. Data Privacy Framework. Dal 15 settembre 2024 il Consiglio federale riconosce un livello adeguato di protezione dei dati per le aziende statunitensi certificate.</p>
-      <p><b>Mappe e dati:</b> Al caricamento il tuo browser ottiene i posteggi direttamente dalla città interessata (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch, ogd.stadt-zuerich.ch, www.pls-zh.ch o, per Ginevra, dal Cantone su vector.sitg.ge.ch) e le mappe di base da swisstopo (wmts.geo.admin.ch). I dati di Bienne sono salvati come copia su blauezonen.ch. Per la ricerca di indirizzi e l’indirizzo nel popup, il testo inserito o il punto cliccato viene trasmesso a geo.admin.ch, l’infrastruttura federale dei geodati. Questi servizi in Svizzera vedono il tuo indirizzo IP.</p>
-      <p><b>Inoltri:</b> Google Maps (percorso), Google Calendar (promemoria) o la pagina di donazione di TWINT o Buy Me a Coffee si aprono solo se li tocchi. Il file del promemoria per il calendario lo crea blauezonen.ch stesso, senza salvare nulla. Lì valgono le loro norme sulla protezione dei dati.</p>
+      <p><b>Mappe e dati:</b> Al caricamento il tuo browser ottiene i posteggi direttamente dalla città interessata (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch, ogd.stadt-zuerich.ch, www.pls-zh.ch o, per Ginevra, dal Cantone su vector.sitg.ge.ch) e le mappe di base da swisstopo (wmts.geo.admin.ch). I dati di Bienne sono salvati come copia su blauezonen.ch. Per la ricerca di indirizzi e l’indirizzo nel popup, il testo inserito o il punto cliccato viene trasmesso a geo.admin.ch, l’infrastruttura federale dei geodati. Questi servizi in Svizzera vedono il tuo indirizzo IP. Per trovare anche locali come bar o ristoranti, la tua ricerca viene inoltre trasmessa a photon.komoot.io (komoot GmbH, Germania), una ricerca basata su OpenStreetMap. Anche komoot vede il tuo indirizzo IP.</p>
+      <p><b>Inoltri:</b> Google Maps (percorso), Google Calendar (promemoria) o la pagina di donazione di TWINT o Buy Me a Coffee si aprono solo se li tocchi. Il file del promemoria per il calendario lo crea blauezonen.ch stesso, senza salvare nulla. Il feedback passa dal tuo programma di posta. Se tocchi «Segnala», il luogo del posteggio e la pagina sono già nella bozza. Non viene inviato nulla finché non tocchi tu Invia. Lì valgono le loro norme sulla protezione dei dati.</p>
       <p>La tua posizione è usata solo nel tuo browser e non viene trasmessa. Domande: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
@@ -534,7 +544,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
       <p><b>Ginevra:</b> geodati del Cantone di Ginevra, SITG, Ufficio cantonale dei trasporti (Stationnement sur la voie publique, Zones de parcage avec macaron), interrogati in diretta a ogni visita. Uso libero con indicazione della fonte. I dati coprono la città di Ginevra e i comuni fortemente urbanizzati.</p>
       <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. Ginevra: geodati del Cantone di Ginevra, SITG (parking), autosili pubblici e P+R, senza occupazione. P+Rail: FFS, set di dati Bike and Car Parking su opentransportdata.swiss, ripreso ogni settimana e salvato su blauezonen.ch, uso libero con indicazione della fonte. L’occupazione indicata può differire dalla situazione sul posto.</p>
-      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48a e allegato 3.</p>
+      <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Locali:</b> © contributori di OpenStreetMap (ODbL), ricerca tramite Photon di komoot. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48a e allegato 3.</p>
       <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>
     </div>
   </div>
@@ -764,7 +774,12 @@ function popupHtml(p,lat,lng,addr){
   const notes=[p.bem?`<p class="pnote">${esc(p.bem)}</p>`:'',p.ungenau?'<p class="pnote">Posizione sulla mappa approssimativa.</p>':''].join('');
   const order=!C.order?'':z&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Acquista macaron zona ${esc(z.name)} ↗</a>`:(!C.zones&&p.k==='blau'&&C.order.label)?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">${esc(C.order.label)}</a>`:'';
   const ll=lat.toFixed(6)+','+lng.toFixed(6);
-  return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}${z&&p.k!=='paid'&&zoneUrl(z.name)?` · <a class="zlink" href="${zoneUrl(z.name)}">Di più sulla zona ${esc(z.name)}</a>`:''}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Percorso in Google Maps</a>${order}</div></div>`;
+  return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}${z&&p.k!=='paid'&&zoneUrl(z.name)?` · <a class="zlink" href="${zoneUrl(z.name)}">Di più sulla zona ${esc(z.name)}</a>`:''}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Percorso in Google Maps</a>${order}</div><p class="pfb"><a href="${fbHref(p,lat,lng,addr)}">Qualcosa non va? Segnala</a></p></div>`;
+}
+/* Feedback per E-Mail, mit Ort und Ebene vorausgefüllt */
+function fbHref(p,lat,lng,addr){
+  const body=['Cosa non va?','','','---',`${C.name}${addr&&addr.street?', '+addr.street:''}`,`${lat.toFixed(6)}, ${lng.toFixed(6)}`,p.lname||'',location.href.split('#')[0]].join('\n');
+  return `mailto:jeremie.schmid@gmail.com?subject=${encodeURIComponent('Feedback blauezonen.ch: '+C.name)}&body=${encodeURIComponent(body)}`;
 }
 const addrCache={};
 async function addressAt(lat,lng){
@@ -1019,13 +1034,24 @@ function showPlace(lat,lng,label){
   show('search');
 }
 async function geocode(text){
+  const [a,b]=await Promise.all([geocodeAddr(text).catch(()=>[]),geocodePoi(text).catch(()=>[])]);
+  if(!a.length&&!b.length)await geocodeAddr(text); /* Fehler weitergeben, wenn beide nichts liefern */
+  return[...a.slice(0,b.length?4:6),...b];
+}
+const PHL=({de:'de',fr:'fr',en:'en'})[(LP||'/de').slice(1)]||'default';
+async function geocodePoi(text){
+  const j=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(text)}&lat=${C.center[0]}&lon=${C.center[1]}&limit=8&lang=${PHL}&bbox=5.9,45.8,10.5,47.9`).then(r=>r.json());
+  return(j.features||[]).filter(f=>{const p=f.properties||{};return p.countrycode==='CH'&&p.name&&/^(amenity|shop|tourism|leisure|craft|office|healthcare|sport)$/.test(p.osm_key)})
+    .slice(0,4).map(f=>{const p=f.properties;return{label:[p.name,[p.street,p.housenumber].filter(Boolean).join(' '),p.city||p.locality].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],poi:true}});
+}
+async function geocodeAddr(text){
   const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.qname.toLowerCase())||text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.qname));
   const j=await fetch(url).then(r=>r.json());
   return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon}));
 }
 let tmr,last=[];
 $('q').addEventListener('input',()=>{clearTimeout(tmr);const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
-  tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
+  tmr=setTimeout(async()=>{try{last=await geocode(v);$('sugg').innerHTML=last.map((r,i)=>r.poi?`<li class="poi"><button type="button" data-i="${i}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/></svg><span>${esc(r.label)}</span></button></li>`:`<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join('')+(last.some(r=>r.poi)?'<li class="osm">Locali: © contributori di OpenStreetMap</li>':'');$('sugg').style.display=last.length?'block':'none'}catch(e){}},250)});
 $('sugg').addEventListener('click',e=>{e.preventDefault();const b=e.target.closest('button');if(!b)return;const r=last[+b.dataset.i];$('q').value=r.label;$('sugg').style.display='none';$('q').blur();showPlace(r.lat,r.lng,r.label)});
 $('q').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(tmr);$('sugg').style.display='none';const v=$('q').value.trim();if(!v)return;
   try{const r=await geocode(v);if(r[0]){$('q').blur();showPlace(r[0].lat,r[0].lng,r[0].label)}else{setStatus('Nessun indirizzo trovato.',true)}}catch(err){setStatus('La ricerca di indirizzi non è al momento raggiungibile.',true)}});
@@ -1077,6 +1103,16 @@ function remindLinks(r,dow){
   const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Il disco orario scade')}&dates=${ymd}T${t}00/${ymd}T${end}00&ctz=Europe/Zurich`;
   $('remind').innerHTML=`<a class="rembtn" href="${ics}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Promemoria nel calendario</a><small>Appuntamento con allarme 10 minuti prima della scadenza. Oppure in <a href="${g}" target="_blank" rel="noopener">Google Calendar</a>.</small>`;
 }
+/* ---------- Als App nutzen (Home-Bildschirm) ---------- */
+let instEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('appSec').hidden=true;
+$('appAdd').onclick=async()=>{
+  if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  $('appHow').textContent=ios?'In Safari tocca «Condividi» e poi «Aggiungi alla schermata Home».':'Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».';
+  $('appHow').hidden=false;
+};
 function setNow(){const d=new Date();$('t').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('dow').value=String(d.getDay());updateDisc()}
 $('t').addEventListener('input',updateDisc);$('dow').addEventListener('change',updateDisc);$('now').onclick=setNow;
 setNow();

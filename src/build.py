@@ -200,6 +200,7 @@ INFO["geneve"] = {
 }
 
 
+FBL = {"de": "Feedback", "fr": "Votre avis", "en": "Feedback", "it": "Feedback"}
 TWINT = "https://go.twint.ch/1/e/tw?tw=acq.L-D5huybTzm77ZlL1L5ARNwBBlBwxHg5FnlmqmmItSwzSD7Ncv8zBHC5sJGxWAUM."
 HEART = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.6 3.4 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" fill="#e5383b"/></svg>'
 
@@ -340,7 +341,7 @@ def info_html(key, lang):
 
 <p class="srcnote">{u["src"].format(src=c["source"], n=n)}</p>
 <div class="kafibox"><span class="kh" aria-hidden="true">{HEART}</span><div><h2>{u["kafi_h"]}</h2><p>{u["kafi_p"]}</p><div class="kb"><a class="paybtn twint" href="{TWINT}" target="_blank" rel="noopener">{u["twint"]}</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">{u["card"]}</a></div></div></div>
-<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><span>{u["nooffer"].format(n=n)}</span></div>
+<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><a href="mailto:jeremie.schmid@gmail.com?subject=Feedback%20blauezonen.ch">{FBL[lang]}</a><span>{u["nooffer"].format(n=n)}</span></div>
 </div>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </section>"""
@@ -527,7 +528,7 @@ def zone_page(key, lang, z):
 <ul class="zchips">{"".join(chip(x) for x in zone_names(key))}</ul>
 <p class="srcnote">{H.escape(t["src_note"].format(**f))}</p>
 <div class="kafibox"><span class="kh" aria-hidden="true">{HEART}</span><div><h2>{u["kafi_h"]}</h2><p>{u["kafi_p"]}</p><div class="kb"><a class="paybtn twint" href="{TWINT}" target="_blank" rel="noopener">{u["twint"]}</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">{u["card"]}</a></div></div></div>
-<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><span>{u["nooffer"].format(n=n)}</span></div>"""
+<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><a href="mailto:jeremie.schmid@gmail.com?subject=Feedback%20blauezonen.ch">{FBL[lang]}</a><span>{u["nooffer"].format(n=n)}</span></div>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": u["brand"], "item": page_url("", lang)},
