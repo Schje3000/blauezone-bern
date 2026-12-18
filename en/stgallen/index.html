@@ -1042,7 +1042,8 @@ async function geocodePoi(text){
 async function geocodeAddr(text){
   const url='https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&origins=address,zipcode,gg25,gazetteer&sr=4326&limit=6&searchText='+encodeURIComponent(text+(text.toLowerCase().includes(C.qname.toLowerCase())||text.toLowerCase().includes(C.name.toLowerCase())?'':' '+C.qname));
   const j=await fetch(url).then(r=>r.json());
-  return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon})).filter(r=>r.label.length<90&&!/^Gro(ss|ß)region/.test(r.label));
+  const near=r=>Math.hypot((r.lat-C.center[0])*111,(r.lng-C.center[1])*76)<15;
+  return(j.results||[]).map(r=>({label:r.attrs.label.replace(/<[^>]+>/g,''),lat:r.attrs.lat,lng:r.attrs.lon,o:r.attrs.origin})).filter(r=>r.label.length<90&&(r.o!=='gazetteer'||(near(r)&&!/^Flurname/.test(r.label))));
 }
 let tmr,last=[];
 $('q').addEventListener('input',()=>{clearTimeout(tmr);const v=$('q').value.trim();if(v.length<3){$('sugg').style.display='none';return}
