@@ -6,17 +6,11 @@
   <url><loc>https://blauezonen.ch/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3003/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3004/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3005/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3006/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3011/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3012/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3013/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3014/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3018/</loc></url>
-  <url><loc>https://blauezonen.ch/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3004-1/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3004-2/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3006/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3006-1/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3006-2/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3006-3/</loc></url>
@@ -30,8 +24,14 @@
   <url><loc>https://blauezonen.ch/bern/zone-3008-1/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3008-2/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3014/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3018/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3027-2/</loc></url>
   <url><loc>https://blauezonen.ch/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/luzern/</loc></url>
@@ -51,23 +51,70 @@
   <url><loc>https://blauezonen.ch/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/biel/</loc></url>
   <url><loc>https://blauezonen.ch/geneve/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-31a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-45/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-30a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-o/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-36/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-i/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-h/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-12/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-28a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-34/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-41/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-30c/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-p/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-13/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-43b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-5/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-2/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-25/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-23a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-43c/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-33a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-18b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-44a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-44c/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-44b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-26/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-40d/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-28b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-8/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-j/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-g/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-d/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-l/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-40b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-q/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-43a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-22b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-14/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-16/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-40a/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-40c/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-17/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-30b/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-19/</loc></url>
+  <url><loc>https://blauezonen.ch/geneve/zone-18a/</loc></url>
   <url><loc>https://blauezonen.ch/fr/</loc></url>
   <url><loc>https://blauezonen.ch/fr/zone-bleue/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3003/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3004/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3005/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3006/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3011/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3012/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3013/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3014/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3018/</loc></url>
-  <url><loc>https://blauezonen.ch/fr/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3004-1/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3004-2/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3006/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3006-1/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3006-2/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3006-3/</loc></url>
@@ -81,8 +128,14 @@
   <url><loc>https://blauezonen.ch/fr/bern/zone-3008-1/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3008-2/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3014/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3018/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3027-2/</loc></url>
   <url><loc>https://blauezonen.ch/fr/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/fr/luzern/</loc></url>
@@ -102,23 +155,70 @@
   <url><loc>https://blauezonen.ch/fr/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/fr/biel/</loc></url>
   <url><loc>https://blauezonen.ch/fr/geneve/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-31a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-45/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-30a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-o/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-36/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-i/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-h/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-12/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-28a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-34/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-41/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-30c/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-p/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-13/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-43b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-5/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-2/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-25/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-23a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-43c/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-33a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-18b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-44a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-44c/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-44b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-26/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-40d/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-28b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-8/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-j/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-g/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-d/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-l/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-40b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-q/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-43a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-22b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-14/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-16/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-40a/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-40c/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-17/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-30b/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-19/</loc></url>
+  <url><loc>https://blauezonen.ch/fr/geneve/zone-18a/</loc></url>
   <url><loc>https://blauezonen.ch/en/</loc></url>
   <url><loc>https://blauezonen.ch/en/blue-zone/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3003/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3004/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3005/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3006/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3011/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3012/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3013/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3014/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3018/</loc></url>
-  <url><loc>https://blauezonen.ch/en/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3004-1/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3004-2/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3006/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3006-1/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3006-2/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3006-3/</loc></url>
@@ -132,8 +232,14 @@
   <url><loc>https://blauezonen.ch/en/bern/zone-3008-1/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3008-2/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3014/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3018/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/en/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3027-2/</loc></url>
   <url><loc>https://blauezonen.ch/en/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/en/luzern/</loc></url>
@@ -153,23 +259,70 @@
   <url><loc>https://blauezonen.ch/en/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/en/biel/</loc></url>
   <url><loc>https://blauezonen.ch/en/geneve/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-31a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-45/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-30a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-o/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-36/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-i/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-h/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-12/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-28a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-34/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-41/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-30c/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-p/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-13/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-43b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-5/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-2/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-25/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-23a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-43c/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-33a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-18b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-44a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-44c/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-44b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-26/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-40d/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-28b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-8/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-j/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-g/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-d/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-l/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-40b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-q/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-43a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-22b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-14/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-16/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-40a/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-40c/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-17/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-30b/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-19/</loc></url>
+  <url><loc>https://blauezonen.ch/en/geneve/zone-18a/</loc></url>
   <url><loc>https://blauezonen.ch/it/</loc></url>
   <url><loc>https://blauezonen.ch/it/zona-blu/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3000/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3003/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3004/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3005/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3006/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3011/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3012/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3013/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3014/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3018/</loc></url>
-  <url><loc>https://blauezonen.ch/it/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3004-1/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3004-2/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3004-3/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3005/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3006/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3006-1/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3006-2/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3006-3/</loc></url>
@@ -183,8 +336,14 @@
   <url><loc>https://blauezonen.ch/it/bern/zone-3008-1/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3008-2/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3008-3/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3011/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3012/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3013/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3014/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3014-1/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3018/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3018-11/</loc></url>
+  <url><loc>https://blauezonen.ch/it/bern/zone-3027/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3027-2/</loc></url>
   <url><loc>https://blauezonen.ch/it/bern/zone-3027-3/</loc></url>
   <url><loc>https://blauezonen.ch/it/luzern/</loc></url>
@@ -204,4 +363,57 @@
   <url><loc>https://blauezonen.ch/it/zuerich/</loc></url>
   <url><loc>https://blauezonen.ch/it/biel/</loc></url>
   <url><loc>https://blauezonen.ch/it/geneve/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-31a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-45/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-m/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-e/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-30a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-o/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-36/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-i/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-c/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-h/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-12/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-28a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-34/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-41/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-30c/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-p/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-k/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-13/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-43b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-5/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-2/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-25/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-23a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-43c/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-33a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-18b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-44a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-44c/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-44b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-26/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-40d/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-28b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-8/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-j/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-g/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-f/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-d/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-l/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-n/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-40b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-q/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-43a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-22b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-14/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-16/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-40a/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-40c/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-17/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-30b/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-19/</loc></url>
+  <url><loc>https://blauezonen.ch/it/geneve/zone-18a/</loc></url>
 </urlset>
