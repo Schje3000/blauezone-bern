@@ -84,6 +84,31 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--pc,var(--ink-blue));color:#fff!important;font-weight:600;text-decoration:none}
 </style>
 <main id="map" aria-label="Karte der blauen Zonen in Bern"></main>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ldcard">
+    <div class="ldp"><span></span><span></span><span></span><span></span></div>
+    <p class="ldt" id="ldTitle">Parkfelder werden geladen</p>
+    <p class="lds" id="ldSub">Die Daten kommen direkt von der Stadt. Das kann ein paar Sekunden dauern.</p>
+    <p class="ldc" id="ldCount"></p>
+    <button type="button" class="ldbtn" id="ldRetry" hidden>Neu laden</button>
+  </div>
+</div>
+<style>
+.loader{position:fixed;inset:0;z-index:950;display:grid;place-items:center;padding:24px;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,.25) 60%,rgba(255,255,255,0));transition:opacity .45s ease,visibility .45s}
+.loader.done{opacity:0;visibility:hidden}
+.ldcard{pointer-events:auto;width:min(320px,100%);background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 20px;text-align:center}
+.ldp{display:flex;justify-content:center;gap:6px;height:44px;margin-bottom:14px}
+.ldp span{width:20px;height:44px;border-radius:5px;background:var(--blue-l);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue-l);animation:ldfill 1.6s ease-in-out infinite}
+.ldp span:nth-child(2){animation-delay:.2s}.ldp span:nth-child(3){animation-delay:.4s}.ldp span:nth-child(4){animation-delay:.6s}
+@keyframes ldfill{0%,15%{background:var(--blue-l);box-shadow:0 0 0 2px var(--blue-l)}40%,60%{background:var(--blue);box-shadow:0 0 0 2px var(--blue)}85%,100%{background:var(--blue-l);box-shadow:0 0 0 2px var(--blue-l)}}
+.ldt{margin:0;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:21px;color:var(--ink)}
+.lds{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
+.ldc{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ink-blue);min-height:1.2em;font-variant-numeric:tabular-nums}
+.ldbtn{margin-top:14px;height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.loader.err .ldp span{animation:none;background:#fde8e8;box-shadow:0 0 0 2px #fde8e8}
+.loader.err .ldc{color:var(--red)}
+@media (prefers-reduced-motion:reduce){.ldp span{animation:none;background:var(--blue);box-shadow:0 0 0 2px var(--blue)}.loader{transition:none}}
+</style>
 
 <style>
 .top{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px)}
@@ -891,10 +916,15 @@ async function initGarages(){
 
 /* ---------- Laden ---------- */
 function setStatus(txt,err){$('statusText').textContent=txt;$('status').classList.toggle('err',!!err)}
+let ldDone=false;
+function ldProgress(txt){if(!ldDone)$('ldCount').textContent=txt}
+function ldFinish(){ldDone=true;$('loader').classList.add('done')}
+function ldFail(txt){ldDone=true;const l=$('loader');l.classList.add('err');$('ldTitle').textContent='Laden fehlgeschlagen';$('ldSub').textContent=txt;$('ldCount').textContent='';$('ldRetry').hidden=false;l.setAttribute('aria-hidden','false')}
+$('ldRetry').onclick=()=>location.reload();
 async function init(){
   try{
     const zp=C.zones?loadLayer(C.zones).catch(()=>[]):Promise.resolve([]);
-    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where,parts:l.parts,filter:l.filter},n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`)})));
+    const res=await Promise.all(LAYERS.map(l=>loadLayer({...C.src,url:l.url||C.src.url,where:l.where,parts:l.parts,filter:l.filter},n=>{loaded+=n;setStatus(`Lade Parkfelder … ${fmt(loaded)} Flächen`);ldProgress($('statusText').textContent)})));
     const zf=await zp;
     zones=zf.map(f=>({geometry:f.geometry,z:ZNORM[C.key](f.properties||{})})).filter(x=>x.z&&x.geometry).sort((u,v)=>(v.z.blue?1:0)-(u.z.blue?1:0));
     LAYERS.forEach((l,i)=>{
@@ -916,8 +946,9 @@ async function init(){
     {const m=location.hash.match(/^#zone=(.+)$/);if(m)setTimeout(()=>focusZone(decodeURIComponent(m[1])),300)}
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:C.liveTxt?`${fmt(LAYERS[0].count)} blaue Parkfelder, ${C.liveTxt}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
+    ldFinish();
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
-  }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true)}
+  }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true);ldFail($('statusText').textContent)}
 }
 const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):Math.round(m/1000).toLocaleString('de-CH');
 const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);

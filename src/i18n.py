@@ -19,6 +19,11 @@ CITYNAME = {
 
 # (deutsch, französisch, englisch, italienisch)
 APP = [
+    # Ladescreen
+    ('<p class="ldt" id="ldTitle">Parkfelder werden geladen</p>', '<p class="ldt" id="ldTitle">Chargement des places</p>', '<p class="ldt" id="ldTitle">Loading parking spaces</p>', '<p class="ldt" id="ldTitle">Caricamento dei posteggi</p>'),
+    (">Die Daten kommen direkt von der Stadt. Das kann ein paar Sekunden dauern.</p>", ">Les données viennent directement de la ville. Cela peut prendre quelques secondes.</p>", ">The data comes straight from the city. This can take a few seconds.</p>", ">I dati arrivano direttamente dalla città. Può richiedere qualche secondo.</p>"),
+    (">Neu laden</button>", ">Recharger</button>", ">Reload</button>", ">Ricarica</button>"),
+    ("'Laden fehlgeschlagen'", "'Échec du chargement'", "'Loading failed'", "'Caricamento non riuscito'"),
     # Feedback, Web-App, Lokalsuche
     (">Stimmt etwas nicht? Melden</a>", ">Une erreur ? Signaler</a>", ">Something wrong? Report it</a>", ">Qualcosa non va? Segnala</a>"),
     ("['Was stimmt nicht?',", "['Qu’est-ce qui ne va pas ?',", "['What is wrong?',", "['Cosa non va?',"),
