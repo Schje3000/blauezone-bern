@@ -3,7 +3,7 @@
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from i18n import LANGS, PREFIX, HTMLLANG, OGLOCALE, LANGNAME, CITYNAME, APP, HOME, U
-from i18n_cities import CONF_TR, CITY_NOTE, CITY_BADGE, INFO_TR
+from i18n_cities import CONF_TR, CITY_NOTE, CITY_BADGE, INFO_TR, MAP_TERMS
 from i18n_legal import legal
 from garages import garages_conf
 from i18n_zones import Z, ZCITY
@@ -418,6 +418,10 @@ def city_page(key, lang):
     for a, b in rep.items():
         t = t.replace(a, b)
     assert "{{" not in t, "Platzhalter übrig"
+    for x, y in MAP_TERMS.get(key, {}).get(lang, []):
+        if x not in t:
+            raise SystemExit(f"Begriff für {key}/{lang} nicht gefunden: {x[:70]}")
+        t = t.replace(x, y)
     if c.get("hidden"):
         t = t.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     out = ROOT / PREFIX[lang].strip("/") / key / "index.html" if lang != "de" else ROOT / key / "index.html"

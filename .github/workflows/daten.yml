@@ -1,10 +1,10 @@
-name: Daten monatlich aktualisieren
+name: Daten wöchentlich aktualisieren
 
-# Holt die Biel-Kopie und die Zonenauswertung (Bern, Luzern), baut die Seiten neu
-# und committet nur, wenn sich etwas geändert hat. So gibt es höchstens einen Deploy pro Monat.
+# Holt die Biel-Kopie, die Zonenauswertung (Bern, Luzern, Genf) und die P+Rail-Parkplätze der SBB,
+# baut die Seiten neu und committet nur, wenn sich etwas geändert hat.
 on:
   schedule:
-    - cron: "17 3 1 * *"   # am 1. jedes Monats, 03:17 UTC
+    - cron: "17 3 * * 1"   # jeden Montag, 03:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - run: python scripts/fetch_biel.py
       - run: python scripts/fetch_zones.py
+      - run: python scripts/fetch_prail.py
       - name: Seiten neu bauen, falls sich Daten geändert haben
         run: |
           if [ -n "$(git status --porcelain data/)" ]; then
@@ -31,7 +32,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Daten aktualisiert (Biel, Zonen Bern und Luzern)"
+            git commit -m "Daten aktualisiert (Biel, Zonen, P+Rail)"
             git push
           else
             echo "Keine Änderung, kein Commit und kein Deploy."

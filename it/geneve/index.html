@@ -225,6 +225,11 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
 .steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--ink-blue);font-weight:700;display:grid;place-items:center;font-size:14px}
 .steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.remind{margin:14px 0 0}
+.remind:empty{display:none}
+.rembtn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;background:var(--ink-blue);color:#fff!important;font-weight:600;font-size:16px;text-decoration:none}
+.remind small{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:6px}
+.remind small a{color:var(--ink-blue)}
 .how{margin-top:10px;font-size:14px}
 .how summary{cursor:pointer;font-weight:600;color:var(--ink-blue);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none;font-size:15px}
 .how summary::-webkit-details-marker{display:none}
@@ -247,14 +252,15 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   </div>
   <div class="answer" id="answer"></div>
   <ol class="steps" id="steps"></ol>
+  <div class="remind" id="remind"></div>
   <details class="how">
-    <summary>Eccezioni: mezzogiorno, sera, domenica e contrassegno <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary>Eccezioni: mezzogiorno, sera, domenica e macaron <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <ul>
       <li>Regola di base: il disco orario vale nei giorni feriali, da lunedì a sabato, dalle 8:00 alle 19:00. Chi arriva tra le 8:00 e le 17:59 può restare un’ora dalla tacca impostata. Le tacche sono ogni 30 minuti, quindi hai da 61 a 90 minuti a seconda dell’arrivo.</li>
       <li>Mezzogiorno: arrivo tra le 11:30 e le 13:29, sosta fino alle 14:30.</li>
       <li>Sera e notte: arrivo tra le 18:00 e le 7:59, sosta fino alle 9:00 del giorno feriale successivo. Tra le 19:00 e le 7:59 non serve il disco se riparti prima delle 8:00.</li>
       <li>Domeniche e giorni festivi: nessuna limitazione, salvo diversa indicazione su un pannello complementare.</li>
-      <li>Con un contrassegno valido per residenti o visitatori puoi restare più a lungo.</li>
+      <li>Con un macaron valido per la tua zona puoi restare più a lungo.</li>
     </ul>
   </details>
   <p class="fine">Regole secondo l’ordinanza sulla segnaletica stradale (OSStr, allegato 3). Fa stato la segnaletica sul posto.</p>
@@ -443,7 +449,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 <div class="in">
 <button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Torna alla mappa</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
 <h1 id="infoH1"><span class="eyebrow">Zona blu Ginevra</span> Mappa di tutti i posteggi blu</h1>
-<p class="lead2">La mappa qui sopra mostra tutti i posteggi blu di Ginevra, in diretta dai geodati del Cantone di Ginevra (SITG), per la città di Ginevra e i comuni vicini. Tocca un posteggio per l’indirizzo, la zona di parcheggio e il percorso. Con «Per quanto posso parcheggiare?» calcoli fino a quando vale il tuo disco orario.</p>
+<p class="lead2">La mappa qui sopra mostra tutti i posteggi blu di Ginevra, in diretta dai geodati del Cantone di Ginevra (SITG), per la città di Ginevra e i comuni vicini. Tocca un posteggio per l’indirizzo, la zona macaron e il percorso. Con «Per quanto posso parcheggiare?» calcoli fino a quando vale il tuo disco orario.</p>
 <div class="stats">
 <div><b>circa 27 000</b><span>posteggi blu</span></div>
 <div><b>53</b><span>zone macaron</span></div>
@@ -466,11 +472,11 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 
 <h2>Zona blu a Ginevra</h2>
 <p>A Ginevra la zona blu segue la regola valida in tutta la Svizzera: nei giorni feriali dalle 8 alle 19, un’ora con il disco orario. Oltre alla città di Ginevra, la mappa mostra i comuni vicini per i quali il Cantone rileva dati. Alcune zone fuori città sono segnate in bianco invece che in blu o permettono tre ore o più con il disco. Trovi questi posteggi sotto «Altre opzioni di parcheggio». Fa stato la segnaletica sul posto.</p>
-<h2>Contrassegni a Ginevra</h2>
+<h2>Macaron a Ginevra</h2>
 <p>Se abiti o hai un’attività in una zona macaron di Ginevra, puoi acquistare un macaron presso la Fondation des Parkings. Ti permette di parcheggiare senza limite di tempo sui posteggi blu della tua zona. Per mezza giornata o una giornata intera ci sono anche macaron giornalieri per tutti, online tramite Multipark. Non valgono nella Città vecchia. Condizioni e prezzi li stabilisce il Cantone:</p>
 <ul><li><a href="https://www.geneve-parking.ch" target="_blank" rel="noopener">Fondation des Parkings (in francese)</a></li><li><a href="https://www.multipark.ch" target="_blank" rel="noopener">Multipark, macaron giornalieri (in francese)</a></li></ul>
 
-<h2>Zone di parcheggio a Ginevra</h2>
+<h2>Zone macaron a Ginevra</h2>
 <p>Nella città di Ginevra le zone macaron portano lettere dalla A alla Q, nei comuni numeri, per esempio 8 per Carouge. I geodati del Cantone contengono queste zone:</p>
 <ul class="zchips"><li><button type="button" data-zone="A" aria-label="Mostra la zona A sulla mappa">A</button></li><li><a href="/it/geneve/zone-b/">B</a></li><li><a href="/it/geneve/zone-c/">C</a></li><li><a href="/it/geneve/zone-d/">D</a></li><li><a href="/it/geneve/zone-e/">E</a></li><li><a href="/it/geneve/zone-f/">F</a></li><li><a href="/it/geneve/zone-g/">G</a></li><li><a href="/it/geneve/zone-h/">H</a></li><li><a href="/it/geneve/zone-i/">I</a></li><li><a href="/it/geneve/zone-j/">J</a></li><li><a href="/it/geneve/zone-k/">K</a></li><li><a href="/it/geneve/zone-l/">L</a></li><li><a href="/it/geneve/zone-m/">M</a></li><li><a href="/it/geneve/zone-n/">N</a></li><li><a href="/it/geneve/zone-o/">O</a></li><li><a href="/it/geneve/zone-p/">P</a></li><li><a href="/it/geneve/zone-q/">Q</a></li><li><a href="/it/geneve/zone-2/">2</a></li><li><a href="/it/geneve/zone-5/">5</a></li><li><a href="/it/geneve/zone-8/">8</a></li><li><a href="/it/geneve/zone-12/">12</a></li><li><a href="/it/geneve/zone-13/">13</a></li><li><button type="button" data-zone="14" aria-label="Mostra la zona 14 sulla mappa">14</button></li><li><button type="button" data-zone="16" aria-label="Mostra la zona 16 sulla mappa">16</button></li><li><a href="/it/geneve/zone-17/">17</a></li><li><a href="/it/geneve/zone-18a/">18A</a></li><li><a href="/it/geneve/zone-18b/">18B</a></li><li><a href="/it/geneve/zone-19/">19</a></li><li><button type="button" data-zone="22B" aria-label="Mostra la zona 22B sulla mappa">22B</button></li><li><a href="/it/geneve/zone-23a/">23A</a></li><li><button type="button" data-zone="25" aria-label="Mostra la zona 25 sulla mappa">25</button></li><li><button type="button" data-zone="26" aria-label="Mostra la zona 26 sulla mappa">26</button></li><li><a href="/it/geneve/zone-28a/">28A</a></li><li><a href="/it/geneve/zone-28b/">28B</a></li><li><a href="/it/geneve/zone-30a/">30A</a></li><li><a href="/it/geneve/zone-30b/">30B</a></li><li><a href="/it/geneve/zone-30c/">30C</a></li><li><a href="/it/geneve/zone-31a/">31A</a></li><li><a href="/it/geneve/zone-33a/">33A</a></li><li><a href="/it/geneve/zone-34/">34</a></li><li><a href="/it/geneve/zone-36/">36</a></li><li><a href="/it/geneve/zone-40a/">40A</a></li><li><a href="/it/geneve/zone-40b/">40B</a></li><li><a href="/it/geneve/zone-40c/">40C</a></li><li><a href="/it/geneve/zone-40d/">40D</a></li><li><a href="/it/geneve/zone-41/">41</a></li><li><a href="/it/geneve/zone-43a/">43A</a></li><li><a href="/it/geneve/zone-43b/">43B</a></li><li><a href="/it/geneve/zone-43c/">43C</a></li><li><a href="/it/geneve/zone-44a/">44A</a></li><li><a href="/it/geneve/zone-44b/">44B</a></li><li><a href="/it/geneve/zone-44c/">44C</a></li><li><a href="/it/geneve/zone-45/">45</a></li></ul>
 <p>Ogni zona ha una propria pagina con il numero di posteggi, i quartieri e gli autosili vicini. Sulla mappa, «Altre opzioni di parcheggio» mostra tutte le zone, e con una ricerca di indirizzo la mappa indica in quale zona si trova il luogo.</p>
@@ -514,7 +520,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Statistica delle visite:</b> Per una statistica approssimativa delle pagine viste usiamo GoatCounter (goatcounter.com). Secondo il fornitore, GoatCounter non usa cookie e non salva in modo permanente dati personali. Vengono rilevati la pagina visitata, la pagina di provenienza, il browser, il sistema operativo, la dimensione dello schermo e il paese, senza riferimento a una persona.</p>
       <p><b>Hosting:</b> Il sito è ospitato da Cloudflare, Inc. negli Stati Uniti. Cloudflare gestisce anche i record DNS del dominio. Cloudflare registra dati tecnici di accesso come indirizzo IP, ora e browser per fornire e proteggere il sito. Secondo le proprie indicazioni Cloudflare è certificata secondo lo Swiss-U.S. Data Privacy Framework. Dal 15 settembre 2024 il Consiglio federale riconosce un livello adeguato di protezione dei dati per le aziende statunitensi certificate.</p>
       <p><b>Mappe e dati:</b> Al caricamento il tuo browser ottiene i posteggi direttamente dalla città interessata (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch, ogd.stadt-zuerich.ch, www.pls-zh.ch o, per Ginevra, dal Cantone su vector.sitg.ge.ch) e le mappe di base da swisstopo (wmts.geo.admin.ch). I dati di Bienne sono salvati come copia su blauezonen.ch. Per la ricerca di indirizzi e l’indirizzo nel popup, il testo inserito o il punto cliccato viene trasmesso a geo.admin.ch, l’infrastruttura federale dei geodati. Questi servizi in Svizzera vedono il tuo indirizzo IP.</p>
-      <p><b>Inoltri:</b> Google Maps (percorso) o la pagina di donazione di TWINT o Buy Me a Coffee si aprono solo se li tocchi. Lì valgono le loro norme sulla protezione dei dati.</p>
+      <p><b>Inoltri:</b> Google Maps (percorso), Google Calendar (promemoria) o la pagina di donazione di TWINT o Buy Me a Coffee si aprono solo se li tocchi. Il file del promemoria per il calendario lo crea blauezonen.ch stesso, senza salvare nulla. Lì valgono le loro norme sulla protezione dei dati.</p>
       <p>La tua posizione è usata solo nel tuo browser e non viene trasmessa. Domande: <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
@@ -527,7 +533,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>San Gallo:</b> Città di San Gallo, open data (posteggi e superfici di parcheggio), stato dei dati 5.7.2023, consultati a ogni visita. Uso libero con indicazione della fonte.</p>
       <p><b>Bienne:</b> Geodati Città di Bienne, infrastrutture e mobilità (posteggi pubblici), ripresi una volta al mese e salvati su blauezonen.ch. Uso con indicazione della fonte.</p>
       <p><b>Ginevra:</b> geodati del Cantone di Ginevra, SITG, Ufficio cantonale dei trasporti (Stationnement sur la voie publique, Zones de parcage avec macaron), interrogati in diretta a ogni visita. Uso libero con indicazione della fonte. I dati coprono la città di Ginevra e i comuni fortemente urbanizzati.</p>
-      <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. Ginevra: geodati del Cantone di Ginevra, SITG (parking), autosili pubblici e P+R, senza occupazione. L’occupazione indicata può differire dalla situazione sul posto.</p>
+      <p><b>Autosili:</b> Berna: geodati Città di Berna (autosili con posti liberi). Zurigo: sistema di guida ai parcheggi della Città di Zurigo (pls-zh.ch), ubicazioni assegnate tramite la ricerca di indirizzi di geo.admin.ch. San Gallo: Città di San Gallo, open data (posti liberi, PLS), licenza CC BY-NC, solo uso non commerciale. Lucerna: geodati Città di Lucerna (autosili pubblici), senza occupazione. Bienne: geodati Città di Bienne (parking), stato 12.05.2025, senza occupazione. Ginevra: geodati del Cantone di Ginevra, SITG (parking), autosili pubblici e P+R, senza occupazione. P+Rail: FFS, set di dati Bike and Car Parking su opentransportdata.swiss, ripreso ogni settimana e salvato su blauezonen.ch, uso libero con indicazione della fonte. L’occupazione indicata può differire dalla situazione sul posto.</p>
       <p><b>Indirizzi:</b> Registro federale degli edifici e delle abitazioni e repertorio ufficiale delle vie tramite geo.admin.ch. <b>Mappe:</b> © swisstopo (foto aerea, carta nazionale). <b>Regole:</b> ordinanza sulla segnaletica stradale (OSStr), art. 48a e allegato 3.</p>
       <p>Carattere: Barlow (SIL Open Font License). Libreria cartografica: Leaflet (licenza BSD).</p>
     </div>
@@ -741,8 +747,8 @@ function ruleOf(p,z){
   }
   if(k==='blau'){
     const m=r.match(/(\d+)\s*Min/);
-    if(m){const w=r.replace(/,?\s*\d+\s*Min\.?/,'').replace(/^Mo bis Sa,?\s*/,'Mo bis Sa, ');return{head:hrs(m[1])+' con disco',sub:uhr(clock(w))+(z?` · più a lungo con il contrassegno della zona ${z.name}`:'')}}
-    return{head:'1 ora con disco',sub:C.blueSub||('lun a sab, dalle 8 alle 19'+(z?` · più a lungo con il contrassegno della zona ${z.name}`:''))};
+    if(m){const w=r.replace(/,?\s*\d+\s*Min\.?/,'').replace(/^Mo bis Sa,?\s*/,'Mo bis Sa, ');return{head:hrs(m[1])+' con disco',sub:uhr(clock(w))+(z?` · più a lungo con il macaron della zona ${z.name}`:'')}}
+    return{head:'1 ora con disco',sub:C.blueSub||('lun a sab, dalle 8 alle 19'+(z?` · più a lungo con il macaron della zona ${z.name}`:''))};
   }
   if(r){const m=r.match(/Max\.? Parkdauer (\d+) Std/)||r.match(/(\d+)\s*min/i);const isMin=m&&/min/i.test(m[0]);
     return{head:m?(isMin?hrs(m[1]):m[1]+' h')+(p.disc?' con disco':''):p.typ,sub:uhr(clock(r.replace(/\s*\/\s*Max\.? Parkdauer.*$/,'').replace(/,?\s*\d+\s*min\b\.?/i,'').replace(/^Tägl\./,'tutti i giorni').trim()))}}
@@ -756,7 +762,7 @@ function popupHtml(p,lat,lng,addr){
   const n=Number(p.n)||0;
   const meta=[n?(n===1?'1 posteggio':fmt(n)+' posteggi'):p.len?`striscia di sosta, ${p.len} m`:'',z&&p.k!=='paid'?'Zona '+z.name+(z.sunday?' (anche la domenica)':''):'',p.stand?'stato '+fmtDate(p.stand):''].filter(Boolean).join(' · ');
   const notes=[p.bem?`<p class="pnote">${esc(p.bem)}</p>`:'',p.ungenau?'<p class="pnote">Posizione sulla mappa approssimativa.</p>':''].join('');
-  const order=!C.order?'':z&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Ordina contrassegno zona ${esc(z.name)} ↗</a>`:(!C.zones&&p.k==='blau'&&C.order.label)?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">${esc(C.order.label)}</a>`:'';
+  const order=!C.order?'':z&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Acquista macaron zona ${esc(z.name)} ↗</a>`:(!C.zones&&p.k==='blau'&&C.order.label)?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">${esc(C.order.label)}</a>`:'';
   const ll=lat.toFixed(6)+','+lng.toFixed(6);
   return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}${z&&p.k!=='paid'&&zoneUrl(z.name)?` · <a class="zlink" href="${zoneUrl(z.name)}">Di più sulla zona ${esc(z.name)}</a>`:''}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Percorso in Google Maps</a>${order}</div></div>`;
 }
@@ -781,7 +787,7 @@ const ZP=C.zonePages||{};const zoneUrl=n=>ZP[n]?`${LP}/${C.key}/${ZP[n]}/`:'';
 function zonePopupHtml(z){
   const sub=z.typ||('Città di '+C.name);
   const sun=z.sunday?'<p class="pnote">Secondo i dati della città la zona vale anche la domenica. Fa stato il pannello complementare sul posto.</p>':'';
-  return `<div class="pop"><h3>Zona di parcheggio ${esc(z.name)}</h3><div class="psub">${esc(sub)}</div><p style="margin:0">Con un contrassegno valido per questa zona puoi sostare più a lungo che con il disco. Condizioni e prezzi li stabilisce la città.</p>${sun}<div class="pbtns">${zoneUrl(z.name)?`<a class="pbtn" href="${zoneUrl(z.name)}">Di più sulla zona ${esc(z.name)}</a>`:''}<a class="pbtn${zoneUrl(z.name)?' ghost':''}" href="${C.order.url}" target="_blank" rel="noopener">Ordina un contrassegno ↗</a></div><p class="pnote">Ordinazione: ${esc(C.order.by)}</p></div>`;
+  return `<div class="pop"><h3>Zona macaron ${esc(z.name)}</h3><div class="psub">${esc(sub)}</div><p style="margin:0">Con un macaron valido per questa zona puoi sostare senza limite di tempo. Condizioni e prezzi li stabilisce il Cantone.</p>${sun}<div class="pbtns">${zoneUrl(z.name)?`<a class="pbtn" href="${zoneUrl(z.name)}">Di più sulla zona ${esc(z.name)}</a>`:''}<a class="pbtn${zoneUrl(z.name)?' ghost':''}" href="${C.order.url}" target="_blank" rel="noopener">Acquista un macaron ↗</a></div><p class="pnote">Ordinazione: ${esc(C.order.by)}</p></div>`;
 }
 function openFieldPopup(p,ll){
   const pop=L.popup(popOpts()).setLatLng(ll).setContent(popupHtml(p,ll.lat,ll.lng)).openOn(map);
@@ -792,7 +798,21 @@ function openFieldPopup(p,ll){
 /* ---------- Parkhäuser ---------- */
 const G=C.garages;let garages=[],garAt=0,setGarOn=null;
 const hhmm=d=>d?d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';
+/* P+Rail und Parkplätze der SBB (Kopie in /data/prail.json, wöchentlich aktualisiert) */
+let railData=null;
+async function loadRail(){
+  if(!railData)railData=fetch('/data/prail.json').then(r=>r.ok?r.json():{list:[]}).catch(()=>({list:[]}));
+  return railData;
+}
+const kmTo=(a,b)=>Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));
 async function loadGarages(){
+  let a=[];try{a=await loadCityGarages()}catch(e){console.error(e)}
+  const j=await loadRail();
+  const rail=(j.list||[]).filter(x=>kmTo([x[2],x[3]],C.center)<=12&&!a.some(g=>kmTo(g.ll,[x[2],x[3]])<.08))
+    .map(x=>({n:x[0],a:x[1],ll:[x[2],x[3]],cap:x[4],day:x[5],free:null,rail:true,kind:x[6]==='rail'?'P+Rail':'Parcheggio FFS'}));
+  return a.concat(rail);
+}
+async function loadCityGarages(){
   if(!G)return[];
   const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
   if(G.type==='bern'){
@@ -831,7 +851,8 @@ function garHours(h){
 function garPopupHtml(g){
   const lv=garLevel(g),ll=g.ll[0].toFixed(6)+','+g.ll[1].toFixed(6);
   let head,sub;
-  if(g.closed){head='Chiuso';sub='Attualmente chiuso secondo il sistema di guida.'}
+  if(g.rail){head=g.cap?fmt(g.cap)+' posti':'P+Rail';sub=(g.day?'Prezzo massimo giornaliero '+money(g.day.toFixed(2))+' · ':'')+'Dati FFS'}
+  else if(g.closed){head='Chiuso';sub='Attualmente chiuso secondo il sistema di guida.'}
   else if(g.free!=null){head=(g.free===1?'1 posto libero':fmt(g.free)+' posti liberi');sub=[g.cap?'su '+fmt(g.cap):'',g.t?'stato '+g.t:'live'].filter(Boolean).join(' · ')}
   else if(G.live){head=g.cap?fmt(g.cap)+' posti':'Occupazione sconosciuta';sub='Dati in tempo reale al momento non disponibili'}
   else{head=g.cap?fmt(g.cap)+' posti':'Occupazione sconosciuta';sub='Nessuna occupazione in tempo reale'}
@@ -893,9 +914,9 @@ function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
   const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
   const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live">live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
-  const park=G&&garages.length?[{key:'park',name:'Autosili',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
+  const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Autosili e P+Rail':'Autosili',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
   const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
-  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zone di parcheggio',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zona':nz+' zone'}]:[])];
+  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zone macaron',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zona':nz+' zone'}]:[])];
   setTimeout(updSetBtn);
   $('layersMore').innerHTML=more.map(row).join('');
   $('layers').innerHTML=bl.map(row).join('');
@@ -990,7 +1011,7 @@ function showPlace(lat,lng,label){
   else if(here>12000){oc.hidden=false;oc.innerHTML=`Questo luogo è fuori da ${esc(C.name)}. Per altri luoghi non ci sono ancora dati. <a href="${LP}/">Tutte le città</a>`}
   else oc.hidden=true;
   $('place').textContent=label;
-  $('zoneinfo').innerHTML=z?`Zona di parcheggio <span class="badge">${esc(z.name)}</span>${z.sunday?' vale anche la domenica':''}`:'Nessuna zona di parcheggio in questo punto.';
+  $('zoneinfo').innerHTML=z?`Zona macaron <span class="badge">${esc(z.name)}</span>${z.sunday?' vale anche la domenica':''}`:'Nessuna zona macaron in questo punto.';
   const near=blue.map(b=>({b,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
   $('nearLbl').style.display=near.length?'':'none';
   $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.n;return `<li><button data-i="${i}"><span><b>${k===1?'1 posteggio blu':(k||'?')+' posteggi blu'}</b><span class="s">${n.b.f.properties.ungenau?'Posizione approssimativa':'Posizione esatta'}</span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button></li>`}).join('');
@@ -1033,7 +1054,8 @@ function dialSvg(markMin){
 function updateDisc(){
   const [h,m]=($('t').value||'08:00').split(':').map(Number);const mins=h*60+m;const dow=+$('dow').value;
   const r=calc(dow,mins);
-  if(r.free){$('answer').innerHTML=`<div><div class="al">Domenica o giorno festivo</div><div class="big">Nessun limite</div><div class="sub">Nessun disco necessario, salvo diversa indicazione su un pannello complementare.</div></div>`;$('steps').innerHTML='';return}
+  if(r.free){$('answer').innerHTML=`<div><div class="al">Domenica o giorno festivo</div><div class="big">Nessun limite</div><div class="sub">Nessun disco necessario, salvo diversa indicazione su un pannello complementare.</div></div>`;$('steps').innerHTML='';$('remind').innerHTML='';return}
+  remindLinks(r,dow);
   const dayTxt=r.day==='Montag'?'lunedì':r.day==='morgen'?'domani':'oggi';
   let why='Un’ora dalla tacca su cui hai impostato il disco.';
   if(r.lunch)why='Regola di mezzogiorno: chi arriva tra le 11:30 e le 13:29 può restare fino alle 14:30.';
@@ -1044,6 +1066,16 @@ function updateDisc(){
   $('steps').innerHTML=`<li><span class="n">1</span><span>Arrivi alle <b>${hm(mins)}</b>.</span></li>
     <li><span class="n">2</span><span>Imposta il disco orario blu sulle <b>${hm(r.mark)}</b>.<small>Sempre sulla prossima tacca della mezz’ora, non sull’ora esatta.</small></span></li>
     <li><span class="n">3</span><span>Riparti al più tardi <b>${dayTxt} alle ${hm(r.dep)}</b>.<small>${esc(why)}</small></span></li>`;
+}
+/* Erinnerung: Kalendertermin mit Alarm 10 Minuten vor Ablauf (Datei kommt vom Worker /erinnerung.ics) */
+function remindLinks(r,dow){
+  const p2=n=>String(n).padStart(2,'0'),d=new Date();d.setHours(0,0,0,0);
+  d.setDate(d.getDate()+((dow-d.getDay()+7)%7)+(r.day==='morgen'?1:r.day==='Montag'?2:0));
+  const ymd=`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`,hhmm=x=>hm(x).replace(':','');
+  const lg=(LP||'/de').slice(1),t=hhmm(r.dep),mk=hhmm(r.mark),end=hhmm(r.dep+5);
+  const ics=`/erinnerung.ics?d=${ymd}&t=${t}&m=${mk}&l=${lg}`;
+  const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Il disco orario scade')}&dates=${ymd}T${t}00/${ymd}T${end}00&ctz=Europe/Zurich`;
+  $('remind').innerHTML=`<a class="rembtn" href="${ics}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Promemoria nel calendario</a><small>Appuntamento con allarme 10 minuti prima della scadenza. Oppure in <a href="${g}" target="_blank" rel="noopener">Google Calendar</a>.</small>`;
 }
 function setNow(){const d=new Date();$('t').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('dow').value=String(d.getDay());updateDisc()}
 $('t').addEventListener('input',updateDisc);$('dow').addEventListener('change',updateDisc);$('now').onclick=setNow;

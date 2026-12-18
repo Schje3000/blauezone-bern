@@ -19,6 +19,17 @@ CITYNAME = {
 
 # (deutsch, französisch, englisch, italienisch)
 APP = [
+    # P+Rail (SBB)
+    ("'Parkhäuser und P+Rail'", "'Parkings et P+Rail'", "'Car parks and P+Rail'", "'Autosili e P+Rail'"),
+    ("'Parkplatz SBB'", "'Parking CFF'", "'SBB car park'", "'Parcheggio FFS'"),
+    ("'Tageshöchstpreis '", "'Prix maximal par jour '", "'Maximum daily price '", "'Prezzo massimo giornaliero '"),
+    ("+' · ':'')+'Daten SBB'", "+' · ':'')+'Données CFF'", "+' · ':'')+'SBB data'", "+' · ':'')+'Dati FFS'"),
+    ("head=g.cap?fmt(g.cap)+' Plätze':'P+Rail'", "head=g.cap?fmt(g.cap)+' places':'P+Rail'", "head=g.cap?fmt(g.cap)+' spaces':'P+Rail'", "head=g.cap?fmt(g.cap)+' posti':'P+Rail'"),
+    # Erinnerung Parkscheibe
+    ("encodeURIComponent('Parkscheibe läuft ab')", "encodeURIComponent('Le disque de stationnement expire')", "encodeURIComponent('Parking disc expires')", "encodeURIComponent('Il disco orario scade')"),
+    ("Erinnerung im Kalender</a>", "Rappel dans le calendrier</a>", "Reminder in your calendar</a>", "Promemoria nel calendario</a>"),
+    ("Termin mit Alarm 10 Minuten vor Ablauf. Oder in <a href=", "Rendez-vous avec alarme 10 minutes avant l’échéance. Ou dans <a href=", "Event with an alarm 10 minutes before it expires. Or add it to <a href=", "Appuntamento con allarme 10 minuti prima della scadenza. Oppure in <a href="),
+    (">Google Kalender</a> eintragen.</small>", ">Google Agenda</a>.</small>", ">Google Calendar</a>.</small>", ">Google Calendar</a>.</small>"),
     # Genf (Kanton, SITG)
     ("'Kein Zeitlimit'", "'Sans limite de durée'", "'No time limit'", "'Senza limite di tempo'"),
     ("hrs(mins)+' gratis'", "hrs(mins)+' gratuites'", "hrs(mins)+' free'", "hrs(mins)+' gratis'"),

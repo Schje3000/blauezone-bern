@@ -225,6 +225,11 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
 .steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--ink-blue);font-weight:700;display:grid;place-items:center;font-size:14px}
 .steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.remind{margin:14px 0 0}
+.remind:empty{display:none}
+.rembtn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;background:var(--ink-blue);color:#fff!important;font-weight:600;font-size:16px;text-decoration:none}
+.remind small{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:6px}
+.remind small a{color:var(--ink-blue)}
 .how{margin-top:10px;font-size:14px}
 .how summary{cursor:pointer;font-weight:600;color:var(--ink-blue);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none;font-size:15px}
 .how summary::-webkit-details-marker{display:none}
@@ -247,6 +252,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   </div>
   <div class="answer" id="answer"></div>
   <ol class="steps" id="steps"></ol>
+  <div class="remind" id="remind"></div>
   <details class="how">
     <summary>Exceptions : midi, soir, dimanche et carte de stationnement <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <ul>
@@ -513,7 +519,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Statistique de visites :</b> Pour une statistique sommaire des pages vues, nous utilisons GoatCounter (goatcounter.com). Selon le fournisseur, GoatCounter ne place pas de cookies et n’enregistre pas durablement de données personnelles. Sont enregistrés la page consultée, la page de provenance, le navigateur, le système d’exploitation, la taille d’écran et le pays, sans lien avec une personne.</p>
       <p><b>Hébergement :</b> Le site est hébergé par Cloudflare, Inc. aux États-Unis. Cloudflare gère également les enregistrements DNS du domaine. Cloudflare enregistre des données techniques d’accès comme l’adresse IP, l’heure et le navigateur afin de livrer et de protéger le site. Selon ses propres indications, Cloudflare est certifié selon le Swiss-U.S. Data Privacy Framework. Depuis le 15 septembre 2024, le Conseil fédéral reconnaît un niveau de protection adéquat pour les entreprises américaines certifiées.</p>
       <p><b>Cartes et données :</b> Au chargement, votre navigateur obtient les places directement auprès de la ville concernée (map.bern.ch, map.stadtluzern.ch, daten.stadt.sg.ch, ogd.stadt-zuerich.ch, www.pls-zh.ch ou, pour Genève, auprès du canton sous vector.sitg.ge.ch) et les fonds de carte auprès de swisstopo (wmts.geo.admin.ch). Les données de Bienne sont stockées en copie sur blauezonen.ch. Pour la recherche d’adresse et l’adresse dans la fenêtre d’information, votre saisie ou le point cliqué est transmis à geo.admin.ch, l’infrastructure fédérale de géodonnées. Ces services en Suisse voient votre adresse IP.</p>
-      <p><b>Redirections :</b> Google Maps (itinéraire) ou la page de don de TWINT ou Buy Me a Coffee ne s’ouvrent que si vous les touchez. Leurs règles de protection des données s’y appliquent.</p>
+      <p><b>Redirections :</b> Google Maps (itinéraire), Google Agenda (rappel) ou la page de don de TWINT ou Buy Me a Coffee ne s’ouvrent que si vous les touchez. Le fichier de rappel pour le calendrier est créé par blauezonen.ch, sans rien enregistrer. Leurs règles de protection des données s’y appliquent.</p>
       <p>Votre position n’est utilisée que dans votre navigateur et n’est pas transmise. Questions : <a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a></p>
     </div>
     <div class="tabpane" data-pane="haftung">
@@ -526,7 +532,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
       <p><b>Saint-Gall :</b> Ville de Saint-Gall, Open Data (places et surfaces de stationnement), état des données 5.7.2023, consultées à chaque visite. Utilisation libre avec indication de la source.</p>
       <p><b>Bienne :</b> Géodonnées Ville de Bienne, infrastructures et mobilité (places de stationnement publiques), reprises une fois par mois et stockées sur blauezonen.ch. Utilisation avec indication de la source.</p>
       <p><b>Genève :</b> géodonnées du canton de Genève, SITG, Office cantonal des transports (Stationnement sur la voie publique, Zones de parcage avec macaron), interrogées en direct à chaque visite. Utilisation libre avec indication de la source. Les données couvrent la ville de Genève et les communes fortement urbanisées.</p>
-      <p><b>Parkings :</b> Berne : géodonnées Ville de Berne (parkings avec places libres). Zurich : système de guidage de la Ville de Zurich (pls-zh.ch), emplacements attribués via la recherche d’adresse de geo.admin.ch. Saint-Gall : Ville de Saint-Gall, Open Data (places libres, PLS), licence CC BY-NC, usage non commercial uniquement. Lucerne : géodonnées Ville de Lucerne (parkings publics), sans occupation. Bienne : géodonnées Ville de Bienne (parkings), état 12.05.2025, sans occupation. Genève : géodonnées du canton de Genève, SITG (parkings), parkings publics et P+R, sans occupation. L’occupation affichée peut différer de la situation sur place.</p>
+      <p><b>Parkings :</b> Berne : géodonnées Ville de Berne (parkings avec places libres). Zurich : système de guidage de la Ville de Zurich (pls-zh.ch), emplacements attribués via la recherche d’adresse de geo.admin.ch. Saint-Gall : Ville de Saint-Gall, Open Data (places libres, PLS), licence CC BY-NC, usage non commercial uniquement. Lucerne : géodonnées Ville de Lucerne (parkings publics), sans occupation. Bienne : géodonnées Ville de Bienne (parkings), état 12.05.2025, sans occupation. Genève : géodonnées du canton de Genève, SITG (parkings), parkings publics et P+R, sans occupation. P+Rail : CFF, jeu de données Bike and Car Parking sur opentransportdata.swiss, repris chaque semaine et stocké sur blauezonen.ch, utilisation libre avec indication de la source. L’occupation affichée peut différer de la situation sur place.</p>
       <p><b>Adresses :</b> Registre des bâtiments et des logements et répertoire officiel des rues via geo.admin.ch. <b>Cartes :</b> © swisstopo (photo aérienne, carte nationale). <b>Règles :</b> ordonnance sur la signalisation routière (OSR), art. 48a et annexe 3.</p>
       <p>Police : Barlow (SIL Open Font License). Bibliothèque cartographique : Leaflet (licence BSD).</p>
     </div>
@@ -791,7 +797,21 @@ function openFieldPopup(p,ll){
 /* ---------- Parkhäuser ---------- */
 const G=C.garages;let garages=[],garAt=0,setGarOn=null;
 const hhmm=d=>d?d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';
+/* P+Rail und Parkplätze der SBB (Kopie in /data/prail.json, wöchentlich aktualisiert) */
+let railData=null;
+async function loadRail(){
+  if(!railData)railData=fetch('/data/prail.json').then(r=>r.ok?r.json():{list:[]}).catch(()=>({list:[]}));
+  return railData;
+}
+const kmTo=(a,b)=>Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));
 async function loadGarages(){
+  let a=[];try{a=await loadCityGarages()}catch(e){console.error(e)}
+  const j=await loadRail();
+  const rail=(j.list||[]).filter(x=>kmTo([x[2],x[3]],C.center)<=12&&!a.some(g=>kmTo(g.ll,[x[2],x[3]])<.08))
+    .map(x=>({n:x[0],a:x[1],ll:[x[2],x[3]],cap:x[4],day:x[5],free:null,rail:true,kind:x[6]==='rail'?'P+Rail':'Parking CFF'}));
+  return a.concat(rail);
+}
+async function loadCityGarages(){
   if(!G)return[];
   const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
   if(G.type==='bern'){
@@ -830,7 +850,8 @@ function garHours(h){
 function garPopupHtml(g){
   const lv=garLevel(g),ll=g.ll[0].toFixed(6)+','+g.ll[1].toFixed(6);
   let head,sub;
-  if(g.closed){head='Fermé';sub='Actuellement fermé selon le système de guidage.'}
+  if(g.rail){head=g.cap?fmt(g.cap)+' places':'P+Rail';sub=(g.day?'Prix maximal par jour '+money(g.day.toFixed(2))+' · ':'')+'Données CFF'}
+  else if(g.closed){head='Fermé';sub='Actuellement fermé selon le système de guidage.'}
   else if(g.free!=null){head=(g.free===1?'1 place libre':fmt(g.free)+' places libres');sub=[g.cap?'sur '+fmt(g.cap):'',g.t?'état '+g.t+' h':'live'].filter(Boolean).join(' · ')}
   else if(G.live){head=g.cap?fmt(g.cap)+' places':'Occupation inconnue';sub='Données en direct momentanément indisponibles'}
   else{head=g.cap?fmt(g.cap)+' places':'Occupation inconnue';sub='Pas d’occupation en direct'}
@@ -892,7 +913,7 @@ function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
   const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
   const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live">en direct</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
-  const park=G&&garages.length?[{key:'park',name:'Parkings',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
+  const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Parkings et P+Rail':'Parkings',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
   const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
   const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zones de stationnement',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zone':nz+' zones'}]:[])];
   setTimeout(updSetBtn);
@@ -1032,7 +1053,8 @@ function dialSvg(markMin){
 function updateDisc(){
   const [h,m]=($('t').value||'08:00').split(':').map(Number);const mins=h*60+m;const dow=+$('dow').value;
   const r=calc(dow,mins);
-  if(r.free){$('answer').innerHTML=`<div><div class="al">Dimanche ou jour férié</div><div class="big">Pas de limite</div><div class="sub">Pas besoin de disque, sauf indication contraire sur un panneau complémentaire.</div></div>`;$('steps').innerHTML='';return}
+  if(r.free){$('answer').innerHTML=`<div><div class="al">Dimanche ou jour férié</div><div class="big">Pas de limite</div><div class="sub">Pas besoin de disque, sauf indication contraire sur un panneau complémentaire.</div></div>`;$('steps').innerHTML='';$('remind').innerHTML='';return}
+  remindLinks(r,dow);
   const dayTxt=r.day==='Montag'?'lundi':r.day==='morgen'?'demain':'aujourd’hui';
   let why='Une heure à partir du trait sur lequel vous avez réglé le disque.';
   if(r.lunch)why='Règle de midi : si vous arrivez entre 11:30 et 13:29, vous pouvez rester jusqu’à 14:30.';
@@ -1043,6 +1065,16 @@ function updateDisc(){
   $('steps').innerHTML=`<li><span class="n">1</span><span>Vous arrivez à <b>${hm(mins)}</b>.</span></li>
     <li><span class="n">2</span><span>Réglez le disque bleu sur <b>${hm(r.mark)}</b>.<small>Toujours sur le prochain trait de demi-heure, pas sur l’heure exacte.</small></span></li>
     <li><span class="n">3</span><span>Repartez au plus tard <b>${dayTxt} à ${hm(r.dep)}</b>.<small>${esc(why)}</small></span></li>`;
+}
+/* Erinnerung: Kalendertermin mit Alarm 10 Minuten vor Ablauf (Datei kommt vom Worker /erinnerung.ics) */
+function remindLinks(r,dow){
+  const p2=n=>String(n).padStart(2,'0'),d=new Date();d.setHours(0,0,0,0);
+  d.setDate(d.getDate()+((dow-d.getDay()+7)%7)+(r.day==='morgen'?1:r.day==='Montag'?2:0));
+  const ymd=`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`,hhmm=x=>hm(x).replace(':','');
+  const lg=(LP||'/de').slice(1),t=hhmm(r.dep),mk=hhmm(r.mark),end=hhmm(r.dep+5);
+  const ics=`/erinnerung.ics?d=${ymd}&t=${t}&m=${mk}&l=${lg}`;
+  const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Le disque de stationnement expire')}&dates=${ymd}T${t}00/${ymd}T${end}00&ctz=Europe/Zurich`;
+  $('remind').innerHTML=`<a class="rembtn" href="${ics}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Rappel dans le calendrier</a><small>Rendez-vous avec alarme 10 minutes avant l’échéance. Ou dans <a href="${g}" target="_blank" rel="noopener">Google Agenda</a>.</small>`;
 }
 function setNow(){const d=new Date();$('t').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('dow').value=String(d.getDay());updateDisc()}
 $('t').addEventListener('input',updateDisc);$('dow').addEventListener('change',updateDisc);$('now').onclick=setNow;
