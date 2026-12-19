@@ -96,7 +96,7 @@ APP = [
     ('<p class="h2 seth">Hintergrundkarte</p>', '<p class="h2 seth">Fond de carte</p>', '<p class="h2 seth">Base map</p>', '<p class="h2 seth">Mappa di base</p>'),
     (">Mehr zur Zone ${esc(z.name)}</a>", ">Plus sur la zone ${esc(z.name)}</a>", ">More about zone ${esc(z.name)}</a>", ">Di più sulla zona ${esc(z.name)}</a>"),
     ("'Parkhäuser'", "'Parkings'", "'Car parks'", "'Autosili'"),
-    ('<span class="live">live</span>', '<span class="live">en direct</span>', '<span class="live">live</span>', '<span class="live">live</span>'),
+    ('<span class="live" title="Freie Plätze in Echtzeit">freie Plätze live</span>', '<span class="live" title="Places libres en temps réel">places libres en direct</span>', '<span class="live" title="Free spaces in real time">free spaces live</span>', '<span class="live" title="Posti liberi in tempo reale">posti liberi live</span>'),
     ('title="Mein Standort"', 'title="Ma position"', 'title="My location"', 'title="La mia posizione"'),
     ("head='Geschlossen';sub='Laut Parkleitsystem gerade nicht offen.'", "head='Fermé';sub='Actuellement fermé selon le système de guidage.'", "head='Closed';sub='Currently closed according to the guidance system.'", "head='Chiuso';sub='Attualmente chiuso secondo il sistema di guida.'"),
     ("(g.free===1?'1 Platz frei':fmt(g.free)+' Plätze frei')", "(g.free===1?'1 place libre':fmt(g.free)+' places libres')", "(g.free===1?'1 space free':fmt(g.free)+' spaces free')", "(g.free===1?'1 posto libero':fmt(g.free)+' posti liberi')"),

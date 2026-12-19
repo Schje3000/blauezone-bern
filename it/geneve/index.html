@@ -321,7 +321,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .psq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0a4ea8;color:#fff;font:700 16px/1 "Barlow Semi Condensed",sans-serif;flex:none}
 .sw.psq{width:20px;height:20px;font-size:14px;border-radius:50%}
 .seth{margin-top:18px}
-.layers .live{font-size:11px;font-weight:700;color:#1d7a3a;background:#e3f4e8;border-radius:999px;padding:1px 7px;margin-left:4px}
+.layers .live{font-size:11px;font-weight:700;color:#1d7a3a;background:#e3f4e8;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 .gar{background:none;border:0}
 .zlink{color:var(--ink-blue);font-weight:600;white-space:nowrap}
 .gar span{position:relative;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#8a95a3;color:#fff;font:700 15px/1 "Barlow Semi Condensed",sans-serif;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
@@ -625,7 +625,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   .amore{display:none}
   .card,#searchCard,#setCard,#kafiCard,#cityCard,#discCard{left:0!important;right:0;top:auto!important;bottom:0!important;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:80vh;max-height:80dvh;overflow:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
   .card .tip{display:none}
-  #searchCard{max-height:58vh;max-height:58dvh} /* Platz für die Vorschau der Felder darüber */
+  #searchCard{max-height:50vh;max-height:50dvh} /* Platz für die Vorschau der Felder darüber */
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4dae1;margin:0 auto 12px}
   .answer .big{font-size:40px}
   .dial{width:72px;height:72px}
@@ -975,7 +975,7 @@ const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
   const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
-  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live">live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
+  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live" title="Posti liberi in tempo reale">posti liberi live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
   const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Autosili e P+Rail':'Autosili',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
   const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
   const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Zone macaron',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zona':nz+' zone'}]:[])];
@@ -1110,7 +1110,7 @@ function pickNear(i){
 }
 /* Ausschnitt so wählen, dass er im freien Teil der Karte liegt (neben, unter oder über der offenen Karte) */
 function fitFree(bounds,maxZoom){
-  const topB=$('top').getBoundingClientRect().bottom+40,botB=isMobile()?120:130,W=innerWidth,H=innerHeight;
+  const topB=$('top').getBoundingClientRect().bottom+(isMobile()?12:40),botB=isMobile()?120:130,W=innerWidth,H=innerHeight;
   let tl=[24,topB],br=[24,botB];
   const c=openCard&&cards[openCard];
   if(c&&c.classList.contains('open')){
@@ -1123,7 +1123,7 @@ function fitFree(bounds,maxZoom){
     ].map(x=>({...x,a:Math.max(0,Math.min(x.w,x.h*1.6))*Math.max(0,x.h)})).sort((x,y)=>y.a-x.a)[0];
     tl=areas.tl;br=areas.br;
   }
-  if(W-tl[0]-br[0]<80||H-tl[1]-br[1]<80){map.setView(bounds.getCenter(),Math.min(maxZoom,17));return}
+  if(W-tl[0]-br[0]<60||H-tl[1]-br[1]<40){tl=[24,isMobile()?24:topB];br=[24,c&&isMobile()?H-c.getBoundingClientRect().top+16:botB]}
   map.flyToBounds(bounds,{paddingTopLeft:tl,paddingBottomRight:br,maxZoom,duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.6});
 }
 async function geocode(text){
