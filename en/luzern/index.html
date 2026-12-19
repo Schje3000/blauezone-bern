@@ -204,6 +204,17 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .near{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:42vh;overflow:auto}
 .near button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid #e3e8ee;border-radius:12px;padding:9px 14px;text-align:left;min-height:48px}
 .near button:hover{border-color:var(--blue)}
+.near li{border-radius:12px}
+.near .nb{display:flex;align-items:center;gap:12px;min-width:0}
+.near .num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/26px "Barlow Semi Condensed",sans-serif;text-align:center;flex:none}
+.near li.sel>button{border-color:var(--ink-blue);background:var(--blue-l);border-width:2px;padding:8px 13px}
+.near li.sel .num{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.near .go{display:none;margin:6px 0 2px;width:100%;height:44px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font:inherit;font-weight:600;font-size:15px;justify-content:center;min-height:0;padding:0}
+.near li.sel .go{display:flex}
+.near .go:hover{background:#0057bd}
+.nmk{background:none;border:0}
+.nmk span{display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--ink);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);font:700 14px/1 "Barlow Semi Condensed",sans-serif;cursor:pointer;transition:transform .15s}
+.nmk.sel span{background:var(--yellow);color:var(--ink);transform:scale(1.25)}
 .near .d{font-weight:600;white-space:nowrap}
 .near .s{color:var(--mute);font-size:14px;display:block}
 </style>
@@ -981,6 +992,7 @@ function place(name){
   c.style.setProperty('--px',(cx-left-9)+'px');
 }
 function show(name){
+  if(openCard==='search'&&name!=='search')clearNear();
   for(const k in cards)cards[k].classList.toggle('open',k===name);
   openCard=name;
   [$('discBtn'),$('discBtnM')].forEach(b=>b.setAttribute('aria-expanded',String(name==='disc')));
@@ -1047,8 +1059,8 @@ let pin=null;
 const dist=(a,b)=>{const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 function showPlace(lat,lng,label){
   if(pin)map.removeLayer(pin);
-  pin=L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:4,fillColor:'#e5383b',fillOpacity:1}).addTo(map);
-  map.setView([lat,lng],17);
+  pin=L.circleMarker([lat,lng],{renderer,interactive:false,radius:9,color:'#fff',weight:4,fillColor:'#e5383b',fillOpacity:1}).addTo(map);
+  clearNear();
   const z=zones.length?zoneAt(lat,lng):null;
   const here=dist([lat,lng],C.center),other=CITIES.filter(c=>c.live&&c.key!==C.key).map(c=>({c,d:dist([lat,lng],c.center)})).sort((x,y)=>x.d-y.d)[0];
   const oc=$('otherc');
@@ -1059,9 +1071,54 @@ function showPlace(lat,lng,label){
   $('zoneinfo').innerHTML=z?`Permit zone <span class="badge">${esc(z.name)}</span>${z.sunday?' also applies on Sundays':''}`:'No permit zone at this point.';
   const near=blue.map(b=>({b,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
   $('nearLbl').style.display=near.length?'':'none';
-  $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.n;return `<li><button data-i="${i}"><span><b>${k===1?'1 blue space':(k||'?')+' blue spaces'}</b><span class="s">${n.b.f.properties.ungenau?'Approximate position':'Exact position'}</span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button></li>`}).join('');
-  $('near').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=near[+b.dataset.i];show(null);map.setView(n.b.c,19,{animate:false});openFieldPopup(n.b.f.properties,L.latLng(n.b.c))};
+  $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.n;return `<li data-i="${i}"><button type="button" class="pick" data-i="${i}" aria-pressed="false"><span class="nb"><span class="num" aria-hidden="true">${i+1}</span><span><b>${k===1?'1 blue space':(k||'?')+' blue spaces'}</b><span class="s">${n.b.f.properties.ungenau?'Approximate position':'Exact position'}</span></span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button><button type="button" class="go" data-go="${i}">Details and route to this space</button></li>`}).join('');
+  nearState={near,lat,lng,sel:-1};
+  nearMk=L.layerGroup(near.map((n,i)=>L.marker(n.b.c,{keyboard:false,zIndexOffset:500-i,icon:L.divIcon({className:'nmk',html:`<span>${i+1}</span>`,iconSize:null})}).on('click',e=>{L.DomEvent.stopPropagation(e);if(openCard!=='search')show('search');pickNear(i)}))).addTo(map);
+  $('near').onclick=e=>{
+    const g=e.target.closest('[data-go]');
+    if(g){const n=near[+g.dataset.go];show(null);map.setView(n.b.c,Math.max(map.getZoom(),18));openFieldPopup(n.b.f.properties,L.latLng(n.b.c));return}
+    const b=e.target.closest('.pick');if(b)pickNear(+b.dataset.i);
+  };
   show('search');
+  /* Übersicht: Suchpunkt und alle vorgeschlagenen Felder im freien Kartenbereich */
+  fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.b.c)]),17);
+}
+/* ---------- Vorschau der nächsten Felder ---------- */
+let nearState=null,nearMk=null,nearHi=null;
+function clearNear(){
+  if(nearMk)map.removeLayer(nearMk);if(nearHi)map.removeLayer(nearHi);nearMk=nearHi=null;nearState=null;
+}
+function pickNear(i){
+  if(!nearState)return;const n=nearState.near[i];if(!n)return;nearState.sel=i;
+  document.querySelectorAll('#near li').forEach(li=>{const on=+li.dataset.i===i;li.classList.toggle('sel',on);li.querySelector('.pick').setAttribute('aria-pressed',String(on))});
+  nearMk.getLayers().forEach((m,j)=>{const el=m.getElement();if(el)el.classList.toggle('sel',j===i);m.setZIndexOffset(j===i?1000:500-j)});
+  if(nearHi)map.removeLayer(nearHi);
+  nearHi=L.layerGroup([
+    L.polyline([[nearState.lat,nearState.lng],n.b.c],{renderer,interactive:false,color:'#17202b',weight:2.5,opacity:.85,dashArray:'2 7',lineCap:'round'}),
+    L.geoJSON(n.b.f,{renderer,interactive:false,style:{color:'#ffdd00',weight:12,opacity:.95,fill:true,fillColor:'#ffdd00',fillOpacity:.5},pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,interactive:false,radius:10,stroke:false,fill:true,fillColor:'#ffdd00',fillOpacity:.95})}),
+    L.geoJSON(n.b.f,{renderer,interactive:false,style:{color:'#0068e0',weight:4,opacity:1,fillColor:'#0068e0',fillOpacity:.9},pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,interactive:false,radius:4,stroke:false,fill:true,fillColor:'#0068e0',fillOpacity:1})})
+  ]).addTo(map);
+  const li=document.querySelector(`#near li[data-i="${i}"]`);if(li)li.scrollIntoView({block:'nearest',behavior:smooth()});
+  let bb=L.latLngBounds([[nearState.lat,nearState.lng],n.b.c]);try{bb=bb.extend(L.geoJSON(n.b.f).getBounds())}catch(e){}
+  fitFree(bb,18);
+}
+/* Ausschnitt so wählen, dass er im freien Teil der Karte liegt (neben, unter oder über der offenen Karte) */
+function fitFree(bounds,maxZoom){
+  const topB=$('top').getBoundingClientRect().bottom+16,botB=isMobile()?110:96,W=innerWidth,H=innerHeight;
+  let tl=[24,topB],br=[24,botB];
+  const c=openCard&&cards[openCard];
+  if(c&&c.classList.contains('open')){
+    const r=c.getBoundingClientRect();
+    const areas=[
+      {a:(W-r.right)*(H-topB-botB),tl:[r.right+24,topB],br:[24,botB]},
+      {a:r.left*(H-topB-botB),tl:[24,topB],br:[W-r.left+24,botB]},
+      {a:W*(H-r.bottom-botB),tl:[24,r.bottom+24],br:[24,botB]},
+      {a:W*(r.top-topB),tl:[24,topB],br:[24,H-r.top+24]}
+    ].sort((x,y)=>y.a-x.a)[0];
+    tl=areas.tl;br=areas.br;
+  }
+  if(W-tl[0]-br[0]<80||H-tl[1]-br[1]<80){map.setView(bounds.getCenter(),Math.min(maxZoom,17));return}
+  map.flyToBounds(bounds,{paddingTopLeft:tl,paddingBottomRight:br,maxZoom,duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.6});
 }
 async function geocode(text){
   const [a,b]=await Promise.all([geocodeAddr(text).catch(()=>[]),geocodePoi(text).catch(()=>[])]);

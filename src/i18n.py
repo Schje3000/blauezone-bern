@@ -19,6 +19,8 @@ CITYNAME = {
 
 # (deutsch, französisch, englisch, italienisch)
 APP = [
+    # Vorschau nächste Felder
+    (">Details und Route zu diesem Feld</button>", ">Détails et itinéraire vers cette place</button>", ">Details and route to this space</button>", ">Dettagli e percorso per questo posteggio</button>"),
     # Ladescreen
     ('<p class="ldt" id="ldTitle">Parkfelder werden geladen</p>', '<p class="ldt" id="ldTitle">Chargement des places</p>', '<p class="ldt" id="ldTitle">Loading parking spaces</p>', '<p class="ldt" id="ldTitle">Caricamento dei posteggi</p>'),
     (">Die Daten kommen direkt von der Stadt. Das kann ein paar Sekunden dauern.</p>", ">Les données viennent directement de la ville. Cela peut prendre quelques secondes.</p>", ">The data comes straight from the city. This can take a few seconds.</p>", ">I dati arrivano direttamente dalla città. Può richiedere qualche secondo.</p>"),
