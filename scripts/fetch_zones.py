@@ -6,7 +6,7 @@ der Städte. Die Zahlen ergeben sich so: Ein Feld zählt zu der Zone, in der sei
 Mittelpunkt liegt. Läuft monatlich über GitHub Actions. Die Datei wird nur neu
 geschrieben, wenn sich der Inhalt geändert hat (das Datum allein zählt nicht).
 """
-import datetime, json, math, pathlib, sys, urllib.parse, urllib.request
+import datetime, json, math, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "zones.json"
 BE = "https://map.bern.ch/arcgis/rest/services/Geoportal/"
@@ -54,8 +54,15 @@ CITIES = {
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "blauezonen.ch Datenabgleich"})
-    return json.loads(urllib.request.urlopen(req, timeout=120).read().decode("utf-8"))
+    """Mit drei Versuchen, weil einzelne Dienste Anfragen von GitHub zeitweise abweisen (403, 429, 5xx)."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; blauezonen.ch Datenabgleich; +https://blauezonen.ch)"})
+    for i in range(3):
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=120).read().decode("utf-8"))
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            if i == 2:
+                raise RuntimeError(f"{e} bei {url.split('?')[0]}") from e
+            time.sleep(20 * (i + 1))
 
 
 def query(url, where, fields):
@@ -230,11 +237,22 @@ def stats(cfg):
 
 
 def main():
-    new = {k: stats(cfg) for k, cfg in CITIES.items()}
-    for k, v in new.items():
-        if not v["zones"] or v["meta"]["blau"]["tot"] < CITIES[k].get("min", 5000 if k == "bern" else 800):
-            sys.exit(f"{k}: zu wenige Daten, nichts geschrieben ({v['meta']})")
+    """Fällt eine Stadt aus, bleiben ihre bisherigen Daten stehen. Der Lauf schlägt nur fehl, wenn alle ausfallen."""
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    new, failed = {}, []
+    for k, cfg in CITIES.items():
+        try:
+            v = stats(cfg)
+            if not v["zones"] or v["meta"]["blau"]["tot"] < cfg.get("min", 5000 if k == "bern" else 800):
+                raise RuntimeError(f"zu wenige Daten ({v['meta']})")
+            new[k] = v
+        except Exception as e:
+            failed.append(k)
+            print(f"::warning::Zonen {k}: {e}. Bisherige Daten bleiben stehen.")
+            if k in old:
+                new[k] = old[k]
+    if len(failed) == len(CITIES):
+        sys.exit("Alle Städte ausgefallen, nichts geschrieben.")
     if all(old.get(k) == v for k, v in new.items()):
         print("Zonendaten unverändert.")
         return
