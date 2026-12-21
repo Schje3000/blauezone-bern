@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from i18n import CITYNAME  # noqa: E402
 
 LANGS = ["de", "fr", "en", "it"]
-CITIES = ["bern", "luzern", "zuerich", "stgallen", "biel", "geneve"]
+CITIES = ["bern", "luzern", "zuerich", "stgallen", "biel", "geneve", "lausanne"]
 T = {
     "de": {"brand": "Blaue Zone", "sub": "Alle blauen Parkfelder auf einer Karte, mit Parkscheiben-Rechner", "pill": "Blaue Zone", "hour": "1 Std. mit Parkscheibe"},
     "fr": {"brand": "Zone bleue", "sub": "Toutes les places bleues sur une carte, avec calculateur de disque", "pill": "Zone bleue", "hour": "1 h avec disque"},

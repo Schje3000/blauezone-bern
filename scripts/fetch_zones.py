@@ -40,8 +40,8 @@ CITIES = {
     "lausanne": {
         # Lausanne hat keinen Kartendienst, nur einen Download. scripts/fetch_lausanne.py legt die Daten vorher in data/ ab.
         "lat": 46.52, "nd": 30, "min": 3000,
-        "zones": {"file": "lausanne-zonen.geojson", "name": lambda p: p.get("z"), "sunday": lambda p: False,
-                  "quarters": lambda p: [x.strip() for x in str(p.get("nom") or "").split(" - ") if x.strip() and x.strip() != p.get("z")]},
+        # Die Zonennamen der Stadt nennen Strassen und Quartiere gemischt (z. B. "Genève - Echallens - Bergières"), daher keine Quartiere
+        "zones": {"file": "lausanne-zonen.geojson", "name": lambda p: p.get("z"), "sunday": lambda p: False},
         "q": None,
         "layers": [{"key": "blau", "file": "lausanne.geojson", "match": lambda p: p.get("k") == "blau", "n": "n"}],
         "gar": {"file": "lausanne-parkings.geojson", "name": "n", "cap": lambda p: p.get("cap")},

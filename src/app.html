@@ -55,6 +55,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop.k-weiss{--pc:#4f5d6d;--pt:#eef1f4;--pd:#2c3742}
 .pop.k-kurz{--pc:#6243b8;--pt:#f0ecfb;--pd:#3c2a7a}
 .pop.k-frei{--pc:#1f7a46;--pt:#e3f4e8;--pd:#14532d}
+.pop.k-lang{--pc:#14706f;--pt:#e2f3f2;--pd:#0d4746}
 .pop .ppill{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:var(--pt);color:var(--pd);font-size:12px;font-weight:600}
 .pop .prule{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--pt);color:var(--pd)}
 .pop .prule b{display:block;font:700 20px/1.15 "Barlow Semi Condensed",sans-serif}
@@ -622,12 +623,18 @@ const NORM={
     if(/illimit/.test(t))return{n,typ:'',rule:{head:'Kein Zeitlimit',sub:'Massgebend ist die Signalisation vor Ort.'}};
     if(mins===60)return{n,typ:''};
     return{n,typ:'',rule:{head:hrs(mins)+' gratis',sub:'Mit Parkscheibe oder nach Tafel vor Ort'}}},
+  lausanne:p=>{const n=p.n;
+    if(p.k==='paid')return{n,typ:'',maxdauer:p.d||null,...(p.m?{rule:{head:'Tarif an der Parkuhr',sub:'Höchstens '+hrs(p.d||180)+' · mit Macaron der Zone länger'}}:{})};
+    if(p.k==='weiss')return{n,typ:'Weiss markiert',rule:{head:p.d?'Höchstens '+hrs(p.d):'Weiss markiert',sub:'Massgebend ist die Signalisation vor Ort.'}};
+    if(p.k==='lang')return{n,typ:p.nom||'',rule:{head:p.t==='P+R'?'P+R':'Langzeitparkplatz',sub:'Tarif und Dauer gemäss Tafel vor Ort'}};
+    return{n,typ:''}},
   luzern:p=>{const t=p.PP_TYP_TEXT||'';return{n:p.PP_ZAHL,disc:/Parkscheibe/i.test(t),typ:/blau/i.test(t)?'Blaue Zone':/Parkscheibe/i.test(t)?'Weiss mit Parkscheibe':/Parkuhr/i.test(t)?'Weiss mit Parkuhr':t||'Parkfeld',regel:tidy(p.BETRIEBSKONZEPT_TEXT),gebuehr:/^(keine|unbekannt)$/i.test(p.GEBUEHR_TEXT||'')?'':p.GEBUEHR_TEXT,bem:p.BEMERKUNG}}
 };
 const ZNORM={
   bern:p=>p.PKZ_name?{name:p.PKZ_name,sunday:p.Info_beschrieb==='Auch Sonntags',blue:true}:null,
   luzern:p=>p.NAME?{name:String(p.NAME).replace(/^Zone\s+/,''),typ:p.PP_TYP_TEXT,blue:/blau/i.test(p.PP_TYP_TEXT||'')}:null,
-  geneve:p=>p.ZONE_MACARON?{name:String(p.ZONE_MACARON).trim(),typ:String(p.NOM_SECTEUR||'').trim(),blue:true}:null
+  geneve:p=>p.ZONE_MACARON?{name:String(p.ZONE_MACARON).trim(),typ:String(p.NOM_SECTEUR||'').trim(),blue:true}:null,
+  lausanne:p=>p.z?{name:p.z,typ:p.nom||'',blue:true}:null
 };
 const wfsCache={};
 async function loadLayer(src,onPage){
@@ -796,6 +803,10 @@ async function loadCityGarages(){
     }catch(e){}
     const t=hhmm(new Date());
     return G.list.map(g=>{const l=live[g.id];return{n:g.n,a:g.a,ll:g.ll,cap:null,free:l&&l.st==='open'?l.free:null,closed:!!(l&&l.st!=='open'),t:l?t:'',kind:/^Parkplatz/.test(g.n)?'Parkplatz':''}});
+  }
+  if(G.type==='geojson'){ /* eigene Kopie auf blauezonen.ch, z.B. P+R und Langzeitparkplätze in Lausanne */
+    const j=await J(G.url);
+    return(j.features||[]).map(f=>{const p=f.properties||{};return{n:p.n,a:'',ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]],cap:p.cap||null,free:null,kind:p.kind==='P+R'?'P+R':'Langzeitparkplatz'}});
   }
   if(G.type==='geneve'){
     const j=await J(G.url+'/query?where='+encodeURIComponent(G.where)+'&outFields=NOM,NB_PL_PUBLIQUES,INT_EXT,VOCATION,LIEN_WWW&returnGeometry=true&outSR=4326&f=geojson');

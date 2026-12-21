@@ -23,6 +23,7 @@ CITIES = [
     {"key": "stgallen", "name": "St. Gallen", "live": True, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]},
     {"key": "biel", "name": "Biel/Bienne", "live": True, "short": "Live", "note": "Blaue Felder, monatlich aktualisiert", "badge": "Monatlich", "center": [47.1368, 7.2468]},
     {"key": "geneve", "name": "Genf", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "center": [46.2017, 6.1466]},
+    {"key": "lausanne", "name": "Lausanne", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "badge": "Wöchentlich", "center": [46.5197, 6.6323]},
 ]
 
 CITY_CONF = {
@@ -139,6 +140,24 @@ CITY_CONF["geneve"] = {
     "ogdesc": "Wo darf ich in Genf mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Macaron-Zonen und Parkscheiben-Rechner.",
 }
 
+CITY_CONF["lausanne"] = {
+    "key": "lausanne", "name": "Lausanne", "center": [46.5197, 6.6323], "zoom": 15,
+    "source": "Geodaten Stadt Lausanne",
+    "liveTxt": "wöchentlich abgeglichen mit den Daten der Stadt Lausanne",
+    "order": {"url": "https://www.lausanne.ch/macarons-stationnement", "by": "Office de la circulation et du stationnement, Lausanne"},
+    "src": {"type": "geojson", "url": "/data/lausanne.geojson"},
+    "zones": {"type": "geojson", "url": "/data/lausanne-zonen.geojson"},
+    "layers": [
+        {"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": True, "filter": {"prop": "k", "vals": ["blau"]}},
+        {"key": "paid", "name": "Gebührenpflichtig", "color": "#e07a1f", "on": False, "filter": {"prop": "k", "vals": ["paid"]}},
+        {"key": "weiss", "name": "Weiss markiert", "color": "#8a97a6", "on": False, "filter": {"prop": "k", "vals": ["weiss"]}},
+        {"key": "lang", "name": "P+R und Langzeitparkplätze", "color": "#1b8a8a", "on": False, "filter": {"prop": "k", "vals": ["lang"]}},
+    ],
+    "title": "Blaue Zone Lausanne: Karte aller blauen Parkfelder und Macaron-Zonen",
+    "desc": "Interaktive Karte aller blauen Parkfelder in Lausanne, mit Macaron-Zonen, gebührenpflichtigen Feldern, P+R, Adresssuche und Parkscheiben-Rechner. Daten der Stadt Lausanne.",
+    "ogdesc": "Wo darf ich in Lausanne mit Parkscheibe parkieren und wie lange? Karte aller blauen Parkfelder mit Macaron-Zonen und Parkscheiben-Rechner.",
+}
+
 
 INFO = {
     "bern": {
@@ -197,6 +216,17 @@ INFO["geneve"] = {
     "karten": '<p>Wer in einer Genfer Macaron-Zone wohnt oder dort ein Geschäft hat, kann bei der Fondation des Parkings einen Macaron kaufen. Damit darfst du auf den blauen Feldern deiner Zone ohne Zeitlimit parkieren. Für einen halben oder ganzen Tag gibt es zusätzlich Tages-Macarons für alle, digital über Multipark. In der Altstadt gelten sie nicht. Bedingungen und Preise legt der Kanton fest:</p>\n<ul><li><a href="https://www.geneve-parking.ch" target="_blank" rel="noopener">Fondation des Parkings (auf Französisch)</a></li><li><a href="https://www.multipark.ch" target="_blank" rel="noopener">Multipark, Tages-Macarons (auf Französisch)</a></li></ul>',
     "laenger": "Mit einem Macaron der Fondation des Parkings für deine Zone oder mit einem Tages-Macaron über Multipark. Sonst bleiben gebührenpflichtige Felder oder ein Parkhaus.",
     "extra": '<h2>Blaue Zone in Genf</h2>\n<p>In Genf gilt die blaue Zone wie in der übrigen Schweiz: werktags von 8 bis 19 Uhr eine Stunde mit Parkscheibe. Die Karte zeigt neben der Stadt Genf auch die umliegenden Gemeinden, für die der Kanton Daten erfasst. Einzelne Zonen ausserhalb der Stadt sind weiss statt blau markiert oder erlauben mit Parkscheibe drei Stunden oder länger. Diese Felder findest du unter „Weitere Parkmöglichkeiten“. Massgebend ist die Signalisation vor Ort.</p>',
+}
+
+INFO["lausanne"] = {
+    "felder": "rund 5 600", "zonen": "16", "zonen_txt": "Macaron-Zonen",
+    "zones": ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "Nord", "Sud"],
+    "zone_intro": "Die Stadt Lausanne teilt ihr Gebiet in Macaron-Zonen mit Buchstaben von A bis O ein, dazu kommen die Randzonen Nord und Sud. In den Daten der Stadt gibt es diese Zonen:",
+    "sunday": "",
+    "live_txt": "aus den offenen Daten der Stadt Lausanne, wöchentlich abgeglichen",
+    "karten": '<p>Wer in Lausanne mit Hauptwohnsitz in einer Macaron-Zone gemeldet ist, kann bei der Stadt einen Macaron für diese Zone beantragen, online oder beim Office de la circulation et du stationnement. Damit darfst du auf den dafür signalisierten Feldern deiner Zone ohne Unterbruch parkieren, solange keine Einschränkung angezeigt ist. Für Besuch und Handwerker verkauft die Stadt Tageskarten zum Rubbeln. Bedingungen und Preise legt die Stadt fest:</p>\n<ul><li><a href="https://www.lausanne.ch/macarons-stationnement" target="_blank" rel="noopener">Macarons für Anwohnende (auf Französisch)</a></li><li><a href="https://www.lausanne.ch/cartes-a-gratter" target="_blank" rel="noopener">Tageskarten zum Rubbeln (auf Französisch)</a></li></ul>',
+    "laenger": "Mit einem Macaron der Stadt Lausanne für deine Zone oder mit einer Tageskarte zum Rubbeln. Sonst bleiben gebührenpflichtige Felder, ein P+R oder ein Parkhaus.",
+    "extra": '<h2>Blaue Zone in Lausanne</h2>\n<p>In Lausanne gilt die blaue Zone wie in der übrigen Schweiz: werktags von 8 bis 19 Uhr eine Stunde mit Parkscheibe. Daneben gibt es viele gebührenpflichtige Felder, auf denen du höchstens drei Stunden stehen darfst, und am Stadtrand P+R und Langzeitparkplätze. Diese findest du unter „Weitere Parkmöglichkeiten“. Die Stadt stellt ihre Daten nur als Datei bereit. Die Karte gleicht sie einmal pro Woche ab, neuere Änderungen fehlen bis dahin. Massgebend ist die Signalisation vor Ort.</p>',
 }
 
 

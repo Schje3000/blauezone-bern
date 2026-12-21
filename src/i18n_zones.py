@@ -193,4 +193,14 @@ ZCITY = {
                         ("un contrassegno", "un macaron"), ("I contrassegni si ottengono", "I macaron si ottengono"), ("La città stabilisce", "Il Cantone stabilisce"),
                         ("zone di parcheggio", "zone macaron"), ("zona di parcheggio", "zona macaron"), ("Zona di parcheggio", "Zona macaron"), ("dove ottenerlo", "dove ottenerlo")]},
     },
+    "lausanne": {
+        "de": {"src": 'Stadt Lausanne', "order": 'beim Office de la circulation et du stationnement der Stadt Lausanne',
+               "repl": [('Mit einer gültigen Parkkarte', 'Mit einem gültigen Macaron'), ('wo es die Parkkarte gibt', 'wo es den Macaron gibt'), ('eine Parkkarte', 'einen Macaron'), ('Parkkarten gibt es', 'Macarons gibt es'), ('Parkkartenzonen', 'Macaron-Zonen'), ('Parkkartenzone', 'Macaron-Zone'), ('Parkkarte', 'Macaron')]},
+        "fr": {"src": 'Ville de Lausanne', "order": 'auprès de l’Office de la circulation et du stationnement de la Ville de Lausanne',
+               "repl": [('Sans carte de stationnement', 'Sans macaron'), ('Avec une carte valable', 'Avec un macaron valable'), ('où obtenir la carte de stationnement', 'où obtenir le macaron'), ('une carte de stationnement', 'un macaron'), ('Les cartes s’obtiennent', 'Les macarons s’obtiennent'), ('sans carte', 'sans macaron'), ('zones de stationnement', 'zones macaron'), ('zone de stationnement', 'zone macaron'), ('Zone de stationnement', 'Zone macaron')]},
+        "en": {"src": 'City of Lausanne', "order": 'by the Office de la circulation et du stationnement of the City of Lausanne',
+               "repl": [('Parking permit for', 'Macaron for'), ('a parking permit', 'a macaron'), ('Permits are issued', 'Macarons are issued'), ('a valid permit', 'a valid macaron'), ('Without a permit', 'Without a macaron'), ('without a permit', 'without a macaron'), ('without permit', 'without macaron'), ('permit zones', 'macaron zones'), ('permit zone', 'macaron zone'), ('Permit zone', 'Macaron zone')]},
+        "it": {"src": 'Città di Losanna', "order": 'presso l’Office de la circulation et du stationnement della Città di Losanna',
+               "repl": [('Senza contrassegno', 'Senza macaron'), ('Con un contrassegno valido', 'Con un macaron valido'), ('senza contrassegno', 'senza macaron'), ('un contrassegno', 'un macaron'), ('I contrassegni si ottengono', 'I macaron si ottengono'), ('zone di parcheggio', 'zone macaron'), ('zona di parcheggio', 'zona macaron'), ('Zona di parcheggio', 'Zona macaron'), ('dove ottenerlo', 'dove ottenerlo')]},
+    },
 }

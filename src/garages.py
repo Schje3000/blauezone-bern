@@ -99,6 +99,8 @@ def garages_conf(key, lang):
                 "list": [{"n": nf if fr else n, "a": af if fr else a, "cap": cap,
                           "out": lage == "Aussenparkplatz", "ll": [la, lo]}
                          for n, nf, a, af, cap, lage, la, lo in BIEL]}
+    if key == "lausanne":
+        return {"type": "geojson", "live": False, "url": "/data/lausanne-parkings.geojson"}
     if key == "geneve":
         return {"type": "geneve", "live": False,
                 "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OTC_PARKING/FeatureServer/0",

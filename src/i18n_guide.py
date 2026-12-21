@@ -6,7 +6,7 @@ SLUG = {"de": "blaue-zone", "fr": "zone-bleue", "en": "blue-zone", "it": "zona-b
 G = {
     "de": {
         "title": "Blaue Zone: Regeln, Parkscheibe und Parkzeit in der Schweiz",
-        "desc": "Wann gilt die blaue Zone, wie stellst du die Parkscheibe richtig ein und was kostet eine Busse? Die Regeln nach Bundesrecht, mit Karten für Bern, Zürich, Luzern, St. Gallen, Biel und Genf.",
+        "desc": "Wann gilt die blaue Zone, wie stellst du die Parkscheibe richtig ein und was kostet eine Busse? Die Regeln nach Bundesrecht, mit Karten für Bern, Zürich, Luzern, St. Gallen, Biel, Genf und Lausanne.",
         "eyebrow": "Ratgeber",
         "h1": "Blaue Zone: Regeln, Parkscheibe und Parkzeit",
         "crumb": "Regeln der blauen Zone",
@@ -44,7 +44,7 @@ G = {
     },
     "fr": {
         "title": "Zone bleue : règles, disque de stationnement et durée en Suisse",
-        "desc": "Quand la zone bleue s’applique-t-elle, comment régler le disque de stationnement et combien coûte une amende ? Les règles du droit fédéral, avec des cartes pour Genève, Berne, Bienne, Lucerne, Zurich et Saint-Gall.",
+        "desc": "Quand la zone bleue s’applique-t-elle, comment régler le disque de stationnement et combien coûte une amende ? Les règles du droit fédéral, avec des cartes pour Genève, Lausanne, Berne, Bienne, Lucerne, Zurich et Saint-Gall.",
         "eyebrow": "Guide",
         "h1": "Zone bleue : règles, disque et durée de stationnement",
         "crumb": "Règles de la zone bleue",
@@ -82,7 +82,7 @@ G = {
     },
     "en": {
         "title": "Blue zone in Switzerland: rules, parking disc and time limit",
-        "desc": "When does the blue zone apply, how do you set the parking disc and what does a fine cost? The rules under Swiss federal law, with maps for Bern, Zurich, Geneva, Lucerne, St. Gallen and Biel.",
+        "desc": "When does the blue zone apply, how do you set the parking disc and what does a fine cost? The rules under Swiss federal law, with maps for Bern, Zurich, Geneva, Lausanne, Lucerne, St. Gallen and Biel.",
         "eyebrow": "Guide",
         "h1": "Blue zone: rules, parking disc and time limit",
         "crumb": "Blue zone rules",
@@ -120,7 +120,7 @@ G = {
     },
     "it": {
         "title": "Zona blu in Svizzera: regole, disco orario e durata",
-        "desc": "Quando vale la zona blu, come si regola il disco orario e quanto costa una multa? Le regole del diritto federale, con mappe per Berna, Zurigo, Ginevra, Lucerna, San Gallo e Bienne.",
+        "desc": "Quando vale la zona blu, come si regola il disco orario e quanto costa una multa? Le regole del diritto federale, con mappe per Berna, Zurigo, Ginevra, Losanna, Lucerna, San Gallo e Bienne.",
         "eyebrow": "Guida",
         "h1": "Zona blu: regole, disco orario e durata",
         "crumb": "Regole della zona blu",

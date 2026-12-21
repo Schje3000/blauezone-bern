@@ -119,7 +119,8 @@ def main():
             p["t"] = "P+R" if r.get("type") == "8" else "Langzeit"
             if nom:
                 p["nom"] = nom
-                a = lang.setdefault(nom, {"cap": 0, "pts": [], "t": p["t"]})
+                key = re.sub(r"^(P\+R|PLD)\s+(du\s+)?", "", nom)  # "PLD Vélodrome" und "PLD du Vélodrome" sind derselbe Platz
+                a = lang.setdefault((p["t"], key), {"cap": 0, "pts": [], "t": p["t"], "n": key})
                 a["cap"] += n
                 a["pts"].append(centroid(g))
         feats.append({"type": "Feature", "geometry": g, "properties": p})
@@ -141,11 +142,11 @@ def main():
     zones.sort(key=lambda f: f["properties"]["z"])
 
     parks = []
-    for nom, a in sorted(lang.items()):
+    for _, a in sorted(lang.items()):
         if a["cap"] < 20:  # kleine Restflächen gehören nicht in die Parkhaus-Ebene
             continue
         c = [round(sum(p[0] for p in a["pts"]) / len(a["pts"]), 6), round(sum(p[1] for p in a["pts"]) / len(a["pts"]), 6)]
-        name = re.sub(r"^(P\+R|PLD)\s+", "", nom)
+        name = ("P+R " if a["t"] == "P+R" else "") + a["n"][0].upper() + a["n"][1:]  # P+R und Langzeitplatz tragen teils denselben Namen
         parks.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": c},
                       "properties": {"n": name, "cap": a["cap"], "kind": "P+R" if a["t"] == "P+R" else "Langzeitparkplatz"}})
 
