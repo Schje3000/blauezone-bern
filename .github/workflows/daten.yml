@@ -1,6 +1,6 @@
 name: Daten wöchentlich aktualisieren
 
-# Holt die Biel-Kopie, die Zonenauswertung (Bern, Luzern, Genf) und die P+Rail-Parkplätze der SBB,
+# Holt die Biel- und Lausanne-Kopie, die Zonenauswertung (Bern, Luzern, Genf, Lausanne) und die P+Rail-Parkplätze der SBB,
 # baut die Seiten neu und committet nur, wenn sich etwas geändert hat.
 on:
   schedule:
@@ -19,6 +19,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/fetch_biel.py
+      - name: Lausanne (Download von viageo.ch, bei Ausfall bleiben die bisherigen Daten)
+        run: python scripts/fetch_lausanne.py
+        continue-on-error: true
       - run: python scripts/fetch_zones.py
       - run: python scripts/fetch_prail.py
       - name: Seiten neu bauen, falls sich Daten geändert haben
@@ -32,7 +35,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Daten aktualisiert (Biel, Zonen, P+Rail)"
+            git commit -m "Daten aktualisiert (Biel, Lausanne, Zonen, P+Rail)"
             git push
           else
             echo "Keine Änderung, kein Commit und kein Deploy."

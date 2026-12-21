@@ -37,6 +37,15 @@ CITIES = {
         "gar": {"url": LU + "oeffentliches_parkhaus/MapServer/0", "fields": "NAME,PP_ZAHL", "name": "NAME",
                 "cap": lambda p: p.get("PP_ZAHL")},
     },
+    "lausanne": {
+        # Lausanne hat keinen Kartendienst, nur einen Download. scripts/fetch_lausanne.py legt die Daten vorher in data/ ab.
+        "lat": 46.52, "nd": 30, "min": 3000,
+        "zones": {"file": "lausanne-zonen.geojson", "name": lambda p: p.get("z"), "sunday": lambda p: False,
+                  "quarters": lambda p: [x.strip() for x in str(p.get("nom") or "").split(" - ") if x.strip() and x.strip() != p.get("z")]},
+        "q": None,
+        "layers": [{"key": "blau", "file": "lausanne.geojson", "match": lambda p: p.get("k") == "blau", "n": "n"}],
+        "gar": {"file": "lausanne-parkings.geojson", "name": "n", "cap": lambda p: p.get("cap")},
+    },
     "geneve": {
         "lat": 46.2, "nd": 30, "min": 15000,
         "zones": {"url": GE + "OTC_MACARON/FeatureServer/0", "where": "1=1", "fields": "ZONE_MACARON,NOM_SECTEUR",
@@ -84,6 +93,14 @@ def query(url, where, fields):
             if not more(k):
                 break
     return feats
+
+
+def feats(spec, where="1=1", fields="*"):
+    """Features eines Dienstes oder, bei "file", aus einer lokalen Datei in data/."""
+    if spec.get("file"):
+        fs = json.loads((OUT.parent / spec["file"]).read_text(encoding="utf-8"))["features"]
+        return [f for f in fs if not spec.get("match") or spec["match"](f.get("properties") or {})]
+    return query(spec["url"], where, fields)
 
 
 def pip_ring(p, r):
@@ -137,12 +154,13 @@ def rep(g):
 
 def stats(cfg):
     zf = []
-    for f in query(cfg["zones"]["url"], cfg["zones"]["where"], cfg["zones"]["fields"]):
+    zc = cfg["zones"]
+    for f in feats(zc, zc.get("where", "1=1"), zc.get("fields", "*")):
         p = f.get("properties") or {}
-        name = cfg["zones"]["name"](p)
+        name = zc["name"](p)
         if name and f.get("geometry"):
-            zf.append({"name": name, "sunday": cfg["zones"]["sunday"](p), "g": f["geometry"]})
-    qf = [{"n": str(f["properties"][cfg["q"]["field"]]).strip(), "g": f["geometry"]} for f in query(cfg["q"]["url"], "1=1", cfg["q"]["field"]) if f.get("geometry") and f["properties"].get(cfg["q"]["field"])]
+            zf.append({"name": name, "sunday": zc["sunday"](p), "g": f["geometry"], "qn": zc["quarters"](p) if zc.get("quarters") else []})
+    qf = [{"n": str(f["properties"][cfg["q"]["field"]]).strip(), "g": f["geometry"]} for f in query(cfg["q"]["url"], "1=1", cfg["q"]["field"]) if f.get("geometry") and f["properties"].get(cfg["q"]["field"])] if cfg["q"] else []
     res, order = {}, []
     for z in zf:
         if z["name"] not in res:
@@ -151,11 +169,13 @@ def stats(cfg):
         r = res[z["name"]]
         r["sunday"] = r["sunday"] or z["sunday"]
         r["geoms"].append(z["g"])
+        for q in z["qn"]:  # Quartiernamen aus dem Zonennamen (Lausanne)
+            r["quarters"].setdefault(q, 0)
     meta = {}
     for lay in cfg["layers"]:
-        feats = query(lay["url"], lay["where"], lay["fields"])
+        lf = feats(lay, lay.get("where", "1=1"), lay.get("fields", "*"))
         tot = inz = 0
-        for f in feats:
+        for f in lf:
             if not f.get("geometry"):
                 continue
             p = rep(f["geometry"])
@@ -174,7 +194,7 @@ def stats(cfg):
             q = next((q for q in qf if in_geom(p, q["g"])), None)
             if q:
                 r["quarters"][q["n"]] = r["quarters"].get(q["n"], 0) + n
-        meta[lay["key"]] = {"tot": tot, "inz": inz, "features": len(feats)}
+        meta[lay["key"]] = {"tot": tot, "inz": inz, "features": len(lf)}
     # Nachbarzonen: Grenzen näher als cfg["nd"] Meter
     M = (111320 * math.cos(cfg["lat"] * math.pi / 180), 110540)
 
@@ -214,7 +234,7 @@ def stats(cfg):
             if near(A, B):
                 A["nb"].append(b)
     gs = []
-    for f in query(cfg["gar"]["url"], cfg["gar"].get("where", "1=1"), cfg["gar"]["fields"]):
+    for f in feats(cfg["gar"], cfg["gar"].get("where", "1=1"), cfg["gar"].get("fields", "*")):
         p = f.get("properties") or {}
         if p.get(cfg["gar"]["name"]) and f.get("geometry"):
             gs.append({"n": str(p[cfg["gar"]["name"]]).strip(), "cap": cfg["gar"]["cap"](p), "ll": f["geometry"]["coordinates"]})
@@ -256,7 +276,7 @@ def main():
     if all(old.get(k) == v for k, v in new.items()):
         print("Zonendaten unverändert.")
         return
-    data = {"stand": datetime.date.today().isoformat(), **new}
+    data = {**{k: v for k, v in old.items() if k not in CITIES and k != "stand"}, "stand": datetime.date.today().isoformat(), **new}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     for k, v in new.items():
         print(k, len(v["zones"]), "Zonen,", v["meta"])
