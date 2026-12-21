@@ -71,8 +71,12 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop .pbtns{margin-top:12px;display:grid;gap:8px}
 .pop .pfb{margin:10px 0 0;font-size:13px;text-align:center}
 .pop .pfb a{color:var(--mute)}
-.appbtn{width:100%;height:46px;border:0;border-radius:999px;background:var(--card);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-.appbtn:hover{background:var(--blue-l)}
+.appbtn{width:100%;height:50px;margin-top:12px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.appbtn:hover{background:#0057bd}
+.appbtn:focus-visible{outline:3px solid var(--blue-l);outline-offset:2px}
+#appSec{margin-top:26px;padding-top:20px;border-top:1px solid #e3e8ee}
+#appSec .seth{margin-top:0}
+#appHow{margin-top:10px}
 .pop .pbtn.alt{background:var(--blue-l);color:var(--ink-blue)!important}
 .pop .zlink{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--ink-blue)}
 .zlbl{background:none;border:0}
@@ -364,7 +368,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   <p class="h2 seth">Hintergrundkarte</p>
   <div class="bases" id="bases"></div>
   <div id="appSec"><p class="h2 seth">Als App nutzen</p>
-  <button type="button" class="appbtn" id="appAdd">Zum Home-Bildschirm hinzufügen</button>
+  <button type="button" class="appbtn" id="appAdd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>Zum Home-Bildschirm hinzufügen</button>
   <p class="fine" id="appHow" hidden></p></div>
 </section>
 

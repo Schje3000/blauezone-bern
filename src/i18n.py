@@ -36,7 +36,7 @@ APP = [
     ("['Was stimmt nicht?',", "['Qu’est-ce qui ne va pas ?',", "['What is wrong?',", "['Cosa non va?',"),
     ("'Feedback blauezonen.ch: '", "'Avis blauezonen.ch : '", "'Feedback blauezonen.ch: '", "'Feedback blauezonen.ch: '"),
     ('<p class="h2 seth">Als App nutzen</p>', '<p class="h2 seth">Utiliser comme app</p>', '<p class="h2 seth">Use as an app</p>', '<p class="h2 seth">Usare come app</p>'),
-    (">Zum Home-Bildschirm hinzufügen</button>", ">Ajouter à l’écran d’accueil</button>", ">Add to home screen</button>", ">Aggiungi alla schermata Home</button>"),
+    ("</svg>Zum Home-Bildschirm hinzufügen</button>", "</svg>Ajouter à l’écran d’accueil</button>", "</svg>Add to home screen</button>", "</svg>Aggiungi alla schermata Home</button>"),
     ("'Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.'", "'Dans Safari, touchez « Partager », puis « Sur l’écran d’accueil ».'", "'In Safari, tap “Share” and then “Add to Home Screen”.'", "'In Safari tocca «Condividi» e poi «Aggiungi alla schermata Home».'"),
     ("'Öffne das Menü deines Browsers und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.'", "'Ouvrez le menu de votre navigateur et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'", "'Open your browser menu and choose “Install app” or “Add to home screen”.'", "'Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».'"),
     ("'<li class=\"osm\">Lokale: © OpenStreetMap-Mitwirkende</li>'", "'<li class=\"osm\">Lieux : © contributeurs OpenStreetMap</li>'", "'<li class=\"osm\">Places: © OpenStreetMap contributors</li>'", "'<li class=\"osm\">Locali: © contributori di OpenStreetMap</li>'"),
