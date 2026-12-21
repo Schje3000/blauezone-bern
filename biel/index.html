@@ -147,6 +147,10 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .langsw a:hover{background:#f4f6f9}
 .langsw a[aria-current]{background:#e6f0ff;font-weight:600}
 .chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chip[hidden]{display:none}
+.chip.cityhint{white-space:normal;background:#fff;color:var(--ink-blue);font-weight:600;box-shadow:var(--shadow);text-decoration:none;padding:9px 16px}
+.chip.cityhint:hover{background:var(--blue-l)}
+.chip.cityhint svg{flex:none}
 .chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
 .chip.err{background:#b3261e}
 .sugg{position:absolute;top:58px;left:0;width:100%;min-width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:2}
@@ -182,6 +186,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   </button>
   
   <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Lade Parkfelder der Stadt Biel/Bienne …</span></div>
+  <a class="chip cityhint" id="cityHint" href="#" hidden></a>
 </header>
 
 <style>
@@ -649,12 +654,14 @@ const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 if(isMobile())$('q').placeholder='Adresse';
 const C={"key": "biel", "name": "Biel/Bienne", "qname": "Biel/Bienne", "center": [47.1368, 7.2468], "zoom": 15, "source": "Geodaten Stadt Biel", "src": {"type": "geojson", "url": "/data/biel.geojson"}, "zones": null, "order": null, "stand": null, "blueSub": "Mo bis Sa, 8 bis 19 Uhr · mit Sektorkarte der Stadt länger", "night": null, "liveTxt": null, "layers": [{"key": "blau", "name": "Blaue Zone", "color": "#0a7cff", "on": true, "where": "1=1", "filter": {"prop": "farbe", "vals": ["blau"]}}, {"key": "weiss", "name": "Weiss markiert", "color": "#8a97a6", "on": false, "where": "1=1", "filter": {"prop": "farbe", "vals": ["weiss"]}}], "garages": {"type": "static", "live": false, "stand": "12.05.2025", "list": [{"n": "Parkplatz Gymnasium Strandboden", "a": "Ländtestrasse 12", "cap": 55, "out": true, "ll": [47.133448, 7.236973]}, {"n": "Kongresshausparking", "a": "Silbergasse 39a", "cap": 496, "out": false, "ll": [47.135579, 7.249964]}, {"n": "Parkhaus Migros Madretsch", "a": "Brüggstrasse 5", "cap": 142, "out": false, "ll": [47.131753, 7.253278]}, {"n": "Parkhaus Klinik Linde", "a": "Blumenrain 105", "cap": 100, "out": false, "ll": [47.132733, 7.263218]}, {"n": "Parkhaus Coop Mett", "a": "Mettstrasse 139", "cap": 49, "out": false, "ll": [47.143517, 7.272829]}, {"n": "Altstadtparking", "a": "Freiestrasse 13", "cap": 298, "out": false, "ll": [47.141931, 7.248543]}, {"n": "Parkhaus Spitalzentrum", "a": "Vogelsang 103", "cap": 261, "out": false, "ll": [47.14842, 7.244896]}, {"n": "Parkhaus Otto’s", "a": "Georg-Friedrich-Heilmann-Strasse 39", "cap": 41, "out": false, "ll": [47.145084, 7.251847]}, {"n": "Parkhaus Aldi Bahnhofplatz", "a": "Aarbergstrasse 84", "cap": 26, "out": false, "ll": [47.133609, 7.240855]}, {"n": "Parkhaus Centre Bahnhof", "a": "Salzhausstrasse 31", "cap": 468, "out": false, "ll": [47.130361, 7.242079]}, {"n": "Parkhaus Migros Bözingen", "a": "Schlösslistrasse 5", "cap": 43, "out": false, "ll": [47.151809, 7.267208]}, {"n": "Parkhaus Denner Mett", "a": "Poststrasse 17a", "cap": 72, "out": false, "ll": [47.146093, 7.27224]}, {"n": "Parkhaus Centre Boujean", "a": "Zürichstrasse 24d", "cap": 539, "out": false, "ll": [47.161418, 7.291932]}, {"n": "Cityparking Coop Nidaugasse", "a": "Nidaugasse 35", "cap": 130, "out": false, "ll": [47.138952, 7.247347]}, {"n": "Parkhaus MZB", "a": "Eisengasse 11", "cap": 43, "out": false, "ll": [47.139352, 7.245378]}, {"n": "Parkplatz Coop Bözingen", "a": "Eisfeldstrasse 27", "cap": 50, "out": true, "ll": [47.154523, 7.276536]}, {"n": "Parkplatz Tissot Arena Nord", "a": "Roger-Federer-Allee 21", "cap": 170, "out": true, "ll": [47.157038, 7.280725]}, {"n": "P+R SBB", "a": "Bahnhofplatz 6", "cap": 136, "out": true, "ll": [47.132309, 7.245448]}, {"n": "Parkplatz Friedhof", "a": "Brüggstrasse 133", "cap": 104, "out": true, "ll": [47.128376, 7.262339]}, {"n": "Bahnhofparking", "a": "Murtenstrasse 60", "cap": 308, "out": false, "ll": [47.132142, 7.24584]}, {"n": "Parkhaus Rüschli", "a": "Rüschlistrasse 14", "cap": 82, "out": false, "ll": [47.139254, 7.243131]}, {"n": "Parkhaus Manor", "a": "Zentralstrasse 40", "cap": 205, "out": false, "ll": [47.137344, 7.245153]}, {"n": "Parkhaus Tissot Arena", "a": "Boulevard des Sports 20", "cap": 750, "out": false, "ll": [47.155152, 7.281425]}, {"n": "Parkhaus Lidl Madretsch", "a": "Friedweg 8", "cap": 95, "out": false, "ll": [47.131561, 7.253354]}, {"n": "Parkplatz Strandboden", "a": "Seevorstadt 2", "cap": 160, "out": true, "ll": [47.135403, 7.235642]}, {"n": "Parkplatz Wildermethmatte", "a": "Bubenberg-Strasse 7", "cap": 70, "out": true, "ll": [47.143772, 7.249848]}, {"n": "Parkplatz Tissot Arena Süd", "a": "Längfeldweg 93", "cap": 205, "out": true, "ll": [47.153104, 7.279563]}]}, "zonePages": {}};
-const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zürich", "live": true, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Biel/Bienne", "live": true, "short": "Live", "note": "Blaue Felder, monatlich aktualisiert", "badge": "Monatlich", "center": [47.1368, 7.2468]}, {"key": "geneve", "name": "Genf", "live": true, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "center": [46.2017, 6.1466]}, {"key": "lausanne", "name": "Lausanne", "live": true, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "badge": "Wöchentlich", "center": [46.5197, 6.6323]}];
+const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447], "r": 6.5}, {"key": "luzern", "name": "Luzern", "live": true, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093], "r": 4.5}, {"key": "zuerich", "name": "Zürich", "live": true, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417], "r": 7.5}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767], "r": 5}, {"key": "biel", "name": "Biel/Bienne", "live": true, "short": "Live", "note": "Blaue Felder, monatlich aktualisiert", "badge": "Monatlich", "center": [47.1368, 7.2468], "r": 4}, {"key": "geneve", "name": "Genf", "live": true, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "center": [46.2017, 6.1466], "r": 9}, {"key": "lausanne", "name": "Lausanne", "live": true, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "badge": "Wöchentlich", "center": [46.5197, 6.6323], "r": 5.5}];
 const LP='';
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
 const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView(C.center,C.zoom);
+/* Ausschnitt aus einer anderen Stadtkarte übernehmen (#v=lat,lng,zoom) */
+{const mv=location.hash.match(/^#v=(-?[\d.]+),(-?[\d.]+),(\d+)$/);if(mv){map.setView([+mv[1],+mv[2]],+mv[3]);history.replaceState(null,'',location.pathname)}}
 const renderer=L.canvas({padding:.3,tolerance:isMobile()?14:3}); /* grössere Trefferfläche auf dem Handy */
 map.createPane('zonen').style.zIndex=350;
 const zoneRenderer=L.canvas({pane:'zonen',padding:.3});
@@ -974,6 +981,7 @@ async function init(){
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:C.liveTxt?`${fmt(LAYERS[0].count)} blaue Parkfelder, ${C.liveTxt}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     ldFinish();
+    initCityHint();
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true);ldFail($('statusText').textContent)}
 }
@@ -1096,6 +1104,25 @@ function showPlace(lat,lng,label){
   /* Übersicht: Suchpunkt und alle vorgeschlagenen Felder im freien Kartenbereich */
   fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.b.c)]),17);
 }
+/* ---------- Übergang zu einer anderen Stadt beim Verschieben der Karte ---------- */
+function initCityHint(){
+  if(!blue.length)return;
+  const dataB=L.latLngBounds(blue.map(b=>b.c)).pad(.06),hint=$('cityHint'),st=$('status');
+  const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function upd(){
+    const c=map.getCenter(),ll=[c.lat,c.lng],z=map.getZoom();
+    let html='',href='#',back=false;
+    if(z>=10&&!dataB.contains(c)){
+      const o=CITIES.filter(x=>x.live&&x.key!==C.key&&x.r&&dist(ll,x.center)<x.r*1000).sort((a,b)=>dist(ll,a.center)-dist(ll,b.center))[0];
+      if(o){html=`Parkfelder in ${esc(o.name)} anzeigen`+arrow;href=`${LP}/${o.key}/#v=${c.lat.toFixed(5)},${c.lng.toFixed(5)},${Math.max(z,13)}`}
+      else{html=`Keine Daten in diesem Gebiet · zurück nach ${esc(C.name)}`;back=true}
+    }
+    hint.hidden=!html;st.hidden=!!html;
+    if(html){hint.innerHTML=html;hint.href=href;hint.onclick=back?e=>{e.preventDefault();map.flyToBounds(dataB,{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.8})}:null}
+  }
+  map.on('moveend',upd);upd();
+}
+
 /* ---------- Vorschau der nächsten Felder ---------- */
 let nearState=null,nearMk=null,nearHi=null;
 function clearNear(){

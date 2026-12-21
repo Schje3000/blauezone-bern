@@ -147,6 +147,10 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .langsw a:hover{background:#f4f6f9}
 .langsw a[aria-current]{background:#e6f0ff;font-weight:600}
 .chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chip[hidden]{display:none}
+.chip.cityhint{white-space:normal;background:#fff;color:var(--ink-blue);font-weight:600;box-shadow:var(--shadow);text-decoration:none;padding:9px 16px}
+.chip.cityhint:hover{background:var(--blue-l)}
+.chip.cityhint svg{flex:none}
 .chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
 .chip.err{background:#b3261e}
 .sugg{position:absolute;top:58px;left:0;width:100%;min-width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:2}
@@ -182,6 +186,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   </button>
   
   <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Loading parking spaces for Zurich …</span></div>
+  <a class="chip cityhint" id="cityHint" href="#" hidden></a>
 </header>
 
 <style>
@@ -653,12 +658,14 @@ const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 if(isMobile())$('q').placeholder='Address';
 const C={"key": "zuerich", "name": "Zurich", "qname": "Zürich", "center": [47.3769, 8.5417], "zoom": 15, "source": "City of Zurich geodata", "src": {"type": "wfs", "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/oeffentlich_zugaengliche_Parkplaetze_DAV"}, "zones": null, "order": {"url": "https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkbewilligungen/anwohnerparkkarte.html", "by": "City of Zurich, traffic department", "label": "Resident permit ↗"}, "stand": null, "blueSub": "Mon to Sat, 8:00 to 19:00 · longer with a resident permit for the postcode area", "night": null, "liveTxt": null, "layers": [{"key": "blau", "name": "Blue zone", "color": "#0a7cff", "on": true, "where": "1=1", "parts": [{"typename": "oeff_strassenparkierung_dav_p", "prop": "art", "vals": ["Blaue Zone"]}, {"typename": "oeff_strassenparkierung_dav_l", "prop": "typ", "vals": ["Blaue Zone"]}]}, {"key": "weiss", "name": "White with disc", "color": "#8a97a6", "on": false, "where": "1=1", "parts": [{"typename": "oeff_strassenparkierung_dav_p", "prop": "art", "vals": ["Parkscheibe"]}, {"typename": "oeff_strassenparkierung_dav_l", "prop": "typ", "vals": ["Parkscheibe"]}]}, {"key": "paid", "name": "Paid", "color": "#e07a1f", "on": false, "where": "1=1", "parts": [{"typename": "oeff_strassenparkierung_dav_p", "prop": "art", "vals": ["Standard"], "where": {"gebpflicht": "1"}}]}], "garages": {"type": "zuerich", "live": true, "url": "https://www.pls-zh.ch/plsFeed/rss", "list": [{"id": "accu", "n": "Parkhaus Accu", "a": "Otto-Schütz-Weg", "ll": [47.414852, 8.541325]}, {"id": "albisriederplatz", "n": "Parkhaus Albisriederplatz", "a": "Badenerstrasse 380", "ll": [47.379395, 8.508221]}, {"id": "bleicherweg", "n": "Parkhaus Bleicherweg", "a": "Beethovenstrasse 35", "ll": [47.36739, 8.535603]}, {"id": "center_11", "n": "Parkhaus Center Eleven", "a": "Sophie-Täuber-Strasse 4", "ll": [47.412914, 8.540405]}, {"id": "cp", "n": "Parkhaus City Parking", "a": "Gessnerallee 14", "ll": [47.375748, 8.535445]}, {"id": "cityport", "n": "Parkhaus Cityport", "a": "Affolternstrasse 56", "ll": [47.410698, 8.540192]}, {"id": "crowne_plaza", "n": "Parkhaus Crowne Plaza", "a": "Badenerstrasse 420", "ll": [47.380165, 8.506609]}, {"id": "dorflinde", "n": "Parkhaus Dorflinde", "a": "Schwamendingenstrasse 31", "ll": [47.407829, 8.548875]}, {"id": "feldegg", "n": "Parkhaus Feldegg", "a": "Riesbachstrasse 7", "ll": [47.360348, 8.553735]}, {"id": "globus", "n": "Parkhaus Globus", "a": "Löwenstrasse 50", "ll": [47.375866, 8.53765]}, {"id": "hafen_enge", "n": "Parkhaus Hafen Enge", "a": "Mythenquai 21", "ll": [47.361229, 8.535693]}, {"id": "hardau", "n": "Parkhaus Hardau II", "a": "Bullingerstrasse 73", "ll": [47.381313, 8.510098]}, {"id": "hb", "n": "Parkhaus Hauptbahnhof", "a": "Sihlquai 41", "ll": [47.381435, 8.537751]}, {"id": "helvetia", "n": "Parkhaus Helvetiaplatz", "a": "Molkenstrasse 5/9", "ll": [47.376225, 8.527336]}, {"id": "promenade", "n": "Parkhaus Hohe Promenade", "a": "Rämistrasse 22a", "ll": [47.368828, 8.547803]}, {"id": "jelmoli", "n": "Parkhaus Jelmoli", "a": "Steinmühleplatz 1", "ll": [47.373672, 8.536343]}, {"id": "jungholz", "n": "Parkhaus Jungholz", "a": "Jungholzstrasse 19", "ll": [47.412987, 8.543809]}, {"id": "max_bill_platz", "n": "Parkhaus Max-Bill-Platz", "a": "Armin-Bollinger-Weg", "ll": [47.414188, 8.538691]}, {"id": "messe", "n": "Parkhaus Messe Zürich", "a": "Andreasstrasse 65", "ll": [47.413376, 8.553406]}, {"id": "nordhaus", "n": "Parkhaus Nordhaus", "a": "Siewerdtstrasse 8", "ll": [47.412052, 8.547334]}, {"id": "octavo", "n": "Parkhaus Octavo", "a": "Brown-Boveri-Strasse 2", "ll": [47.413216, 8.537264]}, {"id": "opera", "n": "Parkhaus Opéra", "a": "Schillerstrasse 5", "ll": [47.365158, 8.547135]}, {"id": "p_west", "n": "Parkhaus P West", "a": "Förrlibuckstrasse 151", "ll": [47.391739, 8.51138]}, {"id": "park_hyatt", "n": "Parkhaus Park Hyatt", "a": "Beethovenstrasse 21", "ll": [47.366409, 8.536277]}, {"id": "parkside", "n": "Parkhaus Parkside", "a": "Sophie-Täuber-Strasse 10", "ll": [47.412651, 8.539393]}, {"id": "pfingstweid", "n": "Parkhaus Pfingstweid", "a": "Pfingstweidstrasse 1", "ll": [47.387455, 8.518168]}, {"id": "stampfenbach", "n": "Parkhaus Stampfenbach", "a": "Niklausstrasse 1", "ll": [47.386311, 8.538467]}, {"id": "talgarten", "n": "Parkhaus Talgarten", "a": "Nüschelerstrasse 31", "ll": [47.372307, 8.53581]}, {"id": "unispital_nord", "n": "Parkhaus USZ Nord", "a": "Frauenklinikstrasse", "ll": [47.378452, 8.550888]}, {"id": "uni_irchel", "n": "Parkhaus Uni Irchel", "a": "Winterthurerstrasse 181", "ll": [47.39827, 8.546259]}, {"id": "urania", "n": "Parkhaus Urania", "a": "Uraniastrasse 3", "ll": [47.374157, 8.541003]}, {"id": "utoquai", "n": "Parkhaus Utoquai", "a": "Färberstrasse 6", "ll": [47.361679, 8.548536]}, {"id": "zueri11", "n": "Parkhaus Züri 11 Shopping", "a": "Nansenstrasse 5/7", "ll": [47.410873, 8.545321]}, {"id": "zuerichhorn", "n": "Parkhaus Zürichhorn", "a": "Dufourstrasse 142", "ll": [47.356007, 8.553594]}, {"id": "theater_11", "n": "Parkplatz Theater 11", "a": "Thurgauerstrasse", "ll": [47.410019, 8.550507]}, {"id": "unispital_sued", "n": "Parkplatz USZ Süd", "a": "Gloriastrasse", "ll": [47.375179, 8.550692]}, {"id": "puls5", "n": "Puls 5 Parkgarage", "a": "Giessereistrasse 18", "ll": [47.390182, 8.517569]}]}, "zonePages": {}};
-const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blue spaces and permit zones", "center": [46.948, 7.447]}, {"key": "luzern", "name": "Lucerne", "live": true, "short": "Live", "note": "Blue spaces and permit zones", "center": [47.0502, 8.3093]}, {"key": "zuerich", "name": "Zurich", "live": true, "short": "Live", "note": "Blue spaces and strips", "center": [47.3769, 8.5417]}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Extended blue zone", "badge": "Data 2023", "center": [47.4245, 9.3767]}, {"key": "biel", "name": "Biel/Bienne", "live": true, "short": "Live", "note": "Blue spaces, updated monthly", "badge": "Monthly", "center": [47.1368, 7.2468]}, {"key": "geneve", "name": "Geneva", "live": true, "short": "Live", "note": "Blue spaces and macaron zones", "center": [46.2017, 6.1466]}, {"key": "lausanne", "name": "Lausanne", "live": true, "short": "Live", "note": "Blue spaces and macaron zones", "badge": "Weekly", "center": [46.5197, 6.6323]}];
+const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blue spaces and permit zones", "center": [46.948, 7.447], "r": 6.5}, {"key": "luzern", "name": "Lucerne", "live": true, "short": "Live", "note": "Blue spaces and permit zones", "center": [47.0502, 8.3093], "r": 4.5}, {"key": "zuerich", "name": "Zurich", "live": true, "short": "Live", "note": "Blue spaces and strips", "center": [47.3769, 8.5417], "r": 7.5}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Extended blue zone", "badge": "Data 2023", "center": [47.4245, 9.3767], "r": 5}, {"key": "biel", "name": "Biel/Bienne", "live": true, "short": "Live", "note": "Blue spaces, updated monthly", "badge": "Monthly", "center": [47.1368, 7.2468], "r": 4}, {"key": "geneve", "name": "Geneva", "live": true, "short": "Live", "note": "Blue spaces and macaron zones", "center": [46.2017, 6.1466], "r": 9}, {"key": "lausanne", "name": "Lausanne", "live": true, "short": "Live", "note": "Blue spaces and macaron zones", "badge": "Weekly", "center": [46.5197, 6.6323], "r": 5.5}];
 const LP='/en';
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
 const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView(C.center,C.zoom);
+/* Ausschnitt aus einer anderen Stadtkarte übernehmen (#v=lat,lng,zoom) */
+{const mv=location.hash.match(/^#v=(-?[\d.]+),(-?[\d.]+),(\d+)$/);if(mv){map.setView([+mv[1],+mv[2]],+mv[3]);history.replaceState(null,'',location.pathname)}}
 const renderer=L.canvas({padding:.3,tolerance:isMobile()?14:3}); /* grössere Trefferfläche auf dem Handy */
 map.createPane('zonen').style.zIndex=350;
 const zoneRenderer=L.canvas({pane:'zonen',padding:.3});
@@ -978,6 +985,7 @@ async function init(){
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blue parking spaces, as of ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blue spaces + ${km(LAYERS[0].len)} km of strips, live`:C.stand?`${fmt(LAYERS[0].count)} blue parking spaces, as of ${C.stand}`:C.liveTxt?`${fmt(LAYERS[0].count)} blue parking spaces, ${C.liveTxt}`:`${fmt(LAYERS[0].count)} blue parking spaces, live from ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     ldFinish();
+    initCityHint();
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`The data for ${C.name} could not be loaded. Please reload the page.`,true);ldFail($('statusText').textContent)}
 }
@@ -1100,6 +1108,25 @@ function showPlace(lat,lng,label){
   /* Übersicht: Suchpunkt und alle vorgeschlagenen Felder im freien Kartenbereich */
   fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.b.c)]),17);
 }
+/* ---------- Übergang zu einer anderen Stadt beim Verschieben der Karte ---------- */
+function initCityHint(){
+  if(!blue.length)return;
+  const dataB=L.latLngBounds(blue.map(b=>b.c)).pad(.06),hint=$('cityHint'),st=$('status');
+  const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function upd(){
+    const c=map.getCenter(),ll=[c.lat,c.lng],z=map.getZoom();
+    let html='',href='#',back=false;
+    if(z>=10&&!dataB.contains(c)){
+      const o=CITIES.filter(x=>x.live&&x.key!==C.key&&x.r&&dist(ll,x.center)<x.r*1000).sort((a,b)=>dist(ll,a.center)-dist(ll,b.center))[0];
+      if(o){html=`Show parking in ${esc(o.name)}`+arrow;href=`${LP}/${o.key}/#v=${c.lat.toFixed(5)},${c.lng.toFixed(5)},${Math.max(z,13)}`}
+      else{html=`No data in this area · back to ${esc(C.name)}`;back=true}
+    }
+    hint.hidden=!html;st.hidden=!!html;
+    if(html){hint.innerHTML=html;hint.href=href;hint.onclick=back?e=>{e.preventDefault();map.flyToBounds(dataB,{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.8})}:null}
+  }
+  map.on('moveend',upd);upd();
+}
+
 /* ---------- Vorschau der nächsten Felder ---------- */
 let nearState=null,nearMk=null,nearHi=null;
 function clearNear(){

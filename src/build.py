@@ -17,13 +17,13 @@ BASE_URL = "https://blauezonen.ch"
 # Live-Städte zuerst, danach Städte mit offenen Felddaten in Vorbereitung.
 # Städte ohne offene Felddaten (Basel, Winterthur) bleiben weg, bis es Daten gibt.
 CITIES = [
-    {"key": "bern", "name": "Bern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447]},
-    {"key": "luzern", "name": "Luzern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093]},
-    {"key": "zuerich", "name": "Zürich", "live": True, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417]},
-    {"key": "stgallen", "name": "St. Gallen", "live": True, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767]},
-    {"key": "biel", "name": "Biel/Bienne", "live": True, "short": "Live", "note": "Blaue Felder, monatlich aktualisiert", "badge": "Monatlich", "center": [47.1368, 7.2468]},
-    {"key": "geneve", "name": "Genf", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "center": [46.2017, 6.1466]},
-    {"key": "lausanne", "name": "Lausanne", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "badge": "Wöchentlich", "center": [46.5197, 6.6323]},
+    {"key": "bern", "name": "Bern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [46.948, 7.447], "r": 6.5},
+    {"key": "luzern", "name": "Luzern", "live": True, "short": "Live", "note": "Blaue Felder und Parkkartenzonen", "center": [47.0502, 8.3093], "r": 4.5},
+    {"key": "zuerich", "name": "Zürich", "live": True, "short": "Live", "note": "Blaue Felder und Parkstreifen", "center": [47.3769, 8.5417], "r": 7.5},
+    {"key": "stgallen", "name": "St. Gallen", "live": True, "short": "Live", "note": "Erweiterte Blaue Zone", "badge": "Daten 2023", "center": [47.4245, 9.3767], "r": 5},
+    {"key": "biel", "name": "Biel/Bienne", "live": True, "short": "Live", "note": "Blaue Felder, monatlich aktualisiert", "badge": "Monatlich", "center": [47.1368, 7.2468], "r": 4},
+    {"key": "geneve", "name": "Genf", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "center": [46.2017, 6.1466], "r": 9},
+    {"key": "lausanne", "name": "Lausanne", "live": True, "short": "Live", "note": "Blaue Felder und Macaron-Zonen", "badge": "Wöchentlich", "center": [46.5197, 6.6323], "r": 5.5},
 ]
 
 CITY_CONF = {

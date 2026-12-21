@@ -22,6 +22,9 @@ CITYNAME = {
 APP = [
     # Vorschau nächste Felder
     (">Details und Route zu diesem Feld</button>", ">Détails et itinéraire vers cette place</button>", ">Details and route to this space</button>", ">Dettagli e percorso per questo posteggio</button>"),
+    # Übergang zwischen Städten
+    ("`Parkfelder in ${esc(o.name)} anzeigen`", "`Afficher les places à ${esc(o.name)}`", "`Show parking in ${esc(o.name)}`", "`Mostra i posteggi a ${esc(o.name)}`"),
+    ("`Keine Daten in diesem Gebiet · zurück nach ${esc(C.name)}`", "`Pas de données ici · retour à ${esc(C.name)}`", "`No data in this area · back to ${esc(C.name)}`", "`Nessun dato in questa zona · torna a ${esc(C.name)}`"),
     # Lausanne
     ("' · mit Macaron der Zone länger'", "' · plus longtemps avec le macaron de la zone'", "' · longer with a macaron for the zone'", "' · più a lungo con il macaron della zona'"),
     ("'Langzeitparkplatz'", "'Parking longue durée'", "'Long-stay car park'", "'Parcheggio di lunga durata'"),

@@ -143,6 +143,10 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .langsw a:hover{background:#f4f6f9}
 .langsw a[aria-current]{background:#e6f0ff;font-weight:600}
 .chip{background:rgba(23,32,43,.75);color:#fff;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chip[hidden]{display:none}
+.chip.cityhint{white-space:normal;background:#fff;color:var(--ink-blue);font-weight:600;box-shadow:var(--shadow);text-decoration:none;padding:9px 16px}
+.chip.cityhint:hover{background:var(--blue-l)}
+.chip.cityhint svg{flex:none}
 .chip .sq{width:10px;height:10px;border-radius:2px;background:var(--blue);border:1.5px solid #fff;flex:none}
 .chip.err{background:#b3261e}
 .sugg{position:absolute;top:58px;left:0;width:100%;min-width:300px;background:#fff;border-radius:16px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;display:none;z-index:2}
@@ -178,6 +182,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   </button>
   {{NOTICE}}
   <div class="chip" id="status" role="status"><span class="sq"></span><span id="statusText">Lade Parkfelder der Stadt {{NAME}} …</span></div>
+  <a class="chip cityhint" id="cityHint" href="#" hidden></a>
 </header>
 
 <style>
@@ -568,6 +573,8 @@ try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
 
 /* ---------- Karte und Hintergründe ---------- */
 const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:false}).setView(C.center,C.zoom);
+/* Ausschnitt aus einer anderen Stadtkarte übernehmen (#v=lat,lng,zoom) */
+{const mv=location.hash.match(/^#v=(-?[\d.]+),(-?[\d.]+),(\d+)$/);if(mv){map.setView([+mv[1],+mv[2]],+mv[3]);history.replaceState(null,'',location.pathname)}}
 const renderer=L.canvas({padding:.3,tolerance:isMobile()?14:3}); /* grössere Trefferfläche auf dem Handy */
 map.createPane('zonen').style.zIndex=350;
 const zoneRenderer=L.canvas({pane:'zonen',padding:.3});
@@ -887,6 +894,7 @@ async function init(){
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} blaue Felder + ${km(LAYERS[0].len)} km Streifen, live`:C.stand?`${fmt(LAYERS[0].count)} blaue Parkfelder, Stand ${C.stand}`:C.liveTxt?`${fmt(LAYERS[0].count)} blaue Parkfelder, ${C.liveTxt}`:`${fmt(LAYERS[0].count)} blaue Parkfelder, live von der Stadt ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     ldFinish();
+    initCityHint();
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`,true);ldFail($('statusText').textContent)}
 }
@@ -1009,6 +1017,25 @@ function showPlace(lat,lng,label){
   /* Übersicht: Suchpunkt und alle vorgeschlagenen Felder im freien Kartenbereich */
   fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.b.c)]),17);
 }
+/* ---------- Übergang zu einer anderen Stadt beim Verschieben der Karte ---------- */
+function initCityHint(){
+  if(!blue.length)return;
+  const dataB=L.latLngBounds(blue.map(b=>b.c)).pad(.06),hint=$('cityHint'),st=$('status');
+  const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function upd(){
+    const c=map.getCenter(),ll=[c.lat,c.lng],z=map.getZoom();
+    let html='',href='#',back=false;
+    if(z>=10&&!dataB.contains(c)){
+      const o=CITIES.filter(x=>x.live&&x.key!==C.key&&x.r&&dist(ll,x.center)<x.r*1000).sort((a,b)=>dist(ll,a.center)-dist(ll,b.center))[0];
+      if(o){html=`Parkfelder in ${esc(o.name)} anzeigen`+arrow;href=`${LP}/${o.key}/#v=${c.lat.toFixed(5)},${c.lng.toFixed(5)},${Math.max(z,13)}`}
+      else{html=`Keine Daten in diesem Gebiet · zurück nach ${esc(C.name)}`;back=true}
+    }
+    hint.hidden=!html;st.hidden=!!html;
+    if(html){hint.innerHTML=html;hint.href=href;hint.onclick=back?e=>{e.preventDefault();map.flyToBounds(dataB,{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.8})}:null}
+  }
+  map.on('moveend',upd);upd();
+}
+
 /* ---------- Vorschau der nächsten Felder ---------- */
 let nearState=null,nearMk=null,nearHi=null;
 function clearNear(){
