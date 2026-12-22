@@ -945,6 +945,7 @@ async function initGarages(){
   if(!garages.length)return;
   const ms=garages.map((g,i)=>L.marker(g.ll,{icon:garIcon(g),keyboard:true,title:g.n,alt:'Parking '+g.n,riseOnHover:true}).on('click',async e=>{
     L.DomEvent.stopPropagation(e);
+    if(!garOn){setGarOn(true);const cb=document.querySelector('input[data-k="park"]');if(cb)cb.checked=true} /* grauer Marker angetippt: Ebene einschalten */
     const pop=L.popup(popOpts()).setLatLng(g.ll).setContent(garPopupHtml(g)).openOn(map);
     if(G.live&&Date.now()-garAt>120000){await refreshGarages();if(map.hasLayer(pop))pop.setContent(garPopupHtml(garages[i]))}
   }));
