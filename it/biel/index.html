@@ -242,6 +242,8 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cities small{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--yellow);color:var(--ink);white-space:nowrap}
 .cities a small{background:var(--ink-blue);color:#fff}
 .allc{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink-blue)}
+.leaflet-tooltip.ghosttip{background:rgba(23,32,43,.9);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:600 13px/1.2 inherit;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
+.leaflet-tooltip.ghosttip::before{display:none}
 .nearmore{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:1.35}
 .nearmore button{flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--ink-blue);font:inherit;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink-blue);cursor:pointer}
 .nearmore button:hover{background:var(--blue-l)}
@@ -980,7 +982,10 @@ async function init(){
       if(l.key!=='blau'){
         allF[l.key]=feats.map(f=>({f,c:centroid(f.geometry)}));
         /* Ausgeblendete Ebene ab Strassenansicht weiss andeuten; Antippen blendet sie ein */
-        ghosts[l.key]=L.geoJSON(feats,{renderer,style:{color:'#fff',weight:2.5,opacity:.6,fill:true,fillColor:'#fff',fillOpacity:.22,dashArray:'6 5'},pointToLayer:pt(3,{stroke:false,fill:true,fillColor:'#fff',fillOpacity:.6}),onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;enableLayer(l.key);openFieldPopup(f.properties,e.latlng)})});
+        ghosts[l.key]=L.geoJSON(feats,{renderer,style:{color:'#fff',weight:2.5,opacity:.6,fill:true,fillColor:'#fff',fillOpacity:.22,dashArray:'6 5'},pointToLayer:pt(3,{stroke:false,fill:true,fillColor:'#fff',fillOpacity:.6}),onEachFeature:(f,lay)=>{
+          lay.on('click',e=>{e.originalEvent._field=true;enableLayer(l.key);openFieldPopup(f.properties,e.latlng)});
+          if(canHover)lay.bindTooltip(`Clicca per mostrare «${esc(l.name)}»`,{sticky:true,direction:'top',offset:[0,-10],className:'ghosttip'});
+        }});
       }
       if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.stand||0));if(C.stand){dataStand=C.stand;updAttr()}if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt-'+C.key);if(st)st.textContent=', ultima modifica il '+dataStand}}
       if(l.on)groups[l.key].addTo(map);
@@ -1014,7 +1019,7 @@ function buildLayerList(){
 }
 ['layers','layersMore'].forEach(id=>$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='park'){setGarOn&&setGarOn(e.target.checked);return}if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn();updGhosts()}));
 /* ---------- Ausgeblendete Ebenen: ab Zoom 17 weiss angedeutet ---------- */
-const ghosts={},allF={};
+const ghosts={},allF={},canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
 function updGhosts(){
   const near=map.getZoom()>=17;
   for(const k in ghosts){
