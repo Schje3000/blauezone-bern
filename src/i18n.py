@@ -22,6 +22,9 @@ CITYNAME = {
 APP = [
     # Vorschau nächste Felder
     (">Details und Route zu diesem Feld</button>", ">Détails et itinéraire vers cette place</button>", ">Details and route to this space</button>", ">Dettagli e percorso per questo posteggio</button>"),
+    # Hinweis auf weitere Ebenen in der Suche
+    ("<b>In der Nähe auch:</b>", "<b>À proximité aussi :</b>", "<b>Also nearby:</b>", "<b>Nelle vicinanze anche:</b>"),
+    (">Einblenden</button>", ">Afficher</button>", ">Show</button>", ">Mostra</button>"),
     # Übergang zwischen Städten
     ("`Parkfelder in ${esc(o.name)} anzeigen`", "`Afficher les places à ${esc(o.name)}`", "`Show parking in ${esc(o.name)}`", "`Mostra i posteggi a ${esc(o.name)}`"),
     ("`Keine Daten in diesem Gebiet · zurück nach ${esc(C.name)}`", "`Pas de données ici · retour à ${esc(C.name)}`", "`No data in this area · back to ${esc(C.name)}`", "`Nessun dato in questa zona · torna a ${esc(C.name)}`"),

@@ -242,6 +242,9 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .cities small{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--yellow);color:var(--ink);white-space:nowrap}
 .cities a small{background:var(--ink-blue);color:#fff}
 .allc{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink-blue)}
+.nearmore{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:1.35}
+.nearmore button{flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--ink-blue);font:inherit;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink-blue);cursor:pointer}
+.nearmore button:hover{background:var(--blue-l)}
 .otherc{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7d6;font-size:15px}
 .otherc a{color:var(--ink-blue);font-weight:600}
 </style>
@@ -263,6 +266,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
   <div class="otherc" id="otherc" hidden></div>
   <div class="lbl" id="nearLbl">Posteggi blu più vicini</div>
   <ul class="near" id="near"></ul>
+  <div class="nearmore" id="nearMore" hidden><span><b>Nelle vicinanze anche:</b> <span id="nearMoreTxt"></span></span><button type="button" id="nearMoreBtn">Mostra</button></div>
 </section>
 
 <style>
@@ -979,6 +983,11 @@ async function init(){
       const halo=L.geoJSON(feats,{renderer,interactive:false,style:{color:'#fff',weight:7,opacity:.9,fill:false},pointToLayer:pt(5,{interactive:false,stroke:false,fill:true,fillColor:'#fff',fillOpacity:.95})});
       const main=L.geoJSON(feats,{renderer,style:{color:l.color,weight:4,fillColor:l.color,fillOpacity:.9,opacity:1},pointToLayer:pt(3.6,{stroke:false,fill:true,fillColor:l.color,fillOpacity:1}),onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;openFieldPopup(f.properties,e.latlng)})});
       groups[l.key]=L.layerGroup([halo,main]);
+      if(l.key!=='blau'){
+        allF[l.key]=feats.map(f=>({f,c:centroid(f.geometry)}));
+        /* Ausgeblendete Ebene ab Strassenansicht weiss andeuten; Antippen blendet sie ein */
+        ghosts[l.key]=L.geoJSON(feats,{renderer,style:{color:'#fff',weight:2.5,opacity:.6,fill:true,fillColor:'#fff',fillOpacity:.22,dashArray:'6 5'},pointToLayer:pt(3,{stroke:false,fill:true,fillColor:'#fff',fillOpacity:.6}),onEachFeature:(f,lay)=>lay.on('click',e=>{e.originalEvent._field=true;enableLayer(l.key);openFieldPopup(f.properties,e.latlng)})});
+      }
       if(l.key==='blau'){blue=feats.map(f=>({f,c:centroid(f.geometry)}));const m=Math.max(0,...feats.map(f=>f.properties.stand||0));if(C.stand){dataStand=C.stand;updAttr()}if(m){dataStand=fmtDate(m);updAttr();const st=document.getElementById('standTxt-'+C.key);if(st)st.textContent=', ultima modifica il '+dataStand}}
       if(l.on)groups[l.key].addTo(map);
     });
@@ -987,6 +996,7 @@ async function init(){
     groups.zonen=L.layerGroup([zPolys,...zLbls]);
     buildLayerList();
     initGarages();
+    map.on('zoomend',updGhosts);updGhosts();
     {const m=location.hash.match(/^#zone=(.+)$/);if(m)setTimeout(()=>focusZone(decodeURIComponent(m[1])),300)}
     setStatus(C.src.type==='geojson'&&dataStand?`${fmt(LAYERS[0].count)} posteggi blu, stato ${dataStand}`:LAYERS[0].len?`${fmt(LAYERS[0].count)} posteggi blu + ${km(LAYERS[0].len)} km di strisce, in diretta`:C.stand?`${fmt(LAYERS[0].count)} posteggi blu, stato ${C.stand}`:C.liveTxt?`${fmt(LAYERS[0].count)} posteggi blu, ${C.liveTxt}`:`${fmt(LAYERS[0].count)} posteggi blu, in diretta da ${C.name}`);
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
@@ -1008,7 +1018,23 @@ function buildLayerList(){
   $('layersMore').innerHTML=more.map(row).join('');
   $('layers').innerHTML=bl.map(row).join('');
 }
-['layers','layersMore'].forEach(id=>$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='park'){setGarOn&&setGarOn(e.target.checked);return}if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn()}));
+['layers','layersMore'].forEach(id=>$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='park'){setGarOn&&setGarOn(e.target.checked);return}if(!k||!groups[k])return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k]);updSetBtn();updGhosts()}));
+/* ---------- Ausgeblendete Ebenen: ab Zoom 17 weiss angedeutet ---------- */
+const ghosts={},allF={};
+function updGhosts(){
+  const near=map.getZoom()>=17;
+  for(const k in ghosts){
+    const want=near&&groups[k]&&!map.hasLayer(groups[k]);
+    if(want&&!map.hasLayer(ghosts[k])){ghosts[k].addTo(map);ghosts[k].bringToBack()}
+    else if(!want&&map.hasLayer(ghosts[k]))map.removeLayer(ghosts[k]);
+  }
+}
+function enableLayer(k){
+  if(k==='park'){if(!garOn&&setGarOn)setGarOn(true)}
+  else if(groups[k]&&!map.hasLayer(groups[k]))groups[k].addTo(map);
+  const cb=document.querySelector(`input[data-k="${k}"]`);if(cb)cb.checked=true;
+  updSetBtn();updGhosts();
+}
 
 /* ---------- Karten (Panels) mit Sprechblasen-Spitze ---------- */
 const cards={search:$('searchCard'),disc:$('discCard'),set:$('setCard'),kafi:$('kafiCard'),city:$('cityCard')};
@@ -1104,6 +1130,12 @@ function showPlace(lat,lng,label){
   $('nearLbl').style.display=near.length?'':'none';
   $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.n;return `<li data-i="${i}"><button type="button" class="pick" data-i="${i}" aria-pressed="false"><span class="nb"><span class="num" aria-hidden="true">${i+1}</span><span><b>${k===1?'1 posteggio blu':(k||'?')+' posteggi blu'}</b><span class="s">${n.b.f.properties.ungenau?'Posizione approssimativa':'Posizione esatta'}</span></span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button><button type="button" class="go" data-go="${i}">Dettagli e percorso per questo posteggio</button></li>`}).join('');
   nearState={near,lat,lng,sel:-1};
+  /* Andere Möglichkeiten im Umkreis von 300 m, die gerade ausgeblendet sind */
+  const more=[],mk=[];
+  LAYERS.filter(l=>l.key!=='blau'&&allF[l.key]&&!map.hasLayer(groups[l.key])).forEach(l=>{const n=allF[l.key].filter(x=>dist([lat,lng],x.c)<300).reduce((s,x)=>s+(Number(x.f.properties.n)||1),0);if(n){more.push(`${esc(l.name)} (${fmt(n)})`);mk.push(l.key)}});
+  if(garages.length&&!garOn){const n=garages.filter(g=>dist([lat,lng],g.ll)<400).length;if(n){more.push(`${garages.some(g=>g.rail)?'Autosili e P+Rail':'Autosili'} (${n})`);mk.push('park')}}
+  $('nearMore').hidden=!more.length;$('nearMoreTxt').innerHTML=more.join(' · ');
+  $('nearMoreBtn').onclick=()=>{mk.forEach(enableLayer);$('nearMore').hidden=true};
   nearMk=L.layerGroup(near.map((n,i)=>L.marker(n.b.c,{keyboard:false,zIndexOffset:500-i,icon:L.divIcon({className:'nmk',html:`<span>${i+1}</span>`,iconSize:null})}).on('click',e=>{L.DomEvent.stopPropagation(e);if(openCard!=='search')show('search');pickNear(i)}))).addTo(map);
   $('near').onclick=e=>{
     const g=e.target.closest('[data-go]');
