@@ -988,7 +988,7 @@ async function init(){
       if(l.key!=='blau'){
         allF[l.key]=feats.map(f=>({f,c:centroid(f.geometry)}));
         /* Ausgeblendete Ebene ab Strassenansicht weiss andeuten; Antippen blendet sie ein */
-        ghosts[l.key]=L.geoJSON(feats,{renderer,style:{color:'#fff',weight:2.5,opacity:.6,fill:true,fillColor:'#fff',fillOpacity:.22,dashArray:'6 5'},pointToLayer:pt(3,{stroke:false,fill:true,fillColor:'#fff',fillOpacity:.6}),onEachFeature:(f,lay)=>{
+        ghosts[l.key]=L.geoJSON(feats,{renderer,style:{color:'#fff',weight:2.5,opacity:.6,fill:true,fillColor:'#fff',fillOpacity:.22,dashArray:'6 5'},pointToLayer:pt(5.5,{stroke:true,color:'#fff',weight:2,opacity:.9,dashArray:null,fill:true,fillColor:'#fff',fillOpacity:.28}),onEachFeature:(f,lay)=>{
           lay.on('click',e=>{e.originalEvent._field=true;enableLayer(l.key);openFieldPopup(f.properties,e.latlng)});
           if(canHover)lay.bindTooltip(`Cliquer pour afficher « ${esc(l.name)} »`,{sticky:true,direction:'top',offset:[0,-10],className:'ghosttip'});
         }});
