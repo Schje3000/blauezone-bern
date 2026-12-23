@@ -72,7 +72,11 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop td{padding:1px 0;vertical-align:top}
 .pop td:first-child{color:var(--mute);padding-right:10px;white-space:nowrap}
 .pop .pnote{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.pop .pbtns{margin-top:12px;display:grid;gap:8px}
+.pop .pbtns{margin-top:12px;display:grid;grid-template-columns:1fr 46px;gap:8px}
+.pop .pbtns>*{grid-column:1/-1}
+.pop .pbtns>.pbtn:first-child{grid-column:1}
+.pop .pbtns>.pshare{grid-column:2;width:46px;height:46px;padding:0;position:relative}
+.pop .pshare.done::after{content:attr(data-msg);position:absolute;bottom:calc(100% + 6px);right:0;background:rgba(23,32,43,.92);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pop .pfb{margin:10px 0 0;font-size:13px;text-align:center}
 .pop .pfb a{color:var(--mute)}
 .appbtn{width:100%;height:50px;margin-top:12px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -839,7 +843,7 @@ function popupHtml(p,lat,lng,addr){
   const notes=[p.bem?`<p class="pnote">${esc(p.bem)}</p>`:'',p.ungenau?'<p class="pnote">Position on the map is approximate.</p>':''].join('');
   const order=!C.order?'':z&&(p.k==='blau'||p.k==='weiss')?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">Order a zone ${esc(z.name)} permit ↗</a>`:(!C.zones&&p.k==='blau'&&C.order.label)?`<a class="pbtn ghost" href="${C.order.url}" target="_blank" rel="noopener">${esc(C.order.label)}</a>`:'';
   const ll=lat.toFixed(6)+','+lng.toFixed(6);
-  return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}${z&&p.k!=='paid'&&zoneUrl(z.name)?` · <a class="zlink" href="${zoneUrl(z.name)}">More about zone ${esc(z.name)}</a>`:''}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a>${order}</div><p class="pfb"><a href="${fbHref(p,lat,lng,addr)}">Something wrong? Report it</a></p></div>`;
+  return `<div class="pop k-${esc(p.k||'blau')}"><span class="ppill">${esc(p.lname||p.typ)}</span><h3>${esc(title)}</h3>${addr&&addr.place?`<div class="psub">${esc(addr.place)}</div>`:''}<div class="prule"><b>${esc(ru.head)}</b>${ru.sub?`<span>${esc(ru.sub)}</span>`:''}</div>${meta?`<p class="pmeta">${esc(meta)}${z&&p.k!=='paid'&&zoneUrl(z.name)?` · <a class="zlink" href="${zoneUrl(z.name)}">More about zone ${esc(z.name)}</a>`:''}</p>`:''}${notes}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a><button type="button" class="pbtn ghost pshare" data-share="${location.origin}${LP}/${C.key}/#f=${lat.toFixed(6)},${lng.toFixed(6)}" aria-label="Share parking space" title="Share parking space"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${order}</div><p class="pfb"><a href="${fbHref(p,lat,lng,addr)}">Something wrong? Report it</a></p></div>`;
 }
 /* Feedback per E-Mail, mit Ort und Ebene vorausgefüllt */
 function fbHref(p,lat,lng,addr){
@@ -1006,6 +1010,7 @@ async function init(){
     const h=decodeURIComponent(location.hash||'');const m=h.match(/^#@(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/);
     ldFinish();
     initCityHint();
+    {const fm=location.hash.match(/^#f=(-?[\d.]+),(-?[\d.]+)$/);if(fm){history.replaceState(null,'',location.pathname);openSharedField(+fm[1],+fm[2])}}
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`The data for ${C.name} could not be loaded. Please reload the page.`,true);ldFail($('statusText').textContent)}
 }
@@ -1150,6 +1155,35 @@ function showPlace(lat,lng,label){
   /* Übersicht: Suchpunkt und alle vorgeschlagenen Felder im freien Kartenbereich */
   fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.b.c)]),17);
 }
+/* ---------- Einzelnes Parkfeld teilen (#f=lat,lng) ---------- */
+document.addEventListener('click',async e=>{ /* Capture: Leaflet stoppt Klicks im Popup */
+  const b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  const url=b.dataset.share;
+  if(navigator.share){try{await navigator.share({title:document.title,url});return}catch(err){if(err&&err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url)}catch(err){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}
+  b.dataset.msg='Link copied';b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1800);
+},true);
+function distToGeom(ll,g){
+  const k=Math.cos(ll[0]*Math.PI/180)*111320,P=c=>[(c[0]-ll[1])*k,(c[1]-ll[0])*110540];
+  let best=Infinity;
+  const seg=(a,b)=>{const A=P(a),B=P(b),dx=B[0]-A[0],dy=B[1]-A[1],l=dx*dx+dy*dy;let t=l?-(A[0]*dx+A[1]*dy)/l:0;t=Math.max(0,Math.min(1,t));best=Math.min(best,Math.hypot(A[0]+t*dx,A[1]+t*dy))};
+  const line=cs=>{if(cs.length===1){const A=P(cs[0]);best=Math.min(best,Math.hypot(A[0],A[1]))}for(let i=1;i<cs.length;i++)seg(cs[i-1],cs[i])};
+  const t=g&&g.type,c=g&&g.coordinates;
+  if(t==='Point')line([c]);else if(t==='MultiPoint'||t==='LineString')line(c);else if(t==='MultiLineString'||t==='Polygon')c.forEach(line);else if(t==='MultiPolygon')c.forEach(p=>p.forEach(line));
+  return best;
+}
+function openSharedField(lat,lng){
+  const ll=[lat,lng],cands=[...blue.map(b=>({f:b.f,c:b.c,k:'blau'})),...Object.entries(allF).flatMap(([k,a])=>a.map(x=>({f:x.f,c:x.c,k})))];
+  let best=null,bd=Infinity;
+  for(const x of cands){if(dist(ll,x.c)>600)continue;const d=distToGeom(ll,x.f.geometry);if(d<bd){bd=d;best=x}}
+  if(best&&bd<40){
+    if(best.k!=='blau')enableLayer(best.k);
+    map.setView(ll,18,{animate:false});
+    setTimeout(()=>openFieldPopup(best.f.properties,L.latLng(lat,lng)),150);
+  }else showPlace(lat,lng,'Shared parking space');
+}
+
 /* ---------- Übergang zu einer anderen Stadt beim Verschieben der Karte ---------- */
 function initCityHint(){
   if(!blue.length)return;

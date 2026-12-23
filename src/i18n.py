@@ -26,6 +26,10 @@ APP = [
     ("<b>In der Nähe auch:</b>", "<b>À proximité aussi :</b>", "<b>Also nearby:</b>", "<b>Nelle vicinanze anche:</b>"),
     (">Einblenden</button>", ">Afficher</button>", ">Show</button>", ">Mostra</button>"),
     ("`Klicken, um „${esc(l.name)}“ einzublenden`", "`Cliquer pour afficher « ${esc(l.name)} »`", "`Click to show “${esc(l.name)}”`", "`Clicca per mostrare «${esc(l.name)}»`"),
+    # Parkfeld teilen
+    ('aria-label="Parkfeld teilen" title="Parkfeld teilen"', 'aria-label="Partager la place" title="Partager la place"', 'aria-label="Share parking space" title="Share parking space"', 'aria-label="Condividi il posteggio" title="Condividi il posteggio"'),
+    ("'Link kopiert'", "'Lien copié'", "'Link copied'", "'Link copiato'"),
+    ("'Geteiltes Parkfeld'", "'Place partagée'", "'Shared parking space'", "'Posteggio condiviso'"),
     # Übergang zwischen Städten
     ("`Parkfelder in ${esc(o.name)} anzeigen`", "`Afficher les places à ${esc(o.name)}`", "`Show parking in ${esc(o.name)}`", "`Mostra i posteggi a ${esc(o.name)}`"),
     ("`Keine Daten in diesem Gebiet · zurück nach ${esc(C.name)}`", "`Pas de données ici · retour à ${esc(C.name)}`", "`No data in this area · back to ${esc(C.name)}`", "`Nessun dato in questa zona · torna a ${esc(C.name)}`"),
