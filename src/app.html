@@ -760,7 +760,7 @@ function popupHtml(p,lat,lng,addr){
 /* Feedback per E-Mail, mit Ort und Ebene vorausgefüllt */
 function fbHref(p,lat,lng,addr){
   const body=['Was stimmt nicht?','','','---',`${C.name}${addr&&addr.street?', '+addr.street:''}`,`${lat.toFixed(6)}, ${lng.toFixed(6)}`,p.lname||'',location.href.split('#')[0]].join('\n');
-  return `mailto:jeremie.schmid@gmail.com?subject=${encodeURIComponent('Feedback blauezonen.ch: '+C.name)}&body=${encodeURIComponent(body)}`;
+  return `mailto:help@blauezonen.ch?subject=${encodeURIComponent('Feedback blauezonen.ch: '+C.name)}&body=${encodeURIComponent(body)}`;
 }
 const addrCache={};
 async function addressAt(lat,lng){

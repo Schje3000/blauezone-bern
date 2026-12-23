@@ -1,5 +1,5 @@
 # Rechtstexte je Sprache. Die deutsche Fassung ist massgebend.
-MAIL = '<a href="mailto:jeremie.schmid@gmail.com">jeremie.schmid@gmail.com</a>'
+MAIL = '<a href="mailto:help@blauezonen.ch">help@blauezonen.ch</a>'
 
 
 def legal(lang):

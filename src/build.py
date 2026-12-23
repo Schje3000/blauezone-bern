@@ -390,7 +390,7 @@ def info_html(key, lang):
 
 <p class="srcnote">{u["src"].format(src=c["source"], n=n)}</p>
 <div class="kafibox"><span class="kh" aria-hidden="true">{HEART}</span><div><h2>{u["kafi_h"]}</h2><p>{u["kafi_p"]}</p><div class="kb"><a class="paybtn twint" href="{TWINT}" target="_blank" rel="noopener">{u["twint"]}</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">{u["card"]}</a></div></div></div>
-<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><a href="mailto:jeremie.schmid@gmail.com?subject=Feedback%20blauezonen.ch">{FBL[lang]}</a><span>{u["nooffer"].format(n=n)}</span></div>
+<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><a href="mailto:help@blauezonen.ch?subject=Feedback%20blauezonen.ch">{FBL[lang]}</a><span>{u["nooffer"].format(n=n)}</span></div>
 </div>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </section>"""
@@ -577,7 +577,7 @@ def zone_page(key, lang, z):
 <ul class="zchips">{"".join(chip(x) for x in zone_names(key))}</ul>
 <p class="srcnote">{H.escape(t["src_note"].format(**f))}</p>
 <div class="kafibox"><span class="kh" aria-hidden="true">{HEART}</span><div><h2>{u["kafi_h"]}</h2><p>{u["kafi_p"]}</p><div class="kb"><a class="paybtn twint" href="{TWINT}" target="_blank" rel="noopener">{u["twint"]}</a><a class="paybtn card2" href="https://buymeacoffee.com/itsshroomie" target="_blank" rel="noopener">{u["card"]}</a></div></div></div>
-<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><a href="mailto:jeremie.schmid@gmail.com?subject=Feedback%20blauezonen.ch">{FBL[lang]}</a><span>{u["nooffer"].format(n=n)}</span></div>"""
+<div class="sheetfoot"><button type="button" data-legal="impressum">{u["imp"]}</button><button type="button" data-legal="datenschutz">{u["ds"]}</button><button type="button" data-legal="haftung">{u["haft"]}</button><a href="mailto:help@blauezonen.ch?subject=Feedback%20blauezonen.ch">{FBL[lang]}</a><span>{u["nooffer"].format(n=n)}</span></div>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": u["brand"], "item": page_url("", lang)},
