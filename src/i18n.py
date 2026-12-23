@@ -31,6 +31,9 @@ APP = [
     ('aria-label="Parkhaus teilen" title="Parkhaus teilen"', 'aria-label="Partager le parking" title="Partager le parking"', 'aria-label="Share car park" title="Share car park"', 'aria-label="Condividi l’autosilo" title="Condividi l’autosilo"'),
     ("'Geteiltes Parkhaus'", "'Parking partagé'", "'Shared car park'", "'Autosilo condiviso'"),
     ("'Link kopiert'", "'Lien copié'", "'Link copied'", "'Link copiato'"),
+    ("<b>Per App bezahlen</b>", "<b>Payer par application</b>", "<b>Pay by app</b>", "<b>Pagare con un'app</b>"),
+    ("App öffnen und Ort oder Zone gemäss Parkuhr wählen. Vorsicht: gefälschte QR-Codes auf Parkuhren sind im Umlauf.", "Ouvrez l'application et choisissez le lieu ou la zone indiqués sur l'horodateur. Attention : de faux codes QR circulent sur des horodateurs.", "Open the app and choose the location or zone shown on the parking meter. Beware: fake QR codes have been found on parking meters.", "Apri l'app e scegli il luogo o la zona indicati sul parchimetro. Attenzione: sui parchimetri circolano codici QR falsi."),
+    ("Infos der Stadt ↗", "Infos de la ville ↗", "City information ↗", "Informazioni della città ↗"),
     ("'Geteiltes Parkfeld'", "'Place partagée'", "'Shared parking space'", "'Posteggio condiviso'"),
     # Übergang zwischen Städten
     ("`Parkfelder in ${esc(o.name)} anzeigen`", "`Afficher les places à ${esc(o.name)}`", "`Show parking in ${esc(o.name)}`", "`Mostra i posteggi a ${esc(o.name)}`"),

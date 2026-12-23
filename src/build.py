@@ -159,6 +159,23 @@ CITY_CONF["lausanne"] = {
 }
 
 
+# Bezahlen per App an Parkuhren, Stand Dezember 2026 (Quellen: Städte, Medienmitteilungen)
+TWINT = ["TWINT", "https://www.twint.ch/"]
+PPAY = ["Parkingpay", "https://parkingpay.ch/"]
+EPARK = ["EasyPark", "https://easyparkswitzerland.ch/"]
+PAY = {
+    "bern": {"apps": [TWINT, PPAY, EPARK]},
+    "zuerich": {"apps": [TWINT, PPAY, EPARK], "url": "https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkplaetze/oeffentliche-private-parkplaetze/parking-app.html"},
+    "luzern": {"apps": [TWINT, PPAY, EPARK]},
+    "stgallen": {"apps": [TWINT, PPAY, EPARK], "url": "https://www.stadt.sg.ch/home/mobilitaet-verkehr/parkieren/parkplaetze-mit-parkuhren.html"},
+    "biel": {"apps": [TWINT, PPAY, EPARK], "url": "https://www.biel-bienne.ch/de/parkplaetze.html/3840"},
+    "geneve": {"apps": [TWINT, ["PayByPhone", ""], EPARK, ["Prestopark", ""], ["Allpark", ""], ["TCS Park & Pay", "https://www.tcs.ch/fr/tools/app-tcs/park-and-pay/"]], "url": "https://gepark.ch/"},
+    "lausanne": {"apps": [TWINT, ["PayByPhone", ""], ["Presto Park", ""], ["allPark", ""], ["TCS Park & Pay", "https://www.tcs.ch/fr/tools/app-tcs/park-and-pay/"]], "url": "https://www.lausanne.ch/applications/actualites/?actu_id=69830"},
+}
+for _k, _v in PAY.items():
+    CITY_CONF[_k]["pay"] = _v
+
+
 INFO = {
     "bern": {
         "felder": "rund 11 100", "zonen": "31", "zonen_txt": "Parkkartenzonen",
@@ -419,7 +436,7 @@ def common_rep(t, key, lang):
 
 def city_page(key, lang):
     c = conf_l(key, lang)
-    conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night", "liveTxt")}
+    conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night", "liveTxt", "pay")}
     layers = []
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}
