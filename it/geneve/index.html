@@ -973,6 +973,7 @@ async function initGarages(){
   async function refreshGarages(){try{const fresh=await loadGarages();garAt=Date.now();fresh.forEach((f,k)=>{if(garages[k]){Object.assign(garages[k],f);ms[k].setIcon(garIcon(garages[k]))}})}catch(err){}}
   if(G.live)setInterval(()=>{if(document.visibilityState==='visible'&&map.hasLayer(groups.park)&&Date.now()-garAt>110000)refreshGarages()},30000);
   garMarkers=ms;
+  if(nearState&&openCard==='search'){const n=nearState;showPlace(n.lat,n.lng,$('place').textContent)} /* Suche lief vor dem Laden der Parkhäuser */
   if(pendingGar){const p=pendingGar;pendingGar=null;openSharedGarage(p[0],p[1])}
   buildLayerList();
 }
