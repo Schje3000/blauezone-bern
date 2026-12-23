@@ -947,7 +947,7 @@ function garPopupHtml(g){
   else{head=g.cap?fmt(g.cap)+' spaces':'Occupancy unknown';sub='No live occupancy available'}
   const meta=[garHours(g.hours),G.stand?'as of '+G.stand:''].filter(Boolean).join(' · ');
   const web=g.url&&/^https?:/.test(g.url)?`<a class="pbtn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">Website ↗</a>`:'';
-  return `<div class="pop k-park${lv?' g-'+lv:''}"><span class="ppill">${esc(g.kind||'Car park')}</span><h3>${esc(g.n)}</h3>${g.a?`<div class="psub">${esc(g.a)}</div>`:''}<div class="prule"><b>${esc(head)}</b><span>${esc(sub)}</span></div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a>${web}</div></div>`;
+  return `<div class="pop k-park${lv?' g-'+lv:''}"><span class="ppill">${esc(g.kind||'Car park')}</span><h3>${esc(g.n)}</h3>${g.a?`<div class="psub">${esc(g.a)}</div>`:''}<div class="prule"><b>${esc(head)}</b><span>${esc(sub)}</span></div>${meta?`<p class="pmeta">${esc(meta)}</p>`:''}<div class="pbtns"><a class="pbtn" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8Z"/></svg>Route in Google Maps</a><button type="button" class="pbtn ghost pshare" data-share="${location.origin}${LP}/${C.key}/#p=${g.ll[0].toFixed(6)},${g.ll[1].toFixed(6)}" aria-label="Share car park" title="Share car park"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${web}</div></div>`;
 }
 const garIcon=g=>{const lv=garLevel(g);return L.divIcon({className:'gar'+(garOn?' on':'')+(map.getZoom()<15?' small':''),html:`<span>P${lv?`<i class="${lv}"></i>`:''}</span>`,iconSize:null})};
 async function initGarages(){
@@ -955,7 +955,7 @@ async function initGarages(){
   try{garages=await loadGarages();garAt=Date.now()}catch(e){console.error(e);garages=[]}
   if(!garages.length)return;
   const ms=garages.map((g,i)=>L.marker(g.ll,{icon:garIcon(g),keyboard:true,title:g.n,alt:'Car park '+g.n,riseOnHover:true}).on('click',async e=>{
-    L.DomEvent.stopPropagation(e);
+    if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);
     if(!garOn){setGarOn(true);const cb=document.querySelector('input[data-k="park"]');if(cb)cb.checked=true} /* grauer Marker angetippt: Ebene einschalten */
     const pop=L.popup(popOpts()).setLatLng(g.ll).setContent(garPopupHtml(g)).openOn(map);
     if(G.live&&Date.now()-garAt>120000){await refreshGarages();if(map.hasLayer(pop))pop.setContent(garPopupHtml(garages[i]))}
@@ -965,7 +965,18 @@ async function initGarages(){
   let sm=map.getZoom()<15;map.on('zoomend',()=>{const s2=map.getZoom()<15;if(s2!==sm){sm=s2;ms.forEach((m,k)=>m.setIcon(garIcon(garages[k])))}});
   async function refreshGarages(){try{const fresh=await loadGarages();garAt=Date.now();fresh.forEach((f,k)=>{if(garages[k]){Object.assign(garages[k],f);ms[k].setIcon(garIcon(garages[k]))}})}catch(err){}}
   if(G.live)setInterval(()=>{if(document.visibilityState==='visible'&&map.hasLayer(groups.park)&&Date.now()-garAt>110000)refreshGarages()},30000);
+  garMarkers=ms;
+  if(pendingGar){const p=pendingGar;pendingGar=null;openSharedGarage(p[0],p[1])}
   buildLayerList();
+}
+let garMarkers=[],pendingGar=null;
+/* Geteilter Parkhaus-Link (#p=lat,lng): nächstes Parkhaus im Umkreis von 80 m öffnen */
+function openSharedGarage(lat,lng){
+  if(!garMarkers.length){pendingGar=[lat,lng];return}
+  let bi=-1,bd=Infinity;garages.forEach((g,i)=>{const d=dist([lat,lng],g.ll);if(d<bd){bd=d;bi=i}});
+  if(bi<0||bd>80){showPlace(lat,lng,'Shared car park');return}
+  map.setView(garages[bi].ll,17,{animate:false});
+  setTimeout(()=>garMarkers[bi].fire('click'),150);
 }
 
 /* ---------- Laden ---------- */
@@ -1012,6 +1023,7 @@ async function init(){
     ldFinish();
     initCityHint();
     {const fm=location.hash.match(/^#f=(-?[\d.]+),(-?[\d.]+)$/);if(fm){history.replaceState(null,'',location.pathname);openSharedField(+fm[1],+fm[2])}}
+    {const pm=location.hash.match(/^#p=(-?[\d.]+),(-?[\d.]+)$/);if(pm){history.replaceState(null,'',location.pathname);if(G)openSharedGarage(+pm[1],+pm[2]);else showPlace(+pm[1],+pm[2],'Shared car park')}}
     if(m){history.replaceState(null,'',location.pathname);showPlace(+m[1],+m[2],m[3]||'Gesuchter Ort')}
   }catch(e){console.error(e);setStatus(`The data for ${C.name} could not be loaded. Please reload the page.`,true);ldFail($('statusText').textContent)}
 }

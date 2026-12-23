@@ -28,6 +28,8 @@ APP = [
     ("`Klicken, um „${esc(l.name)}“ einzublenden`", "`Cliquer pour afficher « ${esc(l.name)} »`", "`Click to show “${esc(l.name)}”`", "`Clicca per mostrare «${esc(l.name)}»`"),
     # Parkfeld teilen
     ('aria-label="Parkfeld teilen" title="Parkfeld teilen"', 'aria-label="Partager la place" title="Partager la place"', 'aria-label="Share parking space" title="Share parking space"', 'aria-label="Condividi il posteggio" title="Condividi il posteggio"'),
+    ('aria-label="Parkhaus teilen" title="Parkhaus teilen"', 'aria-label="Partager le parking" title="Partager le parking"', 'aria-label="Share car park" title="Share car park"', 'aria-label="Condividi l’autosilo" title="Condividi l’autosilo"'),
+    ("'Geteiltes Parkhaus'", "'Parking partagé'", "'Shared car park'", "'Autosilo condiviso'"),
     ("'Link kopiert'", "'Lien copié'", "'Link copied'", "'Link copiato'"),
     ("'Geteiltes Parkfeld'", "'Place partagée'", "'Shared parking space'", "'Posteggio condiviso'"),
     # Übergang zwischen Städten
