@@ -54,7 +54,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 #map{position:absolute;top:0;left:0;width:100%;height:100vh;height:100dvh;background:#2a3328}
 .leaflet-container{font:inherit}
 .leaflet-popup-content{font:15px/1.45 "Barlow",system-ui,sans-serif;margin:12px 14px}
-.pop{min-width:250px;max-width:300px;--pc:var(--ink-blue);--pt:#e6f0ff;--pd:#0c447c}
+.pop{width:min(292px,calc(100vw - 72px));--pc:var(--ink-blue);--pt:#e6f0ff;--pd:#0c447c}
 .pop.k-paid{--pc:#c2610f;--pt:#fdf0e3;--pd:#7a3f08}
 .pop.k-weiss{--pc:#4f5d6d;--pt:#eef1f4;--pd:#2c3742}
 .pop.k-kurz{--pc:#6243b8;--pt:#f0ecfb;--pd:#3c2a7a}
@@ -96,7 +96,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .zlbl{background:none;border:0}
 .zlbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a49d8;font:700 14px/1.3 "Barlow Semi Condensed",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .hidezl .zlbl{display:none}
-.pop .pbtn{display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--pc,var(--ink-blue));color:#fff!important;font-weight:600;text-decoration:none}
+.pop .pbtn{white-space:nowrap;display:flex;width:100%;justify-content:center;gap:8px;align-items:center;height:46px;font-size:16px;padding:0 14px;border-radius:999px;background:var(--pc,var(--ink-blue));color:#fff!important;font-weight:600;text-decoration:none}
 </style>
 <main id="map" aria-label="Carte des zones bleues à Genève"></main>
 <div class="loader" id="loader" aria-hidden="true">
