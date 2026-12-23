@@ -81,7 +81,7 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop .pbtns{margin-top:12px;display:grid;grid-template-columns:1fr 46px;gap:8px}
 .pop .pbtns>*{grid-column:1/-1}
 .pop .pbtns>.pbtn:first-child{grid-column:1}
-.pop .pbtns>.pshare{grid-column:2;width:46px;height:46px;padding:0;position:relative}
+.pop .pbtns>.pshare{grid-column:2;width:46px;height:46px;padding:0;position:relative;border:0;appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit}
 .pop .pshare.done::after{content:attr(data-msg);position:absolute;bottom:calc(100% + 6px);right:0;background:rgba(23,32,43,.92);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pop .pfb{margin:10px 0 0;font-size:13px;text-align:center}
 .pop .pfb a{color:var(--mute)}
@@ -1152,9 +1152,15 @@ function showPlace(lat,lng,label){
   else oc.hidden=true;
   $('place').textContent=label;
   $('zoneinfo').innerHTML=z?`Macaron-Zone <span class="badge">${esc(z.name)}</span>${z.sunday?' gilt auch sonntags':''}`:'Keine Macaron-Zone an diesem Punkt.';
-  const near=blue.map(b=>({b,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
+  const nb=blue.map(b=>({c:b.c,f:b.f,d:dist([lat,lng],b.c)})).sort((x,y)=>x.d-y.d).slice(0,5);
+  /* Parkhäuser und P+Rail dazunehmen, wenn sie näher liegen als das dritte blaue Feld */
+  const gMax=nb.length?nb[Math.min(2,nb.length-1)].d:Infinity;
+  const ng=garages.map((g,gi)=>({c:g.ll,g,gi,d:dist([lat,lng],g.ll)})).filter(x=>x.d<gMax).sort((x,y)=>x.d-y.d).slice(0,3);
+  const near=[...nb,...ng].sort((x,y)=>x.d-y.d).slice(0,5);
   $('nearLbl').style.display=near.length?'':'none';
-  $('near').innerHTML=near.map((n,i)=>{const k=n.b.f.properties.n;return `<li data-i="${i}"><button type="button" class="pick" data-i="${i}" aria-pressed="false"><span class="nb"><span class="num" aria-hidden="true">${i+1}</span><span><b>${k===1?'1 blaues Feld':(k||'?')+' blaue Felder'}</b><span class="s">${n.b.f.properties.ungenau?'Lage ungefähr':'Lage genau'}</span></span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button><button type="button" class="go" data-go="${i}">Details und Route zu diesem Feld</button></li>`}).join('');
+  $('nearLbl').textContent=near.some(n=>n.g)?'Nächste Parkmöglichkeiten':'Nächste blaue Felder';
+  if(oc.hidden&&nb.length&&nb[0].d>2500){oc.hidden=false;oc.innerHTML='Rund um diesen Ort gibt es keine Daten zu blauen Feldern.'}
+  $('near').innerHTML=near.map((n,i)=>{const k=n.f&&n.f.properties.n;const t=n.g?`<b>${esc(n.g.n)}</b><span class="s">${esc(n.g.kind||(n.g.rail?'P+Rail':'Parkhaus'))}</span>`:`<b>${k===1?'1 blaues Feld':(k||'?')+' blaue Felder'}</b><span class="s">${n.f.properties.ungenau?'Lage ungefähr':'Lage genau'}</span>`;return `<li data-i="${i}"><button type="button" class="pick" data-i="${i}" aria-pressed="false"><span class="nb"><span class="num" aria-hidden="true">${i+1}</span><span>${t}</span></span><span class="d">${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</span></button><button type="button" class="go" data-go="${i}">${n.g?'Details zu diesem Parkhaus':'Details und Route zu diesem Feld'}</button></li>`}).join('');
   nearState={near,lat,lng,sel:-1};
   /* Andere Möglichkeiten im Umkreis von 300 m, die gerade ausgeblendet sind */
   const more=[],mk=[];
@@ -1162,15 +1168,15 @@ function showPlace(lat,lng,label){
   if(garages.length&&!garOn){const n=garages.filter(g=>dist([lat,lng],g.ll)<400).length;if(n){more.push(`${garages.some(g=>g.rail)?'Parkhäuser und P+Rail':'Parkhäuser'} (${n})`);mk.push('park')}}
   $('nearMore').hidden=!more.length;$('nearMoreTxt').innerHTML=more.join(' · ');
   $('nearMoreBtn').onclick=()=>{mk.forEach(enableLayer);$('nearMore').hidden=true};
-  nearMk=L.layerGroup(near.map((n,i)=>L.marker(n.b.c,{keyboard:false,zIndexOffset:500-i,icon:L.divIcon({className:'nmk',html:`<span>${i+1}</span>`,iconSize:null})}).on('click',e=>{L.DomEvent.stopPropagation(e);if(openCard!=='search')show('search');pickNear(i)}))).addTo(map);
+  nearMk=L.layerGroup(near.map((n,i)=>L.marker(n.c,{keyboard:false,zIndexOffset:500-i,icon:L.divIcon({className:'nmk',html:`<span>${i+1}</span>`,iconSize:null})}).on('click',e=>{L.DomEvent.stopPropagation(e);if(openCard!=='search')show('search');pickNear(i)}))).addTo(map);
   $('near').onclick=e=>{
     const g=e.target.closest('[data-go]');
-    if(g){const n=near[+g.dataset.go];show(null);map.setView(n.b.c,Math.max(map.getZoom(),18));openFieldPopup(n.b.f.properties,L.latLng(n.b.c));return}
+    if(g){const n=near[+g.dataset.go];show(null);if(n.g){map.setView(n.c,Math.max(map.getZoom(),17));setTimeout(()=>garMarkers[n.gi]&&garMarkers[n.gi].fire('click'),150);return}map.setView(n.c,Math.max(map.getZoom(),18));openFieldPopup(n.f.properties,L.latLng(n.c));return}
     const b=e.target.closest('.pick');if(b)pickNear(+b.dataset.i);
   };
   show('search');
   /* Übersicht: Suchpunkt und alle vorgeschlagenen Felder im freien Kartenbereich */
-  fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.b.c)]),17);
+  fitFree(L.latLngBounds([[lat,lng],...near.map(n=>n.c)]),17);
 }
 /* ---------- Einzelnes Parkfeld teilen (#f=lat,lng) ---------- */
 document.addEventListener('click',async e=>{ /* Capture: Leaflet stoppt Klicks im Popup */
@@ -1231,12 +1237,12 @@ function pickNear(i){
   nearMk.getLayers().forEach((m,j)=>{const el=m.getElement();if(el)el.classList.toggle('sel',j===i);m.setZIndexOffset(j===i?1000:500-j)});
   if(nearHi)map.removeLayer(nearHi);
   nearHi=L.layerGroup([
-    L.polyline([[nearState.lat,nearState.lng],n.b.c],{renderer,interactive:false,color:'#17202b',weight:2.5,opacity:.85,dashArray:'2 7',lineCap:'round'}),
-    L.geoJSON(n.b.f,{renderer,interactive:false,style:{color:'#fff',weight:12,opacity:1,fill:true,fillColor:'#fff',fillOpacity:.6},pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,interactive:false,radius:10,stroke:false,fill:true,fillColor:'#fff',fillOpacity:1})}),
-    L.geoJSON(n.b.f,{renderer,interactive:false,style:{color:'#0068e0',weight:4,opacity:1,fillColor:'#0068e0',fillOpacity:.9},pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,interactive:false,radius:4,stroke:false,fill:true,fillColor:'#0068e0',fillOpacity:1})})
+    L.polyline([[nearState.lat,nearState.lng],n.c],{renderer,interactive:false,color:'#17202b',weight:2.5,opacity:.85,dashArray:'2 7',lineCap:'round'}),
+    L.geoJSON(n.f||{type:'Point',coordinates:[n.c[1],n.c[0]]},{renderer,interactive:false,style:{color:'#fff',weight:12,opacity:1,fill:true,fillColor:'#fff',fillOpacity:.6},pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,interactive:false,radius:10,stroke:false,fill:true,fillColor:'#fff',fillOpacity:1})}),
+    L.geoJSON(n.f||{type:'Point',coordinates:[n.c[1],n.c[0]]},{renderer,interactive:false,style:{color:'#0068e0',weight:4,opacity:1,fillColor:'#0068e0',fillOpacity:.9},pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer,interactive:false,radius:4,stroke:false,fill:true,fillColor:'#0068e0',fillOpacity:1})})
   ]).addTo(map);
   const li=document.querySelector(`#near li[data-i="${i}"]`);if(li)li.scrollIntoView({block:'nearest',behavior:smooth()});
-  let bb=L.latLngBounds([[nearState.lat,nearState.lng],n.b.c]);try{bb=bb.extend(L.geoJSON(n.b.f).getBounds())}catch(e){}
+  let bb=L.latLngBounds([[nearState.lat,nearState.lng],n.c]);if(n.f)try{bb=bb.extend(L.geoJSON(n.f).getBounds())}catch(e){}
   fitFree(bb,18);
 }
 /* Ausschnitt so wählen, dass er im freien Teil der Karte liegt (neben, unter oder über der offenen Karte) */

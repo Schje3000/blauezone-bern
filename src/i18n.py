@@ -21,7 +21,10 @@ CITYNAME = {
 # (deutsch, französisch, englisch, italienisch)
 APP = [
     # Vorschau nächste Felder
-    (">Details und Route zu diesem Feld</button>", ">Détails et itinéraire vers cette place</button>", ">Details and route to this space</button>", ">Dettagli e percorso per questo posteggio</button>"),
+    ("'Details und Route zu diesem Feld'", "'Détails et itinéraire vers cette place'", "'Details and route to this space'", "'Dettagli e percorso per questo posteggio'"),
+    ("'Details zu diesem Parkhaus'", "'Détails de ce parking'", "'Details of this car park'", "'Dettagli di questo autosilo'"),
+    ("'Nächste Parkmöglichkeiten'", "'Possibilités de stationnement les plus proches'", "'Nearest parking options'", "'Possibilità di parcheggio più vicine'"),
+    ("'Rund um diesen Ort gibt es keine Daten zu blauen Feldern.'", "'Il n’y a pas de données sur les places bleues autour de ce lieu.'", "'There is no blue zone data around this place.'", "'Intorno a questo luogo non ci sono dati sui posteggi blu.'"),
     # Hinweis auf weitere Ebenen in der Suche
     ("<b>In der Nähe auch:</b>", "<b>À proximité aussi :</b>", "<b>Also nearby:</b>", "<b>Nelle vicinanze anche:</b>"),
     (">Einblenden</button>", ">Afficher</button>", ">Show</button>", ">Mostra</button>"),
