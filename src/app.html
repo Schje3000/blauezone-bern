@@ -733,7 +733,7 @@ function ruleOf(p,z){
   const k=p.k,r=p.regel||'';
   if(k==='paid'){
     if(p.gebuehr){const t=tariff(p.gebuehr);const lim=(r.match(/Max\. Parkdauer ([^/]+?)(?: \d+ bis \d+| u\.|$)/)||[])[1];return{head:t.head,sub:[t.sub,lim?'höchstens '+lim.trim():''].filter(Boolean).join(' · ')}}
-    return{head:'Tarif an der Parkuhr',sub:[p.maxdauer?'Höchstens '+hrs(p.maxdauer):'',p.numm?'Parkfeld nummeriert: Feldnummer am Automaten eingeben.':''].filter(Boolean).join(' · ')};
+    return{head:C.tariff?'CHF '+C.tariff+' pro Stunde':'Tarif an der Parkuhr',sub:[C.tariff?'Stadttarif, massgebend ist die Parkuhr':'',p.maxdauer?'Höchstens '+hrs(p.maxdauer):'',p.numm?'Parkfeld nummeriert: Feldnummer am Automaten eingeben.':''].filter(Boolean).join(' · ')};
   }
   if(k==='blau'){
     const m=r.match(/(\d+)\s*Min/);

@@ -178,6 +178,8 @@ APP = [
     ("' · rund um die Uhr'", "' · 24 h sur 24'", "' · around the clock'", "' · 24 ore su 24'"),
     ("'täglich'", "'tous les jours'", "'daily'", "'tutti i giorni'"),
     ("'höchstens '", "'au maximum '", "'at most '", "'al massimo '"),
+    ("' pro Stunde'", "' par heure'", "' per hour'", "' all’ora'"),
+    ("'Stadttarif, massgebend ist die Parkuhr'", "'Tarif de la ville, l’horodateur fait foi'", "'City rate, the parking meter is binding'", "'Tariffa comunale, fa fede il parchimetro'"),
     ("'Tarif an der Parkuhr'", "'Tarif à l’horodateur'", "'Rate at the parking meter'", "'Tariffa al parchimetro'"),
     ("'Höchstens '", "'Au maximum '", "'At most '", "'Al massimo '"),
     ("'Parkfeld nummeriert: Feldnummer am Automaten eingeben.'", "'Place numérotée : saisir le numéro à l’automate.'", "'Numbered space: enter the space number at the machine.'", "'Posteggio numerato: inserisci il numero al parchimetro.'"),

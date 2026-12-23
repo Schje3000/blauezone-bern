@@ -172,6 +172,8 @@ PAY = {
     "geneve": {"apps": [TWINT, ["PayByPhone", ""], EPARK, ["Prestopark", ""], ["Allpark", ""], ["TCS Park & Pay", "https://www.tcs.ch/fr/tools/app-tcs/park-and-pay/"]], "url": "https://gepark.ch/"},
     "lausanne": {"apps": [TWINT, ["PayByPhone", ""], ["Presto Park", ""], ["allPark", ""], ["TCS Park & Pay", "https://www.tcs.ch/fr/tools/app-tcs/park-and-pay/"]], "url": "https://www.lausanne.ch/applications/actualites/?actu_id=69830"},
 }
+# Einheitstarif gebührenpflichtige Felder (Stadt Bern, Volksabstimmung 18.6.2023)
+CITY_CONF["bern"]["tariff"] = "3.30"
 for _k, _v in PAY.items():
     CITY_CONF[_k]["pay"] = _v
 
@@ -436,7 +438,7 @@ def common_rep(t, key, lang):
 
 def city_page(key, lang):
     c = conf_l(key, lang)
-    conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night", "liveTxt", "pay")}
+    conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night", "liveTxt", "pay", "tariff")}
     layers = []
     for l in c["layers"]:
         d = {k: l[k] for k in ("key", "name", "color", "on")}
