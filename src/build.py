@@ -160,7 +160,7 @@ CITY_CONF["lausanne"] = {
 
 
 # Bezahlen per App an Parkuhren, Stand Dezember 2026 (Quellen: Städte, Medienmitteilungen)
-TWINT = ["TWINT", "https://www.twint.ch/"]
+TWINT = ["TWINT", ""]  # eigene App jeder Bank, darum ohne Link
 PPAY = ["Parkingpay", "https://parkingpay.ch/"]
 EPARK = ["EasyPark", "https://easyparkswitzerland.ch/"]
 PAY = {
