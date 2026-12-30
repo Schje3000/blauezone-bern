@@ -6,7 +6,7 @@ Extern (mit --extern): jede Adresse auf anderen Websites muss erreichbar sein.
 
 Ergebnis als Markdown in $GITHUB_STEP_SUMMARY (falls gesetzt) und auf stdout.
 Exit-Code 1, wenn ein Link kaputt ist. Seiten, die automatische Abrufe
-sperren (403, 429), gelten als «nicht prüfbar» und lassen den Lauf nicht scheitern.
+sperren (403, 429) oder vom Prüfserver aus nicht antworten, gelten als «nicht prüfbar» und lassen den Lauf nicht scheitern.
 """
 import argparse, collections, concurrent.futures as cf, glob, html, os, re, ssl, sys, time
 import urllib.error, urllib.parse, urllib.request
@@ -123,16 +123,19 @@ def main():
         with cf.ThreadPoolExecutor(8) as ex:
             for u, r in zip(external, ex.map(fetch, external)):
                 res[u] = r
-        bad = {u: r for u, r in res.items() if r[0] in (0, 404, 410) or r[0] >= 500}
-        blocked = {u: r for u, r in res.items() if r[0] in (401, 403, 405, 429)}
-        moved = {u: r for u, r in res.items() if 200 <= r[0] < 400 and r[1].rstrip("/") != u.rstrip("/")}
+        # Kaputt nur bei eindeutiger Antwort des Servers. Zeitüberschreitung und DNS-Fehler
+        # sind von GitHub aus häufig (Schweizer Behördenserver sperren ausländische Rechenzentren).
+        bad = {u: r for u, r in res.items() if r[0] in (404, 410) or r[0] >= 500}
+        blocked = {u: r for u, r in res.items() if r[0] in (0, 401, 403, 405, 429)}
+        moved = {u: r for u, r in res.items() if 200 <= r[0] < 400 and r[1].rstrip("/") != u.rstrip("/")
+                 and urllib.parse.urlsplit(u).hostname != "apps.apple.com"}
         out.append(f"**Externe Links:** {len(res)} geprüft, {len(bad)} kaputt, {len(blocked)} nicht prüfbar, {len(moved)} umgeleitet")
         for u, (st, fin, err) in sorted(bad.items()):
             broken += 1
             out.append(f"- ❌ {u} → {st or err} (auf {len(external[u])} Seite(n), z. B. {sorted(external[u])[0]})")
         if blocked:
-            out += ["", "<details><summary>Nicht prüfbar (Website sperrt automatische Abrufe)</summary>", ""]
-            out += [f"- {u} → {st}" for u, (st, _, _) in sorted(blocked.items())]
+            out += ["", "<details><summary>Nicht prüfbar (Website sperrt automatische Abrufe oder ist vom Prüfserver aus nicht erreichbar)</summary>", ""]
+            out += [f"- {u} → {st or err}" for u, (st, _, err) in sorted(blocked.items())]
             out += ["", "</details>"]
         if moved:
             out += ["", "<details><summary>Umgeleitet (funktioniert, Adresse evtl. aktualisieren)</summary>", ""]
