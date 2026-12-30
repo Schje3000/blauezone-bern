@@ -873,7 +873,27 @@ async function addressAt(lat,lng){
   }catch(e){out=null}
   addrCache[k]=out;return out;
 }
-const popOpts=()=>({autoPanPaddingTopLeft:L.point(16,Math.max(isMobile()?180:110,Math.round($('top').getBoundingClientRect().bottom)+14)),autoPanPaddingBottomRight:L.point(16,isMobile()?150:90)});
+const popOpts=()=>({autoPan:false}); /* Verschieben übernimmt fitPopup */
+/* Freier Kartenbereich zwischen Kopfzeile und den Knöpfen unten */
+function freeArea(){
+  const mr=map.getContainer().getBoundingClientRect(),mid=mr.top+mr.height/2;
+  let top=mr.top+8,bot=mr.bottom-8;
+  ['top','cityHint'].forEach(id=>{const el=$(id);if(!el||el.hidden)return;const r=el.getBoundingClientRect();if(r.height&&r.top<mid)top=Math.max(top,r.bottom+10)});
+  ['setBtn','kafiBtn','infoBtn'].forEach(id=>{const el=$(id);if(!el||el.hidden)return;const r=el.getBoundingClientRect();if(r.height&&r.top>mid)bot=Math.min(bot,r.top-10)});
+  return{top,bot,left:mr.left+8,right:mr.right-8};
+}
+/* Popup ganz sichtbar machen: notfalls kürzen (scrollbar) und die Karte so weit verschieben, dass es passt */
+function fitPopup(pop){
+  const el=pop&&pop.getElement();if(!el||!map.hasLayer(pop))return;
+  const a=freeArea(),box=el.querySelector('.leaflet-popup-content');if(!box)return;
+  const extra=el.getBoundingClientRect().height-box.getBoundingClientRect().height;
+  box.style.maxHeight=Math.max(140,a.bot-a.top-extra)+'px';box.style.overflowY='auto';
+  const r=el.getBoundingClientRect();let dx=0,dy=0;
+  if(r.top<a.top)dy=r.top-a.top;else if(r.bottom>a.bot)dy=Math.min(r.bottom-a.bot,r.top-a.top);
+  if(r.left<a.left)dx=r.left-a.left;else if(r.right>a.right)dx=r.right-a.right;
+  if(Math.abs(dx)>1||Math.abs(dy)>1)map.panBy([dx,dy],{animate:!matchMedia('(prefers-reduced-motion:reduce)').matches,duration:.25});
+}
+map.on('popupopen',e=>{const p=e.popup;requestAnimationFrame(()=>fitPopup(p));if(!p._bzFit){p._bzFit=1;p.on('contentupdate',()=>requestAnimationFrame(()=>fitPopup(p)))}});
 const ZP=C.zonePages||{};const zoneUrl=n=>ZP[n]?`${LP}/${C.key}/${ZP[n]}/`:'';
 function zonePopupHtml(z){
   const sub=z.typ||('City of '+C.name);
