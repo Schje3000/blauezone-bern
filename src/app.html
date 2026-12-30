@@ -380,7 +380,8 @@ body.popopen #status,body.popopen #cityHint{visibility:hidden}
 .bases button[aria-pressed="true"] img{outline:3px solid var(--ink-blue);outline-offset:1px}
 .bases button[aria-pressed="true"]{font-weight:600}
 .layers label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:15px;cursor:pointer}
-.layers .lt{display:flex;flex-direction:column;line-height:1.25;padding:4px 0}
+.layers .lt{display:flex;flex-direction:column;line-height:1.25;padding:4px 0;flex:1;min-width:0}
+.layers label>input,.layers .sw,.layers .live,.layers .cnt{flex:none}
 .layers .lt small{font-size:12.5px;color:var(--mute)}
 .layers input{width:20px;height:20px;accent-color:var(--ink-blue)}
 .sw{width:22px;height:12px;border-radius:3px;flex:none}
