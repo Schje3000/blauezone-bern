@@ -1,0 +1,30 @@
+name: Linkprüfung
+
+on:
+  # Nach jedem Push: nur interne Links (schnell, keine Fehlalarme durch fremde Server)
+  push:
+    branches: [main]
+  # Jeden Montag nach dem Datenabgleich: alle Links inkl. externer Websites
+  schedule:
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Links prüfen
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 scripts/check_links.py
+          else
+            python3 scripts/check_links.py --extern
+          fi
