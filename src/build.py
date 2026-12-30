@@ -178,9 +178,20 @@ for _k, _v in PAY.items():
     CITY_CONF[_k]["pay"] = _v
 
 
+# Kurzerklärung je Ebene in der Liste «Weitere Parkmöglichkeiten» (Text in app.html, Schlüssel sprachneutral)
+LDESC = {
+    "Blaue Zone": "blau", "Erweiterte Blaue Zone": "blau",
+    "Weiss mit Anwohnerkarte": "anw", "Weiss mit Parkscheibe": "scheibe",
+    "Weisse Zone": "tafel", "Weiss markiert": "tafel",
+    "Weiss Kurzzeit": "kurz", "Gratis mit anderer Höchstdauer": "kurz",
+    "Gratis ohne Zeitlimit": "frei",
+    "Gebührenpflichtig": "paid", "Weiss mit Parkuhr": "paid",
+    "P+R und Langzeitparkplätze": "lang",
+}
+
 INFO = {
     "bern": {
-        "felder": "rund 11 100", "zonen": "31", "zonen_txt": "Parkkartenzonen",
+        "felder": "rund 11’000", "zonen": "31", "zonen_txt": "Parkkartenzonen",
         "zones": ["3000", "3003", "3004", "3004/1", "3004/2", "3004/3", "3005", "3006", "3006/1", "3006/2", "3006/3", "3006/4", "3006/5", "3006/6", "3007/1", "3007/2", "3007/3", "3007/4", "3008/1", "3008/2", "3008/3", "3011", "3012", "3013", "3014", "3014/1", "3018", "3018/11", "3027", "3027/2", "3027/3"],
         "zone_intro": "Die Berner Parkkartenzonen sind nach Postleitzahl benannt. In den Geodaten der Stadt gibt es diese Zonen:",
         "sunday": "In den Daten der Stadt Bern tragen einzelne Parkkartenzonen den Vermerk „auch sonntags“. Die Karte zeigt ihn im Popup an. Was genau gilt, steht auf der Zusatztafel vor Ort.",
@@ -188,7 +199,7 @@ INFO = {
         "laenger": "Mit einer Parkkarte der Stadt Bern, die für deine Zone gilt, zum Beispiel als Anwohnerin oder Anwohner oder mit einer Parkkarte für Besucherinnen und Besucher. Ohne Karte bleiben weiss markierte, gebührenpflichtige Felder oder ein Parkhaus.",
     },
     "luzern": {
-        "felder": "rund 1 600", "zonen": "15", "zonen_txt": "Parkkartenzonen (A bis U und Z)",
+        "felder": "rund 1’600", "zonen": "15", "zonen_txt": "Parkkartenzonen (A bis U und Z)",
         "zones": ["A", "B", "C", "D", "E", "F", "H", "K", "M", "N", "R", "S", "T", "U", "Z"],
         "zone_intro": "Die Stadt Luzern teilt den Parkraum in Zonen mit Buchstaben ein. In den Geodaten der Stadt gibt es diese Zonen:",
         "sunday": "",
@@ -198,7 +209,7 @@ INFO = {
 }
 
 INFO["stgallen"] = {
-    "felder": "rund 6 300", "zonen": "1×", "zonen_txt": "pro Woche über Nacht ohne Bewilligung",
+    "felder": "rund 6’300", "zonen": "1×", "zonen_txt": "pro Woche über Nacht ohne Bewilligung",
     "zones": [], "zone_intro": "", "sunday": "Laut Stadt St.Gallen brauchst du in der Erweiterten Blauen Zone an Sonn- und Feiertagen von 8 bis 19 Uhr keine Bewilligung.",
     "stand_txt": "Juli 2023", "live_txt": "aus den offenen Daten der Stadt (Stand Juli 2023)",
     "night": "Tagsüber gilt die normale Regel: werktags von 8 bis 19 Uhr eine Stunde mit Parkscheibe. Über Nacht, von 19 bis 8 Uhr, darfst du in der Erweiterten Blauen Zone laut Stadt St.Gallen nur einmal pro Kalenderwoche ohne Bewilligung parkieren. Wer öfter über Nacht parkiert, braucht eine Nachtparkbewilligung.",
@@ -208,7 +219,7 @@ INFO["stgallen"] = {
 }
 
 INFO["zuerich"] = {
-    "felder": "rund 32 000", "zonen": "PLZ", "zonen_txt": "Anwohnerparkkarte gilt im eigenen Postleitzahlkreis",
+    "felder": "rund 32’000", "zonen": "PLZ", "zonen_txt": "Anwohnerparkkarte gilt im eigenen Postleitzahlkreis",
     "zones": [], "zone_intro": "", "sunday": "",
     "live_txt": "live aus den Geodaten der Stadt",
     "extra": '<h2>Anwohnerparkkarten in Zürich</h2>\n<p>Mit einer Anwohnerparkkarte der Stadt Zürich darfst du in der blauen Zone deines Postleitzahlkreises unbeschränkt parkieren. Eine Karte gibt keinen Anspruch auf einen Parkplatz. Ab Januar 2027 gelten neue Preise und Regeln. Bedingungen und Preise legt die Stadt fest:</p>\n<ul><li><a href="https://www.stadt-zuerich.ch/de/mobilitaet/parkieren/parkbewilligungen/anwohnerparkkarte.html" target="_blank" rel="noopener">Anwohnerparkkarte, Stadt Zürich</a></li></ul>\n<p>Die Karte zeigt einzeln markierte Felder als Punkt und lange blaue Parkstreifen als Linie, weil die Stadt sie so erfasst. Massgebend ist die Signalisation vor Ort.</p>',
@@ -217,7 +228,7 @@ INFO["zuerich"] = {
 }
 
 INFO["biel"] = {
-    "felder": "rund 4 300", "zonen": "Mo bis Sa", "zonen_txt": "8 bis 19 Uhr gilt die blaue Zone",
+    "felder": "rund 4’300", "zonen": "Mo bis Sa", "zonen_txt": "8 bis 19 Uhr gilt die blaue Zone",
     "zones": [], "zone_intro": "", "sunday": "",
     "live_txt": "aus den Geodaten der Stadt, monatlich aktualisiert",
     "extra": '<h2>Sektorkarten in Biel/Bienne</h2>\n<p>Die blaue Zone in Biel/Bienne gilt laut Parkierungsverordnung der Stadt von Montag bis Samstag, 8 bis 19 Uhr. Wer im Quartier wohnt, kann mit der Sektorkarte der Stadt länger parkieren. Bedingungen und Preise legt die Stadt fest.</p>\n<p>Die Karte übernimmt die Daten der Stadt einmal pro Monat. Neuere Änderungen fehlen bis zur nächsten Aktualisierung. Massgebend ist die Signalisation vor Ort.</p>',
@@ -227,7 +238,7 @@ INFO["biel"] = {
 
 
 INFO["geneve"] = {
-    "felder": "rund 27 000", "zonen": "53", "zonen_txt": "Macaron-Zonen",
+    "felder": "rund 27’000", "zonen": "53", "zonen_txt": "Macaron-Zonen",
     "zones": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "2", "5", "8", "12", "13", "14", "16", "17", "18A", "18B", "19", "22B", "23A", "25", "26", "28A", "28B", "30A", "30B", "30C", "31A", "33A", "34", "36", "40A", "40B", "40C", "40D", "41", "43A", "43B", "43C", "44A", "44B", "44C", "45"],
     "zone_intro": "In der Stadt Genf tragen die Macaron-Zonen Buchstaben von A bis Q, in den Gemeinden Zahlen, zum Beispiel 8 für Carouge. In den Geodaten des Kantons gibt es diese Zonen:",
     "sunday": "",
@@ -238,7 +249,7 @@ INFO["geneve"] = {
 }
 
 INFO["lausanne"] = {
-    "felder": "rund 5 600", "zonen": "16", "zonen_txt": "Macaron-Zonen",
+    "felder": "rund 5’600", "zonen": "16", "zonen_txt": "Macaron-Zonen",
     "zones": ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "Nord", "Sud"],
     "zone_intro": "Die Stadt Lausanne teilt ihr Gebiet in Macaron-Zonen mit Buchstaben von A bis O ein, dazu kommen die Randzonen Nord und Sud. In den Daten der Stadt gibt es diese Zonen:",
     "sunday": "",
@@ -440,8 +451,9 @@ def city_page(key, lang):
     c = conf_l(key, lang)
     conf = {k: c.get(k) for k in ("key", "name", "qname", "center", "zoom", "source", "src", "zones", "order", "stand", "blueSub", "night", "liveTxt", "pay", "tariff")}
     layers = []
-    for l in c["layers"]:
+    for l, lde in zip(c["layers"], CITY_CONF[key]["layers"]):
         d = {k: l[k] for k in ("key", "name", "color", "on")}
+        d["d"] = LDESC.get(lde["name"], "")
         d["where"] = l.get("where", "1=1")
         if "filter" in l:
             d["filter"] = l["filter"]

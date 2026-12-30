@@ -384,6 +384,8 @@ body.popopen #status,body.popopen #cityHint{visibility:hidden}
 .bases button[aria-pressed="true"] img{outline:3px solid var(--ink-blue);outline-offset:1px}
 .bases button[aria-pressed="true"]{font-weight:600}
 .layers label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:15px;cursor:pointer}
+.layers .lt{display:flex;flex-direction:column;line-height:1.25;padding:4px 0}
+.layers .lt small{font-size:12.5px;color:var(--mute)}
 .layers input{width:20px;height:20px;accent-color:var(--ink-blue)}
 .sw{width:22px;height:12px;border-radius:3px;flex:none}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
@@ -534,9 +536,9 @@ body.popopen #status,body.popopen #cityHint{visibility:hidden}
 <div class="in">
 <button class="sheethead" id="sheetHead" type="button"><span class="bar" aria-hidden="true"></span><span class="lbl"><span id="shTxt">Back to the map</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
 <h1 id="infoH1"><span class="eyebrow">Blue zone Lucerne</span> Map of all blue parking spaces</h1>
-<p class="lead2">The map above shows all blue parking spaces in Lucerne, live from the city’s geodata. Tap a space for the address, permit zone and route. With “How long can I park?” you work out until when your parking disc is valid.</p>
+<p class="lead2">The map above shows all blue parking spaces in Lucerne, live from the city’s geodata. Select a space for the address, permit zone and route. With “How long can I park?” you work out until when your parking disc is valid.</p>
 <div class="stats">
-<div><b>around 1,600</b><span>blue parking spaces</span></div>
+<div><b>around 1’600</b><span>blue parking spaces</span></div>
 <div><b>15</b><span>permit zones (A to U and Z)</span></div>
 <div><b>1 hour</b><span>with parking disc, working days</span></div>
 </div>
@@ -686,7 +688,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('de-CH');
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 if(isMobile())$('q').placeholder='Address';
-const C={"key": "luzern", "name": "Lucerne", "qname": "Luzern", "center": [47.0502, 8.3093], "zoom": 15, "source": "City of Lucerne geodata", "src": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentlicher_parkplatz/MapServer/13", "fields": "OBJECTID,PP_TYP_TEXT,PP_ZAHL,BETRIEBSKONZEPT_TEXT,GEBUEHR_TEXT,BEMERKUNG", "oid": "OBJECTID"}, "zones": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/parkkartenzone/MapServer/14", "fields": "OBJECTID,NAME,PP_TYP_TEXT", "oid": "OBJECTID"}, "order": {"url": "https://www.stadtluzern.ch/dienstleistungeninformation/27083", "by": "City of Lucerne, parking permit"}, "stand": null, "blueSub": null, "night": null, "liveTxt": null, "pay": {"apps": [["TWINT", ""], ["Parkingpay", "https://parkingpay.ch/"], ["EasyPark", "https://easyparkswitzerland.ch/"]]}, "tariff": null, "layers": [{"key": "blau", "name": "Blue zone", "color": "#0a7cff", "on": true, "where": "PP_TYP_TEXT LIKE 'blau%'"}, {"key": "weiss", "name": "White with disc", "color": "#8a97a6", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkscheibe%'"}, {"key": "paid", "name": "White with parking meter", "color": "#e07a1f", "on": false, "where": "PP_TYP_TEXT LIKE 'weiss%Parkuhr%'"}], "garages": {"type": "luzern", "live": false, "url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentliches_parkhaus/MapServer/0"}, "zonePages": {"B": "zone-b", "C": "zone-c", "E": "zone-e", "F": "zone-f", "H": "zone-h", "K": "zone-k", "M": "zone-m", "N": "zone-n", "R": "zone-r", "S": "zone-s", "T": "zone-t", "U": "zone-u"}};
+const C={"key": "luzern", "name": "Lucerne", "qname": "Luzern", "center": [47.0502, 8.3093], "zoom": 15, "source": "City of Lucerne geodata", "src": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentlicher_parkplatz/MapServer/13", "fields": "OBJECTID,PP_TYP_TEXT,PP_ZAHL,BETRIEBSKONZEPT_TEXT,GEBUEHR_TEXT,BEMERKUNG", "oid": "OBJECTID"}, "zones": {"url": "https://map.stadtluzern.ch/server/rest/services/OGD/parkkartenzone/MapServer/14", "fields": "OBJECTID,NAME,PP_TYP_TEXT", "oid": "OBJECTID"}, "order": {"url": "https://www.stadtluzern.ch/dienstleistungeninformation/27083", "by": "City of Lucerne, parking permit"}, "stand": null, "blueSub": null, "night": null, "liveTxt": null, "pay": {"apps": [["TWINT", ""], ["Parkingpay", "https://parkingpay.ch/"], ["EasyPark", "https://easyparkswitzerland.ch/"]]}, "tariff": null, "layers": [{"key": "blau", "name": "Blue zone", "color": "#0a7cff", "on": true, "d": "blau", "where": "PP_TYP_TEXT LIKE 'blau%'"}, {"key": "weiss", "name": "White with disc", "color": "#8a97a6", "on": false, "d": "scheibe", "where": "PP_TYP_TEXT LIKE 'weiss%Parkscheibe%'"}, {"key": "paid", "name": "White with parking meter", "color": "#e07a1f", "on": false, "d": "paid", "where": "PP_TYP_TEXT LIKE 'weiss%Parkuhr%'"}], "garages": {"type": "luzern", "live": false, "url": "https://map.stadtluzern.ch/server/rest/services/OGD/oeffentliches_parkhaus/MapServer/0"}, "zonePages": {"B": "zone-b", "C": "zone-c", "E": "zone-e", "F": "zone-f", "H": "zone-h", "K": "zone-k", "M": "zone-m", "N": "zone-n", "R": "zone-r", "S": "zone-s", "T": "zone-t", "U": "zone-u"}};
 const CITIES=[{"key": "bern", "name": "Bern", "live": true, "short": "Live", "note": "Blue spaces and permit zones", "center": [46.948, 7.447], "r": 6.5}, {"key": "luzern", "name": "Lucerne", "live": true, "short": "Live", "note": "Blue spaces and permit zones", "center": [47.0502, 8.3093], "r": 4.5}, {"key": "zuerich", "name": "Zurich", "live": true, "short": "Live", "note": "Blue spaces and strips", "center": [47.3769, 8.5417], "r": 7.5}, {"key": "stgallen", "name": "St. Gallen", "live": true, "short": "Live", "note": "Extended blue zone", "badge": "Data 2023", "center": [47.4245, 9.3767], "r": 5}, {"key": "biel", "name": "Biel/Bienne", "live": true, "short": "Live", "note": "Blue spaces, updated monthly", "badge": "Monthly", "center": [47.1368, 7.2468], "r": 4}, {"key": "geneve", "name": "Geneva", "live": true, "short": "Live", "note": "Blue spaces and macaron zones", "center": [46.2017, 6.1466], "r": 9}, {"key": "lausanne", "name": "Lausanne", "live": true, "short": "Live", "note": "Blue spaces and macaron zones", "badge": "Weekly", "center": [46.5197, 6.6323], "r": 5.5}];
 const LP='/en';
 try{localStorage.setItem('bz-stadt',C.key)}catch(e){}
@@ -1028,6 +1030,8 @@ function ldProgress(txt){if(!ldDone)$('ldCount').textContent=txt}
 function ldFinish(){ldDone=true;$('loader').classList.add('done')}
 function ldFail(txt){ldDone=true;const l=$('loader');l.classList.add('err');$('ldTitle').textContent='Loading failed';$('ldSub').textContent=txt;$('ldCount').textContent='';$('ldRetry').hidden=false;l.setAttribute('aria-hidden','false')}
 $('ldRetry').onclick=()=>location.reload();
+/* Wächter: kommt 30 Sekunden lang kein neues Feld dazu, Fehlerzustand mit «Neu laden» zeigen */
+{let last=-1,since=Date.now();const wd=setInterval(()=>{if(ldDone){clearInterval(wd);return}if(loaded!==last){last=loaded;since=Date.now();return}if(Date.now()-since>30000){clearInterval(wd);const t=`The data for ${C.name} could not be loaded. Please reload the page.`;setStatus(t,true);ldFail(t)}},2000)}
 async function init(){
   try{
     const zp=C.zones?loadLayer(C.zones).catch(()=>[]):Promise.resolve([]);
@@ -1071,13 +1075,14 @@ async function init(){
 }
 const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):Math.round(m/1000).toLocaleString('de-CH');
 const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
+const LDESC={blau:'1 hour with a parking disc on working days, longer with a permit',anw:'With a resident permit, otherwise as signposted',scheibe:'With a parking disc, duration as signposted',tafel:'Rules as signposted',kurz:'Free, maximum stay as signposted',frei:'Free with no time limit',paid:'Pay at the meter or by app',lang:'For longer stays, rate as signposted',park:'Covered parking, operator’s rate',zonen:'Areas where your permit is valid'};
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
   const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
-  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live" title="Free spaces in real time">free spaces live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
-  const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Car parks and P+Rail':'Car parks',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
-  const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
-  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Permit zones',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zone':nz+' zones'}]:[])];
+  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}<span class="lt">${esc(i.name)}${i.desc?`<small>${esc(i.desc)}</small>`:''}</span>${i.live?'<span class="live" title="Free spaces in real time">free spaces live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
+  const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Car parks and P+Rail':'Car parks',p:1,desc:LDESC.park,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
+  const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,desc:LDESC[l.d],sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
+  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,desc:LDESC[l.d],sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Permit zones',desc:LDESC.zonen,sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 zone':nz+' zones'}]:[])];
   setTimeout(updSetBtn);
   $('layersMore').innerHTML=more.map(row).join('');
   $('layers').innerHTML=bl.map(row).join('');

@@ -380,6 +380,8 @@ body.popopen #status,body.popopen #cityHint{visibility:hidden}
 .bases button[aria-pressed="true"] img{outline:3px solid var(--ink-blue);outline-offset:1px}
 .bases button[aria-pressed="true"]{font-weight:600}
 .layers label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:15px;cursor:pointer}
+.layers .lt{display:flex;flex-direction:column;line-height:1.25;padding:4px 0}
+.layers .lt small{font-size:12.5px;color:var(--mute)}
 .layers input{width:20px;height:20px;accent-color:var(--ink-blue)}
 .sw{width:22px;height:12px;border-radius:3px;flex:none}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
@@ -933,6 +935,8 @@ function ldProgress(txt){if(!ldDone)$('ldCount').textContent=txt}
 function ldFinish(){ldDone=true;$('loader').classList.add('done')}
 function ldFail(txt){ldDone=true;const l=$('loader');l.classList.add('err');$('ldTitle').textContent='Laden fehlgeschlagen';$('ldSub').textContent=txt;$('ldCount').textContent='';$('ldRetry').hidden=false;l.setAttribute('aria-hidden','false')}
 $('ldRetry').onclick=()=>location.reload();
+/* Wächter: kommt 30 Sekunden lang kein neues Feld dazu, Fehlerzustand mit «Neu laden» zeigen */
+{let last=-1,since=Date.now();const wd=setInterval(()=>{if(ldDone){clearInterval(wd);return}if(loaded!==last){last=loaded;since=Date.now();return}if(Date.now()-since>30000){clearInterval(wd);const t=`Die Daten der Stadt ${C.name} konnten nicht geladen werden. Bitte Seite neu laden.`;setStatus(t,true);ldFail(t)}},2000)}
 async function init(){
   try{
     const zp=C.zones?loadLayer(C.zones).catch(()=>[]):Promise.resolve([]);
@@ -976,13 +980,14 @@ async function init(){
 }
 const km=m=>m<10000?(m/1000).toLocaleString('de-CH',{maximumFractionDigits:1}):Math.round(m/1000).toLocaleString('de-CH');
 const cntTxt=l=>l.len?`${fmt(l.count)} + ${km(l.len)} km`:fmt(l.count);
+const LDESC={blau:'Werktags 1 Std. mit Parkscheibe, mit Parkkarte oder Bewilligung länger',anw:'Mit Anwohnerparkkarte, sonst gemäss Tafel vor Ort',scheibe:'Mit Parkscheibe, Dauer gemäss Tafel vor Ort',tafel:'Regeln gemäss Tafel vor Ort',kurz:'Gratis, Höchstdauer gemäss Tafel vor Ort',frei:'Gratis und ohne Zeitlimit',paid:'An der Parkuhr oder per App bezahlen',lang:'Für längeres Parkieren, Tarif gemäss Tafel',park:'Gedeckt parkieren, Tarif des Betreibers',zonen:'Gebiete, in denen deine Parkkarte gilt'};
 function buildLayerList(){
   const nz=new Set(zones.map(z=>z.z.name)).size;
   const sw=l=>`background:${l.color};border:1.5px solid #fff;box-shadow:0 0 0 1px #c9d1da`;
-  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}${esc(i.name)}${i.live?'<span class="live" title="Freie Plätze in Echtzeit">freie Plätze live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
-  const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Parkhäuser und P+Rail':'Parkhäuser',p:1,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
-  const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
-  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Parkkartenzonen',sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 Zone':nz+' Zonen'}]:[])];
+  const row=i=>`<label><input type="checkbox" data-k="${i.key}" ${i.on?'checked':''}>${i.p?'<span class="sw psq" aria-hidden="true">P</span>':`<span class="sw" style="${i.sw}"></span>`}<span class="lt">${esc(i.name)}${i.desc?`<small>${esc(i.desc)}</small>`:''}</span>${i.live?'<span class="live" title="Freie Plätze in Echtzeit">freie Plätze live</span>':''}<span class="cnt">${esc(i.count)}</span></label>`;
+  const park=G&&garages.length?[{key:'park',name:garages.some(g=>g.rail)?'Parkhäuser und P+Rail':'Parkhäuser',p:1,desc:LDESC.park,live:G.live&&garages.some(g=>g.free!=null),on:garOn,count:fmt(garages.length)}]:[];
+  const more=[...park,...LAYERS.filter(l=>l.key!=='blau').map(l=>({key:l.key,name:l.name,desc:LDESC[l.d],sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)}))];
+  const bl=[...LAYERS.filter(l=>l.key==='blau').map(l=>({key:l.key,name:l.name,desc:LDESC[l.d],sw:sw(l),on:groups[l.key]?map.hasLayer(groups[l.key]):l.on,count:cntTxt(l)})),...(nz?[{key:'zonen',name:'Parkkartenzonen',desc:LDESC.zonen,sw:'background:rgba(77,123,255,.3);border:2px solid #2f5bff',on:groups.zonen?map.hasLayer(groups.zonen):false,count:nz===1?'1 Zone':nz+' Zonen'}]:[])];
   setTimeout(updSetBtn);
   $('layersMore').innerHTML=more.map(row).join('');
   $('layers').innerHTML=bl.map(row).join('');
