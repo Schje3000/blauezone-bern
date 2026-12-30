@@ -227,6 +227,7 @@ APP = [
     ("' gilt auch sonntags'", "' valable aussi le dimanche'", "' also applies on Sundays'", "' vale anche la domenica'"),
     ("'Keine Parkkartenzone an diesem Punkt.'", "'Pas de zone de stationnement à cet endroit.'", "'No permit zone at this point.'", "'Nessuna zona di parcheggio in questo punto.'"),
     ("'1 blaues Feld':(k||'?')+' blaue Felder'", "'1 place bleue':(k||'?')+' places bleues'", "'1 blue space':(k||'?')+' blue spaces'", "'1 posteggio blu':(k||'?')+' posteggi blu'"),
+    ("' · '+'Lage ungefähr'", "' · '+'Position approximative'", "' · '+'Approximate position'", "' · '+'Posizione approssimativa'"),
     ("'Lage ungefähr':'Lage genau'", "'Position approximative':'Position exacte'", "'Approximate position':'Exact position'", "'Posizione approssimativa':'Posizione esatta'"),
     ("'Keine Adresse gefunden.'", "'Aucune adresse trouvée.'", "'No address found.'", "'Nessun indirizzo trovato.'"),
     ("'Die Adresssuche ist gerade nicht erreichbar.'", "'La recherche d’adresse n’est pas disponible pour le moment.'", "'Address search is unavailable right now.'", "'La ricerca di indirizzi non è al momento raggiungibile.'"),
