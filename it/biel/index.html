@@ -85,6 +85,9 @@ h2,.h2{font:700 21px/1.1 "Barlow Semi Condensed","Barlow",sans-serif;margin:0}
 .pop .pshare.done::after{content:attr(data-msg);position:absolute;bottom:calc(100% + 6px);right:0;background:rgba(23,32,43,.92);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pop .pfb{margin:10px 0 0;font-size:13px;text-align:center}
 .pop .pfb a{color:var(--mute)}
+.leaflet-popup-content{overflow-x:hidden}
+body.popopen #status,body.popopen #cityHint{visibility:hidden}
+@media (max-width:760px){.leaflet-popup-content{margin:10px 12px}.pop h3{font-size:21px}.pop .prule{margin-top:8px;padding:8px 10px}.pop .ppay{margin-top:8px;padding:8px 10px}.pop .pbtns{margin-top:10px;grid-template-columns:1fr 42px}.pop .pbtn{height:42px}.pop .pbtns>.pshare{width:42px;height:42px}.pop .pfb{margin-top:8px}}
 .appbtn{width:100%;height:50px;margin-top:12px;border:0;border-radius:999px;background:var(--ink-blue);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
 .appbtn:hover{background:#0057bd}
 .appbtn:focus-visible{outline:3px solid var(--blue-l);outline-offset:2px}
@@ -877,7 +880,8 @@ const popOpts=()=>({autoPan:false}); /* Verschieben übernimmt fitPopup */
 function freeArea(){
   const mr=map.getContainer().getBoundingClientRect(),mid=mr.top+mr.height/2;
   let top=mr.top+8,bot=mr.bottom-8;
-  ['top','cityHint'].forEach(id=>{const el=$(id);if(!el||el.hidden)return;const r=el.getBoundingClientRect();if(r.height&&r.top<mid)top=Math.max(top,r.bottom+10)});
+  /* Statuszeile und Stadt-Hinweis sind bei offenem Popup ausgeblendet (body.popopen) */
+  $('top').querySelectorAll(':scope>*').forEach(el=>{if(el.id==='status'||el.id==='cityHint'||el.hidden)return;const r=el.getBoundingClientRect();if(r.height&&r.top<mid)top=Math.max(top,r.bottom+10)});
   ['setBtn','kafiBtn','infoBtn'].forEach(id=>{const el=$(id);if(!el||el.hidden)return;const r=el.getBoundingClientRect();if(r.height&&r.top>mid)bot=Math.min(bot,r.top-10)});
   return{top,bot,left:mr.left+8,right:mr.right-8};
 }
@@ -892,7 +896,8 @@ function fitPopup(pop){
   if(r.left<a.left)dx=r.left-a.left;else if(r.right>a.right)dx=r.right-a.right;
   if(Math.abs(dx)>1||Math.abs(dy)>1)map.panBy([dx,dy],{animate:!matchMedia('(prefers-reduced-motion:reduce)').matches,duration:.25});
 }
-map.on('popupopen',e=>{const p=e.popup;requestAnimationFrame(()=>fitPopup(p));if(!p._bzFit){p._bzFit=1;p.on('contentupdate',()=>requestAnimationFrame(()=>fitPopup(p)))}});
+map.on('popupclose',()=>setTimeout(()=>{if(!document.querySelector('.leaflet-popup'))document.body.classList.remove('popopen')},0));
+map.on('popupopen',e=>{document.body.classList.add('popopen');const p=e.popup;requestAnimationFrame(()=>fitPopup(p));if(!p._bzFit){p._bzFit=1;p.on('contentupdate',()=>requestAnimationFrame(()=>fitPopup(p)))}});
 const ZP=C.zonePages||{};const zoneUrl=n=>ZP[n]?`${LP}/${C.key}/${ZP[n]}/`:'';
 function zonePopupHtml(z){
   const sub=z.typ||('Città di '+C.name);
